@@ -123,7 +123,7 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 
 Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
-Mesuré en phase 2 : une page pèse 4,4 Ko en moyenne et 7,4 Ko au plus, soit 2,3 Mo par langue. Le site complet devrait tourner autour de 110 à 150 Mo, les écritures non latines étant plus lourdes.
+Mesuré en phase 4, avec les 48 langues : **122,3 Mo** en tout, soit 2,5 Mo par langue. Une page pèse 4,7 Ko en moyenne et 9,6 Ko au plus (les devises en thaï), les écritures non latines étant plus lourdes.
 
 La CI alerte à 400 Mo et bloque à 600 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
