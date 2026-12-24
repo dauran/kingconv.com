@@ -4,6 +4,7 @@ const result = (page: Page) => page.locator('output b');
 const from = (page: Page) => page.getByRole('combobox', { name: 'From' });
 const to = (page: Page) => page.getByRole('combobox', { name: 'To', exact: true });
 const value = (page: Page) => page.getByRole('textbox', { name: /^From/ });
+const quick = (page: Page) => page.locator('.quick button:not([name])');
 const other = (page: Page) => page.getByRole('textbox', { name: /^To/ });
 
 test.describe('units', () => {
@@ -129,10 +130,47 @@ test('a pace is shown and typed in minutes and seconds', async ({ page }) => {
   await page.getByRole('button', { name: '5:30', exact: true }).click();
   await expect(result(page)).toHaveText('10.90909 km/h');
   await expect(page.locator('output')).toContainText('5:30 min/km =');
-  // The value stays when the units are swapped: it is still understood.
+  // The value stays when the units are swapped, written the way of its new unit.
   await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(value(page)).toHaveValue('5.5');
   await expect(page.locator('output')).toContainText('5.5 km/h = 10:55 min/km');
   await expect(value(page)).toHaveAttribute('inputmode', 'decimal');
+  await expect(quick(page)).toHaveText(['5', '6', '8', '9', '10', '11', '12']);
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(value(page)).toHaveValue('5:30');
+  await expect(quick(page).first()).toHaveText('3:00');
+
+  // Same thing at the end of the typing, or when the unit is picked in the list.
+  await value(page).fill('5');
+  await value(page).blur();
+  await expect(value(page)).toHaveValue('5:00');
+  await from(page).focus();
+  await from(page).selectOption('mph');
+  await expect(value(page)).toHaveValue('5');
+  await other(page).fill('12');
+  await to(page).selectOption('minkm');
+  await expect(other(page)).toHaveValue('12:00');
+  await expect(value(page)).toHaveValue('3.106856');
+});
+
+test('the buttons follow the unit', async ({ page }) => {
+  await page.goto('en/temperature/c-k/');
+  await expect(quick(page).first()).toHaveText('-40');
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(quick(page).first()).toHaveText('0');
+
+  await page.goto('en/speed/');
+  await expect(quick(page)).toHaveCount(8);
+  await from(page).focus();
+  await expect(from(page).locator('option')).toHaveCount(6);
+  await from(page).selectOption('minkm');
+  await expect(value(page)).toHaveValue('1:00');
+  await expect(quick(page).first()).toHaveText('3:00');
+  // This list is shorter: no empty button is left.
+  await expect(quick(page).last()).toBeHidden();
+  await from(page).selectOption('kmh');
+  await expect(value(page)).toHaveValue('1');
+  await expect(quick(page).last()).toHaveText('100');
 });
 
 test('speed offers 5 and shows the pace', async ({ page }) => {
@@ -154,9 +192,16 @@ test('temperature accepts negative values', async ({ page }) => {
 test('wind converts to the Beaufort scale and back', async ({ page }) => {
   await page.goto('en/wind-force/');
   await expect(result(page)).toHaveText('5 Bft');
-  await value(page).fill('8');
+  // The force takes the place of the speed: 70 km/h is not a force of 70.
+  await value(page).fill('70');
   await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(value(page)).toHaveValue('8');
   await expect(result(page)).toHaveText('62–74 km/h');
+  await expect(quick(page).last()).toHaveText('12');
+  await value(page).fill('30');
+  await expect(page.locator('output')).toHaveText('12 Bft = ≥ 118 km/h');
+  await value(page).blur();
+  await expect(value(page)).toHaveValue('12');
 });
 
 test('wind: the slider and the table follow the converter', async ({ page }) => {
@@ -174,6 +219,15 @@ test('wind: the slider and the table follow the converter', async ({ page }) => 
   await expect(page.getByRole('slider')).toHaveValue('12');
 });
 
+test('wind: the slider moves the force when the force was typed', async ({ page }) => {
+  await page.goto('en/wind-force/');
+  await other(page).fill('3');
+  await expect(page.getByRole('slider')).toHaveAttribute('max', '12');
+  await page.getByRole('slider').fill('7');
+  await expect(other(page)).toHaveValue('7');
+  await expect(result(page)).toHaveText('50–61 km/h');
+});
+
 test('home page: choosing a category changes the units', async ({ page }) => {
   await page.goto('en/');
   await expect(result(page)).toContainText('EUR');
@@ -182,8 +236,11 @@ test('home page: choosing a category changes the units', async ({ page }) => {
   await expect(page.locator('.king')).toHaveClass('king k-mass');
   await expect(page.locator('.king p')).toHaveText('I lift. You count.');
   await expect(from(page).locator('option')).toHaveCount(9);
+  await page.getByRole('combobox', { name: 'Category' }).selectOption('temperature');
+  await expect(quick(page).first()).toHaveText('-40');
   await page.getByRole('combobox', { name: 'Category' }).selectOption('currency');
   await expect(from(page).locator('option')).toHaveCount(66);
+  await expect(quick(page).last()).toHaveText('500');
   await expect(result(page)).toContainText('EUR');
 });
 

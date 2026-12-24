@@ -156,6 +156,16 @@ export const quickValues = ({ category, values }: DirectedPair): readonly number
   return category === 'speed' && !values.includes(5) ? [5, ...first] : first;
 };
 
+/** Values offered for a force of the wind, which stops at 12. */
+export const FORCES = [1, 2, 4, 6, 8, 10, 12] as const;
+
+/** Values offered as buttons when a unit is picked in a list, whatever the page. */
+export const usualValues = (unit: string): readonly number[] => {
+  const pair = directedPairs.find(({ from }) => from === unit);
+  if (pair) return quickValues(pair);
+  return unit === 'bft' ? FORCES : DEFAULT_VALUES.slice(0, 7);
+};
+
 /** Every category page, in display order. */
 export const categories: readonly string[] = [
   'currency',

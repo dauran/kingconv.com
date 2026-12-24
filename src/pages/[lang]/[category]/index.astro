@@ -2,7 +2,7 @@
 import Converter from '../../../components/Converter.astro';
 import Links from '../../../components/Links.astro';
 import WindScale from '../../../components/WindScale.astro';
-import { categoryPages, directedPairs, quickValues } from '../../../data/units/pages';
+import { categoryPages, directedPairs, FORCES, quickValues } from '../../../data/units/pages';
 import Base from '../../../layouts/Base.astro';
 import { speedToForce } from '../../../lib/convert/beaufort';
 import { convertUnits } from '../../../lib/convert/units';
@@ -50,6 +50,7 @@ const temperatureAt = (celsius: number, id: string): string =>
     to={isWind ? 'bft' : undefined}
     value={isWind ? START_WIND : 1}
     quick={isWind ? [10, 20, 40, 60, 80, 100, 120] : main ? quickValues(main) : []}
+    quickBack={isWind ? FORCES : undefined}
   />
   {
     isWind ? (

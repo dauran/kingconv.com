@@ -32,7 +32,8 @@ const { t, maybe, link, arrow, unit, Unit, symbol, number, percent, style } = pa
 const compute = (value: number, a = from, b = to): number =>
   convertUnits(category, value, a, b) ?? Number.NaN;
 // The table goes both ways: its right half is the table of the reverse page.
-const back = directedPairs.find((other) => other.from === to && other.to === from)?.values ?? [];
+const reverse = directedPairs.find((other) => other.from === to && other.to === from) ?? pair;
+const back = reverse.values;
 const a = symbol(from);
 const b = symbol(to);
 const exactNumber = (value: number): string => formatNumber(value, style, 15);
@@ -94,7 +95,7 @@ const equation = `${source(start)} ${a} = ${result(start)} ${b}`;
   trail={[[t(`cat.${category}.name`), `${category}/`]]}
   name={`${a} ${arrow} ${b}`}
 >
-  <Converter slot="hero" page={page} category={category} from={from} to={to} value={start} quick={quickValues(pair)} />
+  <Converter slot="hero" page={page} category={category} from={from} to={to} value={start} quick={quickValues(pair)} quickBack={quickValues(reverse)} />
   <section class="tint cols">
     <div>
       <h2>{t('pair.table')}</h2>

@@ -21,6 +21,9 @@ interface Props {
 const { page, title, description, h1, small, category, trail = [], name } = Astro.props;
 const { locale, path, t, maybe, link } = page;
 const self = `${locale.code}/${path}`;
+// theme.js runs before the first paint, so that the chosen theme never flashes. It also follows the
+// other tabs, and the pages the browser kept in memory for the back button. It is served as it is:
+// its comments are here, not on every visit.
 const toRoot = (target: string) => relativeLink(self, target);
 const steps: [string, string][] = [[t('nav.home'), ''], ...trail];
 const breadcrumb = name && {

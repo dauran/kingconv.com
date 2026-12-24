@@ -205,7 +205,7 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 - Chaque unité a un facteur vers l'unité SI, avec sa **source** (BIPM, NIST) en commentaire. On ne reprend aucun chiffre du legacy.
 - Les facteurs exacts le restent : 1 pouce = 0,0254 m, 1 livre = 0,45359237 kg.
 - La température utilise des fonctions affines, Beaufort une table de seuils : c'est une échelle, pas une unité.
-- L'allure (`minkm`) est l'inverse d'une vitesse : `min/km = 60 ÷ km/h`. Elle s'affiche en minutes et secondes (`5:30`) et se saisit ainsi ou en décimal (`5.5`). Ses pages n'ont ni règle graduée ni calcul mental, qui supposent une proportion.
+- L'allure (`minkm`) est l'inverse d'une vitesse : `min/km = 60 ÷ km/h`. Elle s'affiche en minutes et secondes (`5:30`) et se saisit ainsi ou en décimal (`5.5`). À la fin de la saisie, ou quand l'unité change, la valeur est réécrite au format de son unité : `7:30` min/km devient `7.5` km/h. Ses pages n'ont ni règle graduée ni calcul mental, qui supposent une proportion.
 - Les unités ambiguës sont nommées sans raccourci : gallon américain ou impérial, tonne métrique ou *short ton*, once ou once liquide.
 - L'arrondi se fait à l'affichage uniquement, jamais dans le calcul.
 - La saisie accepte virgule et point, et les chiffres arabes, persans et devanagari.
@@ -239,7 +239,7 @@ Chaque paire a une page dans les deux sens : 31 paires, donc 62 pages.
 | Paire de devises | Convertisseur prérempli, montant après les frais de la banque, table de 10 montants dans les deux sens, cours et cours inverse, date, lien vers le sens inverse et 4 paires proches |
 | `about`, `legal`, `privacy` | Texte court. Éditeur : Arnaud Jeulin, site personnel. Hébergeur : GitHub, puis Cloudflare en intermédiaire après la mise en ligne. Contact : issues du repo GitHub, ne pas publier d'adresse mail |
 
-Le convertisseur calcule pendant la saisie, dans les deux sens : on peut taper dans l'un ou l'autre champ. Il propose des montants courants, copie le résultat, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
+Le convertisseur calcule pendant la saisie, dans les deux sens : on peut taper dans l'un ou l'autre champ. Il propose des montants courants, adaptés à l'unité de départ, copie le résultat, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
 
 Style : les couleurs de l'ancien site (vert, jaune banane), clair et sombre selon le système, et une mascotte, un gorille roi redessiné pour ce site. Rien n'est repris des fichiers de l'ancien.
 

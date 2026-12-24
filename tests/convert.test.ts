@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { bananas } from '../src/data/bananas';
-import { directedPairs, quickValues } from '../src/data/units/pages';
+import { directedPairs, quickValues, usualValues } from '../src/data/units/pages';
 import { type Request, resultText, sourceText } from '../src/lib/convert';
 import { bananaText } from '../src/lib/convert/bananas';
 import {
@@ -58,16 +58,19 @@ describe('result of the converter', () => {
     expect(result('wind-force', 12, 'bft', 'kn')).toBe('≥ 64');
     expect(result('wind-force', 40, 'bft', 'kn')).toBe('≥ 64');
     expect(result('wind-force', 36, 'kmh', 'ms')).toBe('10');
+    expect(result('wind-force', 36, 'kmh', 'kmh')).toBe('36');
+    expect(result('wind-force', 30, 'bft', 'bft')).toBe('12');
   });
 
   test('repeats the value as it was understood', () => {
     const source = (category: string, value: number): string =>
-      sourceText({ category, value, from: 'EUR', to: 'USD' }, en);
+      sourceText({ category, value, from: 'EUR' }, en);
     expect(source('length', 1234.5)).toBe('1,234.5');
     expect(source('currency', 12.5)).toBe('12.50');
-    expect(sourceText({ category: 'speed', value: 5.5, from: 'minkm', to: 'kmh' }, en)).toBe(
-      '5:30',
-    );
+    expect(sourceText({ category: 'speed', value: 5.5, from: 'minkm' }, en)).toBe('5:30');
+    // The scale of the wind only has whole forces, from 0 to 12.
+    expect(sourceText({ category: 'wind-force', value: 30, from: 'bft' }, en)).toBe('12');
+    expect(sourceText({ category: 'wind-force', value: 5.4, from: 'bft' }, en)).toBe('5');
   });
 });
 
@@ -179,6 +182,16 @@ describe('pages and links', () => {
       if (pair.category === 'speed') expect(quick).toContain(5);
       else expect(quick).toHaveLength(7);
     }
+  });
+
+  test('the buttons follow the unit', () => {
+    expect(usualValues('bft').every((force) => force <= 12)).toBe(true);
+    expect(usualValues('k').every((kelvins) => kelvins >= 0)).toBe(true);
+    expect(usualValues('r').every((degrees) => degrees >= 0)).toBe(true);
+    expect(usualValues('minkm')).toEqual([3, 3.5, 4, 4.5, 5, 5.5, 6]);
+    expect(usualValues('mmhg')).toContain(120);
+    expect(usualValues('fts')).toContain(5);
+    expect(usualValues('pa')).toHaveLength(7);
   });
 
   test('4 related pairs, without the page itself or its reverse', () => {

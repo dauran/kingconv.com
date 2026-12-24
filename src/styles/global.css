@@ -357,6 +357,11 @@ button {
   cursor: pointer;
 }
 
+/* Some lists of usual values are shorter than others. */
+button:empty {
+  display: none;
+}
+
 button:hover {
   border-color: var(--ink);
 }

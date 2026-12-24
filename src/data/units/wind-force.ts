@@ -13,6 +13,6 @@ export const beaufort = {
 } as const satisfies Readonly<Record<string, readonly number[]>>;
 
 /** Smallest step of the scale in each unit: the end of a force is one step below the next one. */
-export const beaufortStep = { kmh: 1, mph: 1, kn: 1, ms: 0.1 } as const;
+export const beaufortStep = (unit: WindUnit): number => (unit === 'ms' ? 0.1 : 1);
 
 export type WindUnit = keyof typeof beaufort;

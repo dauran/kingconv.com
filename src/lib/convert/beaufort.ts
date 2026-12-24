@@ -6,15 +6,22 @@ export const isWindUnit = (unit: string): unit is WindUnit => unit in beaufort;
 export const speedToForce = (value: number, unit: WindUnit): number =>
   beaufort[unit].filter((start) => value >= start).length;
 
+/** The closest force of the scale: nothing exists between two of them, nor above 12. */
+export const toForce = (value: number): number => Math.min(Math.max(Math.round(value), 0), 12);
+
+/** Force of a wind given in any unit, or already as a force. */
+export const forceOf = (value: number, unit: string): number =>
+  isWindUnit(unit) ? speedToForce(value, unit) : toForce(value);
+
 /**
  * Speeds a force covers, as shown in the published scale.
  * Force 0 has no start and force 12 has no end.
  */
-export function forceToSpeed(force: number, unit: WindUnit): { from?: number; to?: number } {
+export function forceToSpeed(
+  force: number,
+  unit: WindUnit,
+): { from?: number | undefined; to?: number | undefined } {
   const starts = beaufort[unit];
   const next = starts[force];
-  return {
-    ...(force > 0 && { from: starts[force - 1] }),
-    ...(next !== undefined && { to: force === 0 ? next : next - beaufortStep[unit] }),
-  };
+  return { from: starts[force - 1], to: next && force ? next - beaufortStep(unit) : next };
 }

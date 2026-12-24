@@ -26,7 +26,7 @@ export const unpackStyle = (text: string): NumberStyle => {
 };
 
 const localDigits = (text: string, zero: string): string =>
-  text.replace(/\d/g, (digit) => String.fromCodePoint((zero.codePointAt(0) ?? 48) + Number(digit)));
+  text.replace(/\d/g, (digit) => String.fromCharCode(zero.charCodeAt(0) + Number(digit)));
 
 /**
  * Rounds half away from zero on the decimal writing of the number, as people do by hand:
@@ -96,7 +96,7 @@ function formatSignificant(
 
 /** Standing still is an infinite pace: the only way to get a result that is not finite. */
 export const formatMeasure = (value: number, style: NumberStyle): string =>
-  Math.abs(value) === Number.POSITIVE_INFINITY ? '∞' : formatSignificant(value, style, 7, 2, false);
+  Number.isFinite(value) ? formatSignificant(value, style, 7, 2, false) : '∞';
 
 /** Minutes and seconds, as runners write a pace: 5.5 gives "5:30". */
 export function formatPace(value: number, style: NumberStyle): string {
@@ -123,19 +123,17 @@ export const formatMoney = (
 export const formatRate = (value: number, style: NumberStyle): string =>
   formatSignificant(value, style, 6, 0, false);
 
-/** First digit of each set of digits accepted in the field: Arabic, Persian, Devanagari, Thai. */
-const ZEROS = [0x660, 0x6f0, 0x966, 0xe50];
-
 /**
  * Reads what people type: comma or point, with or without spaces or thousands separators, in
- * several sets of digits. "5:30" is 5.5, whatever the unit: the value stays when the units are
- * swapped. Gives undefined if it is not a number.
+ * several sets of digits. "5:30" is 5.5, whatever the unit: the converter then writes it again the
+ * way the unit wants. Gives undefined if it is not a number.
  */
 export function parseNumber(text: string, style: NumberStyle): number | undefined {
   let clean = text
     .replace(/[٠-٩۰-۹०-९๐-๙]/g, (digit) => {
+      // The zeros are 0x660, 0x6f0, 0x966 and 0xe50: a multiple of 16, but for Devanagari.
       const code = digit.charCodeAt(0);
-      return String(code - (ZEROS.findLast((zero) => zero <= code) ?? code));
+      return String((code % 16) - (code >> 8 === 9 ? 6 : 0));
     })
     .replace(/[\s'’٬\u200e\u200f\u061c]/g, '')
     .replace(/٫/g, '.')
