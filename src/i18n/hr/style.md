@@ -38,3 +38,7 @@ Standard Croatian of Croatia.
 "Beaufortova ljestvica"; force: jačina; one step: stupanj. Not compared with the official DHMZ table:
 tišina, lahor, povjetarac, slab, umjeren, umjereno jak, jak, žestok, olujni, jak olujni, orkanski,
 jak orkanski vjetar, orkan.
+
+## Mascot
+The gorilla king speaks in the first person, deadpan and a little haughty, in everyday Croatian; the reader stays "vi".
+The fee is naknada and the wind jačina, as elsewhere.
