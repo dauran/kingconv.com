@@ -38,3 +38,7 @@ International Latin symbols everywhere, because CLDR repeats the name (mita, fut
 ## Not confirmed by any source
 - All 13 wind names: no Swahili scale of a weather service (TMA, Kenya Met) was found. They are not official.
 - noti (knot): CLDR has it, but no maritime or weather source confirmed it.
+
+## Mascot
+Speaks as "mimi", addresses the reader in the singular (wewe, u-). Dry, short sentences, standard Swahili, no Sheng.
+voice.speed uses the proverb "Pole pole ndio mwendo". "Presha" is allowed here: it also means stress. Old measures: shibiri, dhiraa.
