@@ -43,7 +43,7 @@ export const locales: readonly Locale[] = [
     name: 'Srpski',
     cldr: 'sr-Latn',
     currency: 'RSD',
-    published: false,
+    published: true,
   },
   { code: 'pt', tag: 'pt', name: 'Português', cldr: 'pt', currency: 'BRL', published: false },
   { code: 'hr', tag: 'hr', name: 'Hrvatski', cldr: 'hr', published: false },
