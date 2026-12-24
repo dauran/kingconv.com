@@ -2,7 +2,7 @@
 
 Convertisseur d'unités et de devises, statique et multilingue.
 
-Le projet est en phase de préparation :
+Le site est en construction, sur une adresse de test non indexée :
 
 - [Avancement](docs/STATUS.md)
 - [Plan détaillé](docs/PLAN.md)
