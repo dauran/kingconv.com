@@ -39,7 +39,11 @@ async function download(url: string): Promise<string | undefined> {
       const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
       if (response.ok) return await response.text();
       if (response.status === 404) return undefined;
-      failure = new Error(`HTTP ${response.status}`);
+      // Who refuses, and why: a proxy in front of the server is told apart from the server itself.
+      const from = response.headers.get('server') ?? 'unknown server';
+      const page = await response.text();
+      const reason = /<title>([^<]{1,100})/i.exec(page)?.[1] ?? page.slice(0, 100);
+      failure = new Error(`HTTP ${response.status} from ${from}: ${reason.trim()}`);
     } catch (error) {
       failure = error;
     }
