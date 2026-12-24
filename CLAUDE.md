@@ -53,9 +53,9 @@ Dossiers : `src/` (site et logique partagée ; `src/assets/king.svg` contient to
 - Aucune redirection ni correspondance avec l'ancien site. Seule exception, temporaire : `language.kingconv.com`, voir `docs/PLAN.md`, section 10.
 
 ### Hébergement
-- GitHub Pages, derrière Cloudflare, sur `https://kingconv.com`. La bascule (phase 5) est en cours : l'état exact est dans `docs/STATUS.md`.
+- GitHub Pages, derrière Cloudflare, sur `https://kingconv.com`. Un merge sur `main` publie le site en production.
 - Ne modifie ni le DNS ni Cloudflare sans l'accord du propriétaire dans la session.
-- Chaque déploiement vide le cache Cloudflare. Aucune option Cloudflare qui ajoute un script ou un cookie aux pages (Web Analytics, Rocket Loader, Bot Fight Mode…).
+- Chaque déploiement vide le cache Cloudflare. Aucune option Cloudflare qui ajoute un script ou un cookie aux pages (Web Analytics, Rocket Loader, Bot Fight Mode, rapports NEL…).
 
 ### Conversions
 - Chaque facteur cite sa source (BIPM, NIST) et a un test avec une valeur de référence.
