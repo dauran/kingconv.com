@@ -53,7 +53,7 @@ export const locales: readonly Locale[] = [
   { code: 'bg', tag: 'bg', name: 'Български', cldr: 'bg', published: true },
   { code: 'el', tag: 'el', name: 'Ελληνικά', cldr: 'el', published: true },
   { code: 'it', tag: 'it', name: 'Italiano', cldr: 'it', published: true },
-  { code: 'de', tag: 'de', name: 'Deutsch', cldr: 'de', published: false },
+  { code: 'de', tag: 'de', name: 'Deutsch', cldr: 'de', published: true },
   {
     code: 'ar',
     tag: 'ar',
