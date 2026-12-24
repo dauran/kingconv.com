@@ -1,4 +1,4 @@
-import { zeroDecimals } from '../../data/currencies';
+import { zeroDecimals } from '../../data/zero-decimals';
 import { formatMeasure, formatMoney, formatNumber, type NumberStyle } from '../number';
 import { crossRate } from '../rates/age';
 import type { Rates } from '../rates/types';

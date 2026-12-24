@@ -21,11 +21,6 @@ const regionalPairs = words(`
   RSD-RUB IDR-KPW EGP-IDR THB-TRY PLN-RUB BAM-TRY BRL-CHF
 `);
 
-/** No minor unit in everyday use, so amounts have no decimals. Checked against CLDR in the tests. */
-export const zeroDecimals: ReadonlySet<string> = new Set(
-  words('AFN CLP COP HUF IDR IQD IRR JPY KPW KRW LAK MMK SYP UGX VND XAF XOF'),
-);
-
 /** The official rate can be far from the rate people really get: the page says so. */
 export const officialRateOnly: ReadonlySet<string> = new Set(words('IRR SYP CUP KPW MMK'));
 
