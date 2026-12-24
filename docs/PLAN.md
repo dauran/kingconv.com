@@ -354,7 +354,7 @@ Comment on y arrive :
 
 Déploiement par GitHub Actions (`upload-pages-artifact` puis `deploy-pages`) : rien de généré n'est commité.
 
-Avant la bascule du domaine, le site de test est servi sous `https://dauran.github.io/kingconv.com/`, donc dans un sous-dossier. L'adresse et le chemin de base viennent de deux variables (`SITE_URL`, `BASE_PATH`) : aucun lien absolu en dur.
+Avant la bascule du domaine, le site de test était servi sous `https://dauran.github.io/kingconv.com/`, donc dans un sous-dossier. Cette adresse redirige désormais vers `https://kingconv.com`. L'adresse et le chemin de base viennent de deux variables (`SITE_URL`, `BASE_PATH`) : aucun lien absolu en dur.
 
 Le repo est **public**, ce qui rend Pages gratuit. Les identifiants de déploiement, comme le token Cloudflare, restent dans les secrets GitHub.
 
@@ -372,7 +372,7 @@ Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans
 | Après déploiement | Purge du cache par API, avec un token limité à cette zone et à cette action |
 | Browser Cache TTL | « Respect Existing Headers » : sinon Cloudflare impose 4 heures aux navigateurs, cours compris |
 | Always Use HTTPS | Activé |
-| Web Analytics (RUM), Rocket Loader, Email Obfuscation, Bot Fight Mode | Désactivés : ils ajoutent un script ou un cookie aux pages, ce que la page de confidentialité exclut |
+| Web Analytics (RUM), Rocket Loader, Email Obfuscation, Bot Fight Mode, NEL | Désactivés : ils ajoutent un script ou un cookie aux pages, ou font envoyer des rapports par le navigateur, ce que la page de confidentialité exclut |
 | `language` | Redirigé vers `https://kingconv.com/en/` pendant 30 jours après la bascule, puis supprimé |
 
 `language` est la seule redirection depuis l'ancien site. Celui-ci renvoyait la racine vers `www`, puis vers `language`, avec des redirections que les navigateurs gardent 30 jours. Sans cette exception, validée par le propriétaire, les visiteurs récents tomberaient sur une erreur.
@@ -425,7 +425,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 
 ### Phase 5 : mise en ligne
 
-**À ne lancer que sur demande du propriétaire.** D'ici là, le site reste sur `https://dauran.github.io/kingconv.com/`, en `noindex`, et on ne touche ni au DNS ni à Cloudflare. Demande les actions A4 à A6.
+**Lancée à la demande du propriétaire le 2026-12-24.** Toute nouvelle modification du DNS ou de Cloudflare demande son accord.
 
 1. Vérifier que la source des cours n'est pas la fixture.
 2. Relever et sauvegarder hors du repo l'état DNS actuel, pour pouvoir revenir en arrière.
