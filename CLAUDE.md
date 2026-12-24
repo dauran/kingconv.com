@@ -22,11 +22,14 @@ TypeScript reste en 6.x : `astro check` ne supporte pas encore la 7.
 | `bun run lint` / `bun run format` | Biome : vérifie / corrige |
 | `bun run typecheck` | `astro check` |
 | `bun run test` | Tests unitaires |
+| `bun run serve` | Sert `dist/` comme GitHub Pages (port 4400), avec le sous-dossier `BASE_PATH` |
+| `bun run test:e2e` | Tests Playwright sur `dist/`, à construire avant avec les mêmes `SITE_URL` et `BASE_PATH` |
+| `bun run check:i18n [langue]` | Contrôle les textes et leur relecture |
 | `bun run check:budget` | Contrôle le poids de `dist/` |
 
 `SITE_URL` et `BASE_PATH` donnent l'adresse et le sous-dossier du site, au build comme pour `check:budget`.
 
-Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de contrôle), `tests/`, `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
+Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de contrôle), `tests/` (unitaires), `e2e/` (navigateur), `docs/i18n/` (traduire une langue), `.claude/agents/` (traducteur et relecteur), `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
 
 ## Priorité : des pages légères
 

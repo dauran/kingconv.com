@@ -123,6 +123,8 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 
 Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
+Mesuré en phase 2 : une page pèse 4,4 Ko en moyenne et 7,4 Ko au plus, soit 2,3 Mo par langue. Le site complet devrait tourner autour de 110 à 150 Mo, les écritures non latines étant plus lourdes.
+
 La CI alerte à 400 Mo et bloque à 600 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
 ## 5. Devises
@@ -457,6 +459,7 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 | A5 | Phase 5 | Feu vert explicite avant de modifier le DNS : le domaine est en production |
 | A6 | Phase 5 | Déclarer `kingconv.com` et l'index des sitemaps dans Search Console |
 | A7 | Quand possible | Publier l'API JSON ([contrat](rates-api.md)). Le flux XML suffit pour le lancement |
+| A8 | Phase 1, bloquant | Côté mataf.io, laisser GitHub Actions lire le flux XML `/api/conv/app/v1/iphone` : il répond 403 à ses machines, donc rien ne se déploie |
 
 ## Sources
 
