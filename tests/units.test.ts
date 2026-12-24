@@ -62,6 +62,10 @@ const references: [string, number, string, number, string, number][] = [
   ['temperature', 0, 'k', -459.67, 'f', EXACT],
   ['temperature', 0, 'c', 491.67, 'r', EXACT],
   ['temperature', 98.6, 'f', 37, 'c', 1e-10],
+  // Exactly zero: any remainder would be shown with a power of ten.
+  ['temperature', 32, 'f', 0, 'c', 0],
+  ['temperature', 491.67, 'r', 0, 'c', 0],
+  ['temperature', 459.67 / 1.8, 'k', 0, 'f', 0],
   // NIST SP 811, appendix B.8 (velocity).
   ['speed', 1, 'ms', 3.6, 'kmh', EXACT],
   ['speed', 1, 'mph', 1.609344, 'kmh', EXACT],

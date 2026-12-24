@@ -60,6 +60,9 @@ describe('number display', () => {
     expect(formatMeasure(0, en)).toBe('0');
     expect(formatMeasure(3.861e-11, en)).toBe('3.861 × 10⁻¹¹');
     expect(formatMeasure(1.5e18, en)).toBe('1.5 × 10¹⁸');
+    expect(formatMeasure(9.999_999_9e-12, en)).toBe('1 × 10⁻¹¹');
+    // One milligram in tonnes, as computed.
+    expect(formatMeasure(0.000001 / 1000, en)).toBe('0.000000001');
   });
 
   test('money: decimals of the currency, more digits for small amounts', () => {

@@ -18,7 +18,9 @@ export function convert(value: number, from: Scale, to: Scale): number {
   }
   if (isInverse(to)) return to.per / si;
   const [factor, offset] = linear(to);
-  return si / factor - offset;
+  const result = si / factor - offset;
+  // 32 °F is 0 °C, but the subtraction leaves 0.00000000000006: too little to be a temperature.
+  return Math.abs(result) < offset * 1e-14 ? 0 : result;
 }
 
 /** Converts between two units of a category, or gives undefined if one does not exist. */
@@ -31,5 +33,5 @@ export function convertUnits(
   const source = units[category]?.[from];
   const target = units[category]?.[to];
   if (source === undefined || target === undefined) return undefined;
-  return from === to ? value : convert(value, source, target);
+  return convert(value, source, target);
 }

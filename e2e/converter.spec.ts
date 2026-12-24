@@ -146,6 +146,9 @@ test('temperature accepts negative values', async ({ page }) => {
   await page.goto('en/temperature/c-f/');
   await value(page).fill('-40');
   await expect(result(page)).toHaveText('-40 °F');
+  // The point of the scale where a computer finds 0.00000000000006.
+  await other(page).fill('32');
+  await expect(value(page)).toHaveValue('0');
 });
 
 test('wind converts to the Beaufort scale and back', async ({ page }) => {
