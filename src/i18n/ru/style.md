@@ -34,3 +34,7 @@ Standard Russian, understood by every Russian speaker.
 ## Beaufort scale
 Terms of Roshydromet: штиль, тихий, лёгкий, слабый, умеренный, свежий, сильный, крепкий, очень крепкий ветер,
 шторм, сильный шторм, жестокий шторм, ураган. Force: балл.
+
+## Mascot
+Dry, tired king: short sentences, colloquial ("сойдёт", "разве что"), "я", masculine. Says "вы" in lower case.
+Plays on set phrases: "вес взят", "корона с головы не упадёт", "шесть соток". Say королевство, never царь or империя.
