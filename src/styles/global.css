@@ -260,6 +260,11 @@ output b {
   white-space: nowrap;
 }
 
+/* Chinese and Japanese words stay whole. */
+.scroll th {
+  word-break: keep-all;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
