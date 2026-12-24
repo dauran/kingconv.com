@@ -214,6 +214,19 @@ test.describe('currencies', () => {
     await expect(page.locator('time')).toHaveAttribute('datetime', day(1));
   });
 
+  test('writes amounts with the decimals of the currency', async ({ page }) => {
+    await page.route('**/data/rates.json', (route) =>
+      route.fulfill({ json: rates(1.06869, day(1)) }),
+    );
+    await page.goto('en/currency/EUR-USD/');
+    await expect(result(page)).toHaveText('1.06869 USD');
+    await value(page).fill('100');
+    await expect(result(page)).toHaveText('106.87 USD');
+    await expect(page.locator('tbody tr').nth(6)).toHaveText(
+      /^\s*100\s+106\.87\s+100\s+93\.57\s*$/,
+    );
+  });
+
   test('takes the fees off', async ({ page }) => {
     await page.route('**/data/rates.json', (route) => route.fulfill({ json: rates(2, day(1)) }));
     await page.goto('en/currency/EUR-USD/');
