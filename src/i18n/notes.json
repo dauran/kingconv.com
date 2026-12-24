@@ -244,7 +244,7 @@
     "max": 65
   },
   "cat.currency.description": {
-    "note": "Description in search results.",
+    "note": "Description in search results. The currencies named are examples: replace some with published ones that matter more to your readers.",
     "max": 160
   },
   "cat.currency.about": {

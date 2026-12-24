@@ -19,6 +19,15 @@ KingConv is a plain, precise tool. People arrive from a search engine, need one 
 - Unit names in `unit.*` follow the form of the other names of the language, shown by `bun scripts/review.ts names {lang}`: same number (usually plural), same case, same capitals.
 - Always say which gallon, pint, ounce or ton it is.
 
+## Mistakes already seen
+
+- CLDR can be wrong, not only unnatural. It names another land measure for the acre in Croatian and in Vietnamese, US tons for the stone in Serbian, and West Africa for the Central African franc in Thai. Compare the acre, the stone, the tons, XOF and XAF with the English one by one.
+- A symbol that repeats the name gives “feet (feet)”. Prefer the Latin symbol then, for every unit of the language rather than for a few.
+- The kelvin is not a degree.
+- In titles and pairs, a symbol that is a common word of the language (“in” means “to print” in Vietnamese) is worse than one that repeats the name: tables and lists do not show the name twice.
+- In the copyright text, “commercially” is about using the site only. Copying and modifying need permission in every case.
+- If you cannot reach the scale of the national weather service, say so in your report and in `style.md`. Do not write that the terms are official.
+
 ## Typography
 
 - Use the punctuation, quotation marks and spaces of the language: « » with narrow no-break spaces in French, „ “ in German, full-width punctuation in Chinese and Japanese.
