@@ -33,8 +33,15 @@ describe('page weight budget', () => {
   });
 
   test('counts data files in the first visit', () => {
-    const html = '<king-conv data-rates="/r.json" data-names="/n.json"></king-conv>';
-    const problems = checkPage(html, files({ '/r.json': noise(15_000), '/n.json': noise(15_000) }));
+    const html = '<king-conv data-rates="/r.json" data-names="/n/"></king-conv>';
+    const problems = checkPage(
+      html,
+      files({
+        '/r.json': noise(9_000),
+        '/n/units.json': noise(9_000),
+        '/n/currency.json': noise(9_000),
+      }),
+    );
     expect(problems.join()).toContain('first visit');
   });
 

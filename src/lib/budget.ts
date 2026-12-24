@@ -47,8 +47,10 @@ export function findAssets(html: string): PageAssets {
     const src = attribute(tag, 'src') ?? attribute(tag, 'srcset');
     if (src) assets.other.push(src);
   }
-  for (const [, url] of html.matchAll(/\sdata-(?:rates|names)="([^"]+)"/gi)) {
-    if (url) assets.other.push(url);
+  // Files the converter may fetch. Someone who opens every list downloads them all.
+  for (const [, name, url] of html.matchAll(/\sdata-(rates|names)="([^"]+)"/gi)) {
+    if (name === 'names') assets.other.push(`${url}units.json`, `${url}currency.json`);
+    else if (url) assets.other.push(url);
   }
   return assets;
 }

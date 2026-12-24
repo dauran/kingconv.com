@@ -1,0 +1,72 @@
+import { type Locale, publishedLocales } from '../data/locales';
+import { findLocale, type Translate, translator } from './i18n';
+import { capitalize, currencyName, unitName, unitSymbol } from './names';
+import { formatMeasure, type NumberStyle } from './number';
+import { numberStyle } from './number-style';
+import { relativeLink } from './paths';
+
+/** Everything a page needs to write itself in its language. */
+export interface PageContext {
+  locale: Locale;
+  /** Path of the page inside its language: "length/km-mi/". */
+  path: string;
+  t: Translate;
+  style: NumberStyle;
+  /** "→", or "←" when the language is written from right to left. */
+  arrow: string;
+  /** Relative link to another page of the same language. */
+  link: (path: string) => string;
+  /** Name of a unit, as written in a sentence, or alone with a capital. */
+  unit: (id: string) => string;
+  Unit: (id: string) => string;
+  symbol: (id: string) => string;
+  currency: (code: string) => string;
+  /** Number with up to 7 significant digits. */
+  number: (value: number) => string;
+  date: (iso: string) => string;
+}
+
+const styles = new Map<string, NumberStyle>();
+const dates = new Map<string, Intl.DateTimeFormat>();
+
+const memo = <T>(cache: Map<string, T>, key: string, create: () => T): T => {
+  let value = cache.get(key);
+  if (value === undefined) {
+    value = create();
+    cache.set(key, value);
+  }
+  return value;
+};
+
+export function pageContext(code: string, path: string): PageContext {
+  const locale = findLocale(code);
+  const format = locale.format ?? locale.tag;
+  const style = memo(styles, code, () => numberStyle(format));
+  const dateFormat = memo(
+    dates,
+    code,
+    () => new Intl.DateTimeFormat(format, { dateStyle: 'long', timeZone: 'UTC' }),
+  );
+  return {
+    locale,
+    path,
+    t: translator(code),
+    style,
+    arrow: locale.dir === 'rtl' ? '←' : '→',
+    link: (target) => relativeLink(`${code}/${path}`, `${code}/${target}`),
+    unit: (id) => unitName(locale, id),
+    Unit: (id) => capitalize(unitName(locale, id), locale),
+    symbol: (id) => unitSymbol(locale, id),
+    currency: (id) => capitalize(currencyName(locale, id), locale),
+    number: (value) => formatMeasure(value, style),
+    date: (iso) => dateFormat.format(new Date(iso)),
+  };
+}
+
+/** Static paths of a page type: the same list for every published language. */
+export const forEachLocale = <P extends Record<string, string>, Q>(
+  pages: readonly { params: P; props?: Q }[],
+) =>
+  publishedLocales.flatMap(({ code }) =>
+    pages.map(({ params, props }) => ({ params: { ...params, lang: code }, props: props as Q })),
+  );

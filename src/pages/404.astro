@@ -1,0 +1,25 @@
+---
+import texts from '../i18n/root.json';
+import '../styles/global.css';
+
+// Served for any unknown address: links cannot be relative.
+const root = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{texts['notFound.title']}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={`${root}favicon.svg`} />
+  </head>
+  <body>
+    <header><a class="brand" href={root}>KingConv</a></header>
+    <main>
+      <h1>{texts['notFound.heading']}</h1>
+      <p><a href={root}>{texts['notFound.link']}</a></p>
+    </main>
+  </body>
+</html>
