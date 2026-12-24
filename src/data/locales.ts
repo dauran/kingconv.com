@@ -105,7 +105,7 @@ export const locales: readonly Locale[] = [
   { code: 'fil', tag: 'fil', name: 'Filipino', cldr: 'fil', currency: 'PHP', published: true },
   { code: 'ga', tag: 'ga', name: 'Gaeilge', cldr: 'ga', published: false },
   { code: 'hi', tag: 'hi', name: 'हिन्दी', cldr: 'hi', currency: 'INR', published: true },
-  { code: 'is', tag: 'is', name: 'Íslenska', cldr: 'is', published: false },
+  { code: 'is', tag: 'is', name: 'Íslenska', cldr: 'is', published: true },
   { code: 'lt', tag: 'lt', name: 'Lietuvių', cldr: 'lt', published: false },
   { code: 'lv', tag: 'lv', name: 'Latviešu', cldr: 'lv', published: false },
   { code: 'mk', tag: 'mk', name: 'Македонски', cldr: 'mk', published: false },
