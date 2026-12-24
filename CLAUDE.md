@@ -8,6 +8,24 @@ kingconv.com : convertisseur d'unités et de devises, site statique multilingue,
 
 Bun (runtime, paquets, tests), Astro en sortie statique, TypeScript strict, CSS natif, Biome, Playwright.
 Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajouter une dépendance de production.
+TypeScript reste en 6.x : `astro check` ne supporte pas encore la 7.
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `bun install --frozen-lockfile` | Installe les dépendances, versions figées |
+| `bun run dev` | Serveur de développement |
+| `bun run build` | Génère le site dans `dist/` |
+| `bun run preview` | Sert `dist/` |
+| `bun run lint` / `bun run format` | Biome : vérifie / corrige |
+| `bun run typecheck` | `astro check` |
+| `bun run test` | Tests unitaires |
+| `bun run check:budget` | Contrôle le poids de `dist/` |
+
+`SITE_URL` et `BASE_PATH` donnent l'adresse et le sous-dossier du site, au build comme pour `check:budget`.
+
+Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de contrôle), `tests/`, `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
 
 ## Priorité : des pages légères
 
