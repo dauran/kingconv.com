@@ -82,7 +82,7 @@ export const locales: readonly Locale[] = [
     name: '繁體中文',
     cldr: 'zh-Hant',
     currency: 'TWD',
-    published: false,
+    published: true,
   },
   { code: 'nl', tag: 'nl', name: 'Nederlands', cldr: 'nl', published: false },
   { code: 'cs', tag: 'cs', name: 'Čeština', cldr: 'cs', currency: 'CZK', published: false },
