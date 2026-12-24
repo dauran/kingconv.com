@@ -45,7 +45,7 @@ const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}
   trail={[[t('cat.currency.name'), 'currency/'], [from, `currency/${from}/`]]}
   name={`${from} → ${to}`}
 >
-  <Converter slot="hero" page={page} category="currency" from={from} to={to} value={unit} quick={values.slice(0, 7)} />
+  <Converter slot="hero" page={page} category="currency" from={from} to={to} value={unit} quick={values.slice(0, 7)} quickBack={unit === usualAmount(to) ? undefined : back.slice(0, 7)} />
   {cross && <Fees page={page} total={unit * cross.rate} to={to} />}
   <section class="tint cols">
     {

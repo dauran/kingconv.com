@@ -2,7 +2,7 @@ import { zeroDecimals } from '../../data/zero-decimals';
 import { formatMeasure, formatMoney, formatNumber, formatPace, type NumberStyle } from '../number';
 import { crossRate } from '../rates/age';
 import type { Rates } from '../rates/types';
-import { forceToSpeed, isWindUnit, speedToForce } from './beaufort';
+import { forceOf, forceToSpeed, isWindUnit, toForce } from './beaufort';
 import { convertUnits } from './units';
 
 export const decimalsOf = (currency: string): number => (zeroDecimals.has(currency) ? 0 : 2);
@@ -33,10 +33,10 @@ export function resultText(
     // For one unit, the amount is the rate itself: it keeps its digits.
     return cross && formatMoney(value * cross.rate, decimalsOf(to), style, value === 1);
   }
-  if (category === 'wind-force' && from !== to) {
-    if (to === 'bft' && isWindUnit(from)) return formatNumber(speedToForce(value, from), style, 0);
+  if (category === 'wind-force') {
+    if (to === 'bft') return formatNumber(forceOf(value, from), style, 0);
     if (from === 'bft' && isWindUnit(to)) {
-      const range = forceToSpeed(Math.min(Math.max(Math.round(value), 0), 12), to);
+      const range = forceToSpeed(toForce(value), to);
       const decimals = to === 'ms' ? 1 : 0;
       const text = (speed: number): string => formatNumber(speed, style, decimals, decimals);
       if (range.from === undefined) return `< ${text(range.to ?? 0)}`;
@@ -45,17 +45,17 @@ export function resultText(
         : `${text(range.from)}–${text(range.to)}`;
     }
   }
-  const result =
-    from === to
-      ? value
-      : convertUnits(category === 'wind-force' ? 'speed' : category, value, from, to);
+  const result = convertUnits(category === 'wind-force' ? 'speed' : category, value, from, to);
   return result === undefined ? undefined : measureText(result, to, style);
 }
 
 /** Text of the value to convert, as understood by the converter. */
-export const sourceText = ({ category, value, from }: Request, style: NumberStyle): string =>
+export const sourceText = (
+  { category, value, from }: Omit<Request, 'to'>,
+  style: NumberStyle,
+): string =>
   category === 'currency' && !Number.isInteger(value)
     ? formatMoney(value, decimalsOf(from), style, true)
     : isPace(from)
       ? formatPace(value, style)
-      : formatNumber(value, style, 12);
+      : formatNumber(from === 'bft' ? toForce(value) : value, style, 12);

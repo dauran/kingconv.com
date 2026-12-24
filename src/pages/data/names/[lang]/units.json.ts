@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { units } from '../../../../data/units';
+import { usualValues } from '../../../../data/units/pages';
+import { sourceText } from '../../../../lib/convert';
 import { unitLabel } from '../../../../lib/labels';
 import { unitsOf } from '../../../../lib/names';
 import { forEachLocale, pageContext } from '../../../../lib/page';
@@ -13,7 +15,12 @@ export const GET: APIRoute = ({ params }) => {
     Object.fromEntries(
       [...Object.keys(units), 'wind-force'].map((category) => [
         category,
-        unitsOf(category).map((id) => [id, unitLabel(page, id), page.symbol(id)]),
+        unitsOf(category).map((id) => [
+          id,
+          unitLabel(page, id),
+          page.symbol(id),
+          usualValues(id).map((value) => sourceText({ category, value, from: id }, page.style)),
+        ]),
       ]),
     ),
   );

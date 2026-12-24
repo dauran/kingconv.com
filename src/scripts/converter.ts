@@ -1,49 +1,78 @@
 import { decimalsOf, isPace, resultText, sourceText } from '../lib/convert';
 import { bananaText } from '../lib/convert/bananas';
-import { isWindUnit, speedToForce } from '../lib/convert/beaufort';
+import { forceOf } from '../lib/convert/beaufort';
 import { formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
 import { crossRate } from '../lib/rates/age';
 import type { Rates } from '../lib/rates/types';
 
-/** Lists of a category: identifier, label, and symbol when it is not the identifier. */
-type Names = Record<string, [id: string, label: string, symbol?: string][]>;
+/**
+ * Lists of a category: identifier, label, then for units their symbol and the values of the
+ * buttons.
+ */
+type Names = Record<string, [id: string, label: string, symbol?: string, quick?: string[]][]>;
+
+/** Fields of the form, by name. */
+interface Parts {
+  category?: HTMLSelectElement;
+  value: HTMLInputElement;
+  from: HTMLSelectElement;
+  /** Missing when the converter shows every unit of a category. */
+  other: HTMLInputElement;
+  to?: HTMLSelectElement;
+  range?: HTMLInputElement;
+  fee?: RadioNodeList;
+  result: HTMLOutputElement;
+}
+
+/** An error page is not JSON: it fails like a lost connection. */
+const getJson = <T>(url: string): Promise<T> => fetch(url).then((response) => response.json());
 
 class KingConv extends HTMLElement {
   #rates: Rates | undefined;
   #names: Names = {};
-  #loading = new Map<string, Promise<void>>();
+  #loading: Record<string, Promise<void> | undefined> = {};
+  #style = unpackStyle(this.dataset.n ?? '');
+
+  /** Values of the buttons for each unit. Those of the page win over those of the lists. */
+  #quick: Record<string, string[] | undefined> = JSON.parse(this.dataset.q ?? '{}');
 
   /** The second field was typed last: the first one is then the result. */
   #back = false;
 
   connectedCallback(): void {
-    const { form, value, other, range } = this.#parts;
-    form.addEventListener('submit', (event) => event.preventDefault());
+    const { value, from, other, to, category, range } = this.#parts;
+    this.addEventListener('submit', (event) => event.preventDefault());
     // On the document: the fees are outside the form.
     document.addEventListener('input', ({ target }) => {
-      if (target === range) value.value = range.value;
-      if (target === other || target === value || target === range) this.#back = target === other;
+      // The range moves the field typed last: a speed or a force, whichever it shows.
+      if (range && target === range) {
+        (this.#back ? other : value).value = formatNumber(range.valueAsNumber, this.#style, 0);
+      } else if (target === other || target === value) this.#back = target === other;
       this.#update();
     });
-    form.addEventListener('click', ({ target }) => {
+    // Another unit, or the end of the typing.
+    document.addEventListener('change', ({ target }) => {
+      if (category && target === category) this.#changeCategory();
+      else this.#adapt();
+    });
+    this.addEventListener('click', ({ target }) => {
       const button = (target as Element).closest('button');
-      if (button?.name === 'swap') this.#swap();
-      else if (button?.name === 'copy') {
+      if (!button) return;
+      if (button.name === 'swap') this.#swap();
+      else if (button.name === 'copy') {
         navigator.clipboard.writeText(other.value).then(() => {
           button.textContent = button.dataset.ok ?? '';
           setTimeout(() => {
             button.textContent = button.value;
           }, 2000);
         }, this.#fail);
-      } else if (button) {
+      } else {
         value.value = button.textContent;
         this.#back = false;
         this.#update();
       }
     });
 
-    const { from, to, category } = this.#parts;
-    category?.addEventListener('change', () => this.#changeCategory());
     // Lists are heavy: they are only fetched when someone is about to use them.
     const prepare = (): void => void this.#fill().catch(() => {});
     for (const type of ['pointerover', 'focusin'] as const) {
@@ -66,11 +95,10 @@ class KingConv extends HTMLElement {
 
     const { rates } = this.dataset;
     if (rates) {
-      fetch(rates)
-        .then((response) => response.json())
-        .then((data: Rates) => {
+      getJson<Rates>(rates)
+        .then((data) => {
           this.#rates = data;
-          this.#refreshPage();
+          this.#refreshPage(data);
           this.#update();
         })
         // The figures written in the page stay valid, only the converter needs the file.
@@ -78,22 +106,8 @@ class KingConv extends HTMLElement {
     }
   }
 
-  get #parts() {
-    const form = this.querySelector('form') as HTMLFormElement;
-    const get = <T extends Element | RadioNodeList | null>(name: string): T =>
-      form.elements.namedItem(name) as unknown as T;
-    return {
-      form,
-      category: get<HTMLSelectElement | null>('category'),
-      value: get<HTMLInputElement>('value'),
-      from: get<HTMLSelectElement>('from'),
-      // Missing when the converter shows every unit of a category.
-      other: get<HTMLInputElement>('other'),
-      to: get<HTMLSelectElement | null>('to'),
-      range: get<HTMLInputElement>('range'),
-      fee: get<RadioNodeList | null>('fee'),
-      output: get<HTMLOutputElement>('result'),
-    };
+  get #parts(): Parts {
+    return (this.querySelector('form') as HTMLFormElement).elements as unknown as Parts;
   }
 
   get #category(): string {
@@ -101,45 +115,59 @@ class KingConv extends HTMLElement {
   }
 
   #fail = (): void => {
-    this.#parts.output.textContent = this.dataset.err ?? '';
+    this.#parts.result.textContent = this.dataset.err ?? '';
   };
 
   #swap(): void {
-    const { from, to } = this.#parts;
+    const { from, to, value, other } = this.#parts;
     const a = from.selectedOptions[0];
     const b = to?.selectedOptions[0];
     // Before the lists are loaded, each one only holds its own option.
     if (to && a && b) {
       this.#choose(from, b);
       this.#choose(to, a);
-      this.#update();
+      // Every other number makes sense in the other unit, but 30 km/h is not a force of 30.
+      if (from.value === 'bft' && !this.#back) value.value = other.value;
+      this.#adapt();
     }
   }
 
   #choose(select: HTMLSelectElement, option: HTMLOptionElement): void {
-    if (![...select.options].some(({ value }) => value === option.value)) {
-      select.append(option.cloneNode(true));
-    }
     select.value = option.value;
+    // Nothing is selected when the list does not have it.
+    if (!select.value) {
+      select.append(option.cloneNode(true));
+      select.value = option.value;
+    }
+  }
+
+  /** Writes the buttons and the typed value the way their unit wants: "7:30" or 7.5. */
+  #adapt(): void {
+    const texts = this.#quick[this.#parts.from.value];
+    if (texts) {
+      // The stylesheet hides a button left empty: some lists are shorter than others.
+      this.querySelectorAll('.quick :not([name])').forEach((button, index) => {
+        button.textContent = texts[index] ?? '';
+      });
+    }
+    this.#update(true);
   }
 
   /** Downloads the names if needed. Units and currencies are two files. */
   #load(category: string): Promise<void> {
     const file = category === 'currency' ? 'currency' : 'units';
-    let promise = this.#loading.get(file);
-    if (!promise) {
-      promise = fetch(`${this.dataset.names}${file}.json`)
-        .then((response) => {
-          if (!response.ok) throw new Error(response.statusText);
-          return response.json();
-        })
-        .then((names: Names) => {
-          Object.assign(this.#names, names);
-        });
-      promise.catch(() => this.#loading.delete(file));
-      this.#loading.set(file, promise);
-    }
-    return promise;
+    this.#loading[file] ??= getJson<Names>(`${this.dataset.names}${file}.json`).then(
+      (names) => {
+        Object.assign(this.#names, names);
+        for (const [id, , , quick] of Object.values(names).flat()) this.#quick[id] ??= quick;
+      },
+      (error) => {
+        // The next click tries again.
+        this.#loading[file] = undefined;
+        throw error;
+      },
+    );
+    return this.#loading[file];
   }
 
   /** Writes the full lists, and keeps the current choices unless others are given. */
@@ -148,11 +176,8 @@ class KingConv extends HTMLElement {
     await this.#load(category);
     if (category !== this.#category) return;
     const { from, to } = this.#parts;
-    const [first, second] = choices ?? [from.value, to?.value];
-    for (const [select, choice] of [
-      [from, first],
-      [to, second],
-    ] as const) {
+    [from, to].forEach((select, index) => {
+      const choice = choices?.[index] ?? select?.value;
       select?.replaceChildren(
         ...(this.#names[category] ?? []).map(([id, label, symbol]) => {
           const option = new Option(label, id, false, id === choice);
@@ -160,23 +185,26 @@ class KingConv extends HTMLElement {
           return option;
         }),
       );
-    }
+    });
   }
 
   #changeCategory(): void {
     const category = this.#category;
     const pairs = JSON.parse(this.dataset.pairs ?? '{}') as Record<string, string[]>;
     const king = document.querySelector('.king');
-    if (king) king.className = `king k-${category}`;
-    const quip = king?.querySelector('p');
-    if (quip) quip.textContent = pairs[category]?.[2] ?? '';
-    this.#fill(pairs[category]).then(() => this.#update(), this.#fail);
+    if (king) {
+      king.className = `king k-${category}`;
+      const quip = king.querySelector('p');
+      if (quip) quip.textContent = pairs[category]?.[2] ?? '';
+    }
+    this.#fill(pairs[category]).then(() => this.#adapt(), this.#fail);
   }
 
-  #update(): void {
-    const { value, other, from, to, range, fee, output } = this.#parts;
+  /** `rewrite`: nobody is typing, so the typed value can take the format of its unit. */
+  #update(rewrite = false): void {
+    const { value, other, from, to, range, fee, result: output } = this.#parts;
     const { dataset } = this;
-    const style = unpackStyle(dataset.n ?? '');
+    const style = this.#style;
     const category = this.#category;
     const rates = this.#rates;
     // Until the rates arrive, the result written in the page is the right one.
@@ -186,10 +214,21 @@ class KingConv extends HTMLElement {
     // The numeric keyboard of phones has no colon.
     value.inputMode = isPace(from.value) ? 'text' : 'decimal';
     if (to) other.inputMode = isPace(to.value) ? 'text' : 'decimal';
+    const valid = !Number.isNaN(amount);
     const now = Date.now();
-    const request = { category, value: amount, from: a.value, to: a.value };
+    const request = { category, value: amount, from: a.value };
     const convert = (target = ''): string | undefined =>
-      !Number.isNaN(amount) ? resultText({ ...request, to: target }, style, rates, now) : undefined;
+      valid ? resultText({ ...request, to: target }, style, rates, now) : undefined;
+    if (
+      rewrite &&
+      amount >= 0 &&
+      (isPace(a.value) || a.value === 'bft' || input.value.includes(':'))
+    ) {
+      input.value = convert(a.value) ?? input.value;
+      // What is computed is always what is shown.
+      this.#update();
+      return;
+    }
     const set = (selector: string, text: (element: HTMLElement) => string | undefined): void => {
       for (const element of document.querySelectorAll<HTMLElement>(selector)) {
         element.textContent = text(element) ?? '–';
@@ -199,12 +238,10 @@ class KingConv extends HTMLElement {
     set('[data-u]', ({ dataset: { u } }) => convert(u));
     set('[data-ban]', ({ dataset: { ban = '' } }) => {
       const [unit = '', size] = ban.split(' ');
-      return !Number.isNaN(amount)
-        ? bananaText(category, amount, a.value, unit, Number(size), style)
-        : undefined;
+      return valid ? bananaText(category, amount, a.value, unit, Number(size), style) : undefined;
     });
     if (range) {
-      const force = isWindUnit(a.value) ? speedToForce(amount, a.value) : Math.round(amount);
+      const force = forceOf(amount, a.value);
       range.max = a.value === 'bft' ? '12' : '130';
       range.value = String(amount);
       document.querySelectorAll('.wind tbody tr').forEach((row, index) => {
@@ -215,19 +252,20 @@ class KingConv extends HTMLElement {
     const result = b ? convert(b.value) : '';
     if (b) (this.#back ? value : other).value = result ?? '';
     if (fee && to && rates) {
-      const rate = this.#back ? 1 : crossRate(rates, a.value, to.value, now)?.rate;
-      const share = Number(fee.value) / 100;
-      const parts = [1 - share, share];
+      const total = this.#back
+        ? amount
+        : amount * (crossRate(rates, a.value, to.value, now)?.rate ?? Number.NaN);
+      const bank = (total * Number(fee.value)) / 100;
+      const parts = [total - bank, bank];
+      const decimals = decimalsOf(to.value);
       set('[data-net]', () => {
-        const part = (parts.shift() ?? 0) * amount * (rate ?? Number.NaN);
-        return !Number.isNaN(part)
-          ? `${formatNumber(part, style, decimalsOf(to.value), decimalsOf(to.value))} ${to.value}`
-          : undefined;
+        const part = formatNumber(parts.shift() ?? 0, style, decimals, decimals);
+        return Number.isNaN(total) ? undefined : `${part} ${to.value}`;
       });
     }
 
     if (!b || !result) {
-      output.textContent = (!Number.isNaN(amount) ? b && dataset.na : dataset.nan) || '';
+      output.textContent = (valid ? b && dataset.na : dataset.nan) || '';
       return;
     }
     const sign = (select: HTMLSelectElement): string => select.selectedOptions[0]?.dataset.s ?? '';
@@ -239,24 +277,24 @@ class KingConv extends HTMLElement {
   }
 
   /** Rewrites the rates of the page: its HTML can come from an older cache than the rates. */
-  #refreshPage(): void {
-    const style = unpackStyle(this.dataset.n ?? '');
+  #refreshPage(rates: Rates): void {
+    const style = this.#style;
     const now = Date.now();
     for (const element of document.querySelectorAll<HTMLElement>('[data-fx]')) {
       const [from = '', to = '', amount] = (element.dataset.fx ?? '').split(' ');
-      const cross = this.#rates && crossRate(this.#rates, from, to, now);
+      const cross = crossRate(rates, from, to, now);
       const value = Number(amount);
       element.textContent =
         (cross &&
           (amount
-            ? resultText({ category: 'currency', value, from, to }, style, this.#rates, now)
+            ? resultText({ category: 'currency', value, from, to }, style, rates, now)
             : formatRate(cross.rate, style))) ??
         this.dataset.na ??
         '';
     }
     const time = document.querySelector<HTMLTimeElement>('[data-fx-date]');
     const [from = '', to = ''] = (time?.dataset.fxDate ?? '').split(' ');
-    const date = this.#rates && crossRate(this.#rates, from, to, now)?.updatedAt;
+    const date = crossRate(rates, from, to, now)?.updatedAt;
     if (time && date && date !== time.dateTime) {
       time.dateTime = date;
       const { lang } = document.documentElement;
