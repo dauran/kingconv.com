@@ -26,10 +26,13 @@ Détail dans la [section 14 du plan](PLAN.md#14-actions-réservées-au-propriét
 
 ## Points ouverts
 
-Rien pour l'instant. Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
+Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
+
+- TypeScript est figé en 6.0.3 : `@astrojs/check` 0.9.12 n'accepte pas encore la version 7.
 
 ## Journal
 
 | Date | Fait |
 |---|---|
 | 2026-12-24 | Préparation terminée |
+| 2026-12-24 | Phase 0 : outils, budget de poids, CI et déploiement automatique |
