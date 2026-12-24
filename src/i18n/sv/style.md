@@ -38,3 +38,7 @@ Standard Swedish as written in Sweden, understood in Finland too.
 ## Beaufort scale
 SMHI’s older scale, used in its sea reports until 1976: stiltje, nästan stiltje, lätt bris, god bris, frisk bris, styv bris, hård bris, styv kuling, hård kuling, halv storm, storm, svår storm, orkan.
 Not its current terms, which are broader (bris 1–6, kuling 7–9, storm 10–11) and cannot name each force. All this was read in a search summary only: smhi.se could not be opened, so do not call the names official.
+
+## Mascot
+Short spoken sentences, first person, deadpan; "du" as elsewhere, idioms rather than puns (ha inget för sig, banken ska ha sitt).
+"Halva kungariket" is the reward in fairy tales. "Kronan" is both the crown and the currency. Tire pressure in bar.

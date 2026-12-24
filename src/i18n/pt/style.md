@@ -37,3 +37,7 @@ Terms of the Centro de Hidrografia da Marinha, which issues the marine forecasts
 fraco, moderado, fresco, muito fresco, forte, muito forte, duro, muito duro, tempestuoso, furacão.
 Not compared with the official table: all 13 names. The Navy's site is not reachable from here; they come from a web
 search summary of its table (chm_escala_beaufort.pdf). No table of INMET, the national weather service, was found.
+
+## Mascot
+Spoken Brazilian, dry tone, "você" ("Me dê um número" is fine here, "Dê-me" is not).
+Everyday idioms: beliscada, mordida (the cut the bank takes), de bom tamanho. Tire pressure in psi.

@@ -37,3 +37,7 @@ Modern Standard Arabic, understood from Morocco to the Gulf.
 Common Arabic terms, not checked against a national weather service: هدوء، هواء خفيف، نسيم (خفيف، لطيف، معتدل، نشط، قوي)،
 شبه عاصفة، عاصفة، عاصفة قوية، شديدة، عنيفة، إعصار. Force: درجة.
 هوجاء for gale (8, 9) was considered and not adopted, for lack of a source.
+
+## Mascot
+Short, deadpan sentences in simple standard Arabic, close to speech (بردان، يعني كم). It says أنا and never addresses the reader:
+no imperative, no "you" (يكفي اختيار…، العدّ على غيري). It calls itself ملك الغابة. Not "الحساب عليّ" (I pay), nor سراويل (underwear in the Gulf). Old units: شبر، ذراع.

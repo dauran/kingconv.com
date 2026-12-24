@@ -9,7 +9,7 @@ Standard Dutch, understood in the Netherlands and in Flanders. Netherlands usage
 ## Typography
 - Quotation marks ‘ ’. Typographic apostrophe in plurals (valuta’s). En dash with spaces. Lower case after a colon.
 - Numbers: decimal comma, dot between thousands (1.013,25), minus sign −.
-- No-break space (U+00A0) between a number and its unit. "Één" with accents when it is the number.
+- No-break space (U+00A0) between a number and its unit. The number is "één", "Eén" with a capital: no accent on the capital.
 
 ## Terms
 - to convert: omrekenen, not converteren. conversion: omrekening. conversion factor: omrekenfactor, never "factor" alone.
@@ -38,3 +38,7 @@ Standard Dutch, understood in the Netherlands and in Flanders. Netherlands usage
 ## Beaufort scale
 Land terms attributed to the KNMI, from memory: its site could not be reached to check them. Forces 1 and 2
 share a name (zwak), and so do 3 and 4 (matig). Each name is a noun phrase: "Zwakke wind", not "Zwak".
+
+## Mascot
+Short, dry, spoken Dutch ("Nou ja", "niks"), first person, straight face. "Je" for the reader, "jij" when stressed.
+Wordplay such as "Ik til. Jij telt." is welcome. "Duim" is allowed in jokes only; the unit is inch. Tire pressure in bar.

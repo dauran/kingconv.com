@@ -9,8 +9,7 @@ Standard written Slovak (spisovná slovenčina), plain and neutral. Not Czech: m
 ## Typography
 - Quotation marks „ “. En dash with spaces. Capital on the first word only.
 - Numbers: decimal comma, no-break space (U+00A0) between thousands from four digits, as Intl does (1 852), minus sign −.
-- No-break space between a number and its unit (0 °C), and after one-letter prepositions and conjunctions
-  (k, s, v, z, o, u, a, i) in long texts.
+- No-break space between a number and its unit (0 °C), and after one-letter prepositions and conjunctions (k, s, v, z, o, u, a, i) in long texts.
 - GitHub is declined (na GitHube). KingConv is not: "web KingConv" when a case is needed.
 
 ## Terms
@@ -36,3 +35,6 @@ Standard written Slovak (spisovná slovenčina), plain and neutral. Not Czech: m
 ## Beaufort scale
 Beaufortova stupnica, stupeň (0 to 12). Series found in search summaries of Slovak pages (Wikipedia, encyklopedia.sk, SME), which
 were not opened; forces 5 and 7 complete the usual series. Not confirmed on the site of the weather service (SHMÚ).
+
+## Mascot
+Dry spoken Slovak, first person, short sentences, still "vy" to the reader. Its own jokes, not the Czech ones.

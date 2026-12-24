@@ -35,3 +35,8 @@ Standard Albanian (gjuha letrare), understood in Albania, Kosovo and North Maced
 The scale of the national weather service (IGJEO) could not be reached: these terms are not confirmed as official.
 Steps are built to be clearly graded: puhizë (1 to 3), erë (4 to 8), stuhi (9 to 11), uragan (12).
 Force 5 is "erë mesatarisht e fortë", between "mesatare" (4) and "e fortë" (6).
+
+## Mascot
+Dry, spoken Albanian in short sentences ("s’kam", "ca"), first person, straight face. The reader stays "ju" ("Më jepni").
+Local ideas rather than English ones: "nxito ngadalë" (hurry slowly) for speed, "dynym" for area, "masë" (measure and clothes size) for gallons.
+Tire pressure in bar, invariable: "2,4 bar".

@@ -124,7 +124,7 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 
 Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
-Mesuré après la refonte du design, avec les 48 langues : **150,8 Mo** en tout. Une page pèse 5,8 Ko en moyenne et 10,2 Ko au plus.
+Mesuré après la refonte du design, avec les textes de la mascotte dans les 48 langues : **170,5 Mo** en tout. Une page pèse 6,6 Ko en moyenne et 10,6 Ko au plus.
 
 Mesuré en phase 4, avant cette refonte : **122,3 Mo** en tout, soit 2,5 Mo par langue. Une page pèse 4,7 Ko en moyenne et 9,6 Ko au plus (les devises en thaï), les écritures non latines étant plus lourdes.
 

@@ -37,3 +37,7 @@ Traditional names: 静穏, 至軽風, 軽風, 軟風, 和風, 疾風, 雄風, �
 颶 is not a jōyō kanji: always give the reading.
 The site of the Japan Meteorological Agency could not be opened. A web search only confirmed 静穏 for force 0.
 Forces 10 to 12 follow one coherent traditional series (全強風, 暴風, 颶風). Not confirmed at the Japan Meteorological Agency.
+
+## Mascot
+- Deadpan です・ます, no ！. It calls itself 王 or 私, or nothing, and never addresses the reader (no あなた). The questions (ask.*) are casual: 〜って、何〜？
+- The land unit of its joke is 坪, its tire pressure is in kPa (240 kPa = 2.4 bar), as on Japanese cars.

@@ -36,3 +36,7 @@ Standard Bulgarian, for the general public.
 Тихо, лек полъх, then лек, слаб, умерен, свеж, силен, много силен, бурен вятър, then буря, силна буря,
 жестока буря, ураган. Force: степен. Common Bulgarian terms: the scale of the national weather service (НИМХ)
 could not be reached, so they are not confirmed as official.
+
+## Mascot
+The gorilla king speaks in the first person, deadpan, in everyday spoken Bulgarian; the reader stays "вие".
+Sayings are welcome when twisted ("Гладна банка хоро не играе"). Land joke: декар, the unit people know, not on the site.

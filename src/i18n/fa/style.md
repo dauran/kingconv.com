@@ -35,3 +35,7 @@ Persian as written in Iran.
 ## Beaufort scale
 Unverified: common terms, no Persian source found and the Iranian weather service could not be reached.
 آرام، وزش بسیار سبک، نسیم (سبک، ملایم، متوسط، تند، شدید)، شبه‌تندباد، تندباد، تندباد شدید، توفان، توفان شدید، توفند (هاریکن, not هاریکان). Force: درجه.
+
+## Mascot
+Written spelling, spoken turns (کم کردنش با من، never حسابش با من, "I pay"; مال لاستیک است), no colloquial spelling. It says من, calls itself سلطان جنگل (never پادشاه, the real monarchy),
+and addresses the reader as شما. "آهسته و پیوسته" comes from a verse everyone knows. Old units: وجب، ذراع.

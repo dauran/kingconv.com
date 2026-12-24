@@ -36,3 +36,7 @@ Standard Ukrainian, 2019 orthography, understood by every Ukrainian speaker.
 ## Beaufort scale
 Штиль, тихий, легкий, слабкий, помірний, свіжий, сильний, міцний, дуже міцний вітер, шторм, сильний шторм,
 жорстокий шторм, ураган. Force: бал. Usual Ukrainian terms, not checked against the national weather service (site not reached).
+
+## Mascot
+Calm, lazy king: short spoken sentences, "я", masculine. Says "ви" in lower case, often with a plain imperative ("Кажіть число").
+Twists Ukrainian sayings ("апетит приходить під час…"). Say королівство, never імперія.

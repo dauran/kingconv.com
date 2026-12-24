@@ -38,3 +38,7 @@ Terms standardized by TERMCAT (Diccionari de criteris terminològics, «Força d
 Meteocat. Both read through search extracts only, not on the pages themselves:
 calma, ventolina, vent fluixet, vent fluix, vent moderat, vent fresquet, vent fresc, vent fort,
 temporal, temporal fort, temporal molt fort, temporal violent, huracà.
+
+## Mascot
+Spoken but correct Catalan, dry tone, "vós" like the rest of the site, avoided when the sentence allows it.
+Plàtan, not "banana". "Jo faig la resta" plays on the rest and the subtraction. Tire pressure in bars.

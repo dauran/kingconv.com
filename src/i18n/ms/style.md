@@ -37,3 +37,7 @@ Standard Malay of Malaysia (Dewan Bahasa dan Pustaka spelling), Latin script. No
 A level is "tahap 0" to "tahap 12". Not official: the scale of MET Malaysia could not be reached. Forces 2 to 6 and 11 follow
 the DBP reference (PRPM), read by the reviewer in search extracts only. From weak to strong: tenang, angin sangat lemah, bayu silir,
 bayu lembut, bayu sederhana, bayu segar, bayu kuat, angin kencang, badai, badai kuat, ribut, ribut ganas, taufan.
+
+## Mascot
+Speaks as "saya", never the royal "beta" or court words: mocking royalty is a sensitive matter in Malaysia. Reader: "anda".
+Spoken Malay is fine here (tak, nak, sikit, dah), in short dry sentences. Tyres in kPa, as on petrol station pumps.

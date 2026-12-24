@@ -1,6 +1,4 @@
-# Hungarian (hu)
-
-Standard Hungarian, spelling of the Academy rules (AkH., 12th edition).
+# Hungarian (hu): spelling of the Academy rules (AkH., 12th edition).
 
 ## Register
 - Plain and neutral. Polite "Ön" forms when the reader is addressed ("adjon meg"), never "te". The pronoun itself is avoided.
@@ -34,5 +32,8 @@ Standard Hungarian, spelling of the Academy rules (AkH., 12th edition).
 
 ## Beaufort scale
 Usual Hungarian names, not checked on the official page, which could not be opened. Search extracts of a table
-hosted on met.hu show 0–5, 7, 8, 11 and 12. For 9 and 10, only the translator saw an extract (10 also has
-"szélvész" there), the reviewer could not confirm it. Force 6 was not seen at all.
+hosted on met.hu show 0–5, 7, 8, 11 and 12. For 9 and 10, only the translator saw an extract (10 also has "szélvész" there), the reviewer could not confirm it. Force 6 was not seen at all.
+
+## Mascot
+Dry, short everyday sentences in the first person, no slang. Reader still in the "Ön" form, pronoun avoided ("Adjon egy számot").
+Idioms carry the jokes: "ennyi belefér", "Semmi nyomás", "Ennyit a …ról". In spoken questions, height is given in cm (180 cm).

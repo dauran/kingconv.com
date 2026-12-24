@@ -4,8 +4,7 @@ Standard Thai as used in Thailand, spelling of the Royal Society dictionary.
 
 ## Register
 - Plain, polite and neutral, without ครับ/ค่ะ. No subject when the sentence works without one; "คุณ" only when it is needed, "เรา" for the site.
-- Headings and titles start with the verb people search: แปลงหน่วย…, แปลงค่าเงิน…
-- Active, everyday sentences. Avoid "ถูก" passives, "ทำการ", and stacked "การ/ความ" nouns.
+- Headings and titles start with the verb people search: แปลงหน่วย…, แปลงค่าเงิน… Active, everyday sentences. Avoid "ถูก" passives, "ทำการ", and stacked "การ/ความ" nouns.
 
 ## Typography
 - Numbers: Western digits, decimal point, comma between thousands (1,013.25). Minus sign −.
@@ -34,5 +33,8 @@ Standard Thai as used in Thailand, spelling of the Royal Society dictionary.
 Thai has no case, article or agreement, so {from} and {to} can stand inside the sentence: แปลงกิโลเมตรเป็นไมล์ (km → mi).
 
 ## Beaufort scale
-มาตราโบฟอร์ต, with ระดับ 0 to ระดับ 12. Terms used in Thai meteorology (not checked on tmd.go.th): ลมสงบ, ลมเบา, ลมอ่อน, ลมโชย, ลมปานกลาง,
-ลมแรง, ลมจัด, พายุเกลอ่อน, พายุเกล, พายุเกลแรง, พายุ, พายุใหญ่, พายุไต้ฝุ่นหรือเฮอร์ริเคน.
+มาตราโบฟอร์ต, with ระดับ 0 to ระดับ 12. Terms used in Thai meteorology (not checked on tmd.go.th): ลมสงบ, ลมเบา, ลมอ่อน, ลมโชย, ลมปานกลาง, ลมแรง, ลมจัด, พายุเกลอ่อน, พายุเกล, พายุเกลแรง, พายุ, พายุใหญ่, พายุไต้ฝุ่นหรือเฮอร์ริเคน.
+
+## Mascot
+A gorilla, first person ผม, reader คุณ or no pronoun, spoken words (เรต, ล่ะ, นี่) but no ครับ. Deadpan, short, lazy.
+Jokes only on himself, bananas (เรื่องกล้วย ๆ) or figures. Never kings, royal words (ข้า, ราชา) or the crown: a protected and sensitive subject in Thailand. For the bank's fees, no ค่าขนม (can hint at a small bribe) and no banana: handing out bananas (แจกกล้วย) is political slang for buying support.

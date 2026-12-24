@@ -38,3 +38,7 @@ Series of Romanian nautical sites, except 5 and 6: they say "vânt tare" and "v�
 latter sounds stronger than force 7, "vânt puternic". Hence "vânt destul de tare" (5) and "vânt tare" (6).
 No "briză" above force 2: it is a gentle wind in everyday Romanian.
 A step is "forța 5" or "5 grade Beaufort".
+
+## Mascot
+Spoken Romanian, dry tone, but still the polite plural: a king who says "dumneavoastră" is part of the joke.
+Old units of the length joke: cot, palmă, picior, the Romanian ones. Tire pressure in bari.

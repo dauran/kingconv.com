@@ -56,7 +56,8 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 - Bulgare : les terrains s'y mesurent souvent en décares (1 000 m²), une unité que le site n'a pas.
 - TypeScript est figé en 6.0.3 : `@astrojs/check` 0.9.12 n'accepte pas encore la version 7.
 - Beaufort : les sites de l'OMM et des services météo sont inaccessibles depuis l'environnement de développement. Les seuils en m/s et en nœuds viennent de la table 1100 de l'OMM, ceux en km/h et mph ont été recoupés entre eux et avec une librairie tierce. Une relecture face à la source officielle reste souhaitable.
-- Mascotte : ses textes et les blocs qui en dépendent (copie, frais, calcul mental, questions du quotidien, bananes) n'existent qu'en français et en anglais. Dans les 46 autres langues, le nouveau design s'affiche avec une mascotte muette. À adapter langue par langue, avec le traducteur puis le relecteur : 32 textes chacune.
+- Mascotte : ses 29 textes sont écrits et relus dans les 48 langues. À faire confirmer par un natif si l'occasion se présente : maltais (« bananiet imqaxxra », « x’naqbad nagħmel »), swahili (« nanyanyua » pour soulever un poids), albanais (« Me ca banane », « E shumta »).
+- Mascotte et monarchie : en Thaïlande, le sujet est protégé par la loi. Les textes thaïs ne parlent ni de roi, ni de royaume, ni de couronne, mais le dessin de la force du vent montre toujours la couronne qui s'envole. Le garder ou non sur les pages thaïes est un choix du propriétaire. Même question, plus légère, en malais, en arabe et en persan, où le texte parle de la couronne envolée.
 - JavaScript : 5,0 Ko compressés pour un maximum de 5. Toute nouvelle fonction du convertisseur doit d'abord faire de la place.
 - La taille de la banane de référence (USDA FoodData Central, FDC ID 173944) a été lue dans des copies de la fiche. À comparer un jour avec la fiche officielle.
 
@@ -78,4 +79,5 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | A8 réglée, premier déploiement complet : 48 langues, 25 010 pages et 66 cours réels sur `https://dauran.github.io/kingconv.com/`, identiques au flux de mataf.io. Phases 2, 3 et 4 vérifiées en ligne |
 | 2026-12-24 | Phase 5 préparée : adresse de production, purge du cache, textes sur Cloudflare relus dans les 48 langues |
 | 2026-12-24 | Mise en ligne : `https://kingconv.com` servi par GitHub Pages derrière Cloudflare, en HTTPS et ouvert aux moteurs. 192 pages vérifiées sur 48 langues, Lighthouse en ligne : performance 99 à 100, accessibilité, bonnes pratiques et SEO 100. 48 anciens sous-domaines supprimés |
-| 2026-12-24 | Refonte du design : mascotte, couleurs de l'ancien site, convertisseur dans les deux sens, toutes les unités sur les pages de catégorie, règle graduée, frais bancaires, favicon. Textes français et anglais relus. 150,8 Mo, 5,8 Ko par page en moyenne. Pas encore en ligne |
+| 2026-12-24 | Refonte du design : mascotte, couleurs de l'ancien site, convertisseur dans les deux sens, toutes les unités sur les pages de catégorie, règle graduée, frais bancaires, favicon. Textes français et anglais relus. 150,8 Mo, 5,8 Ko par page en moyenne. En ligne |
+| 2026-12-24 | La mascotte parle dans les 48 langues : blagues adaptées à chaque langue, relues par un autre agent, 46 langues ajoutées. 170,5 Mo, 6,6 Ko par page en moyenne |

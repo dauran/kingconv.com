@@ -38,3 +38,8 @@ Moderate Bokmål for a general audience: Norwegian spelling and words, never Dan
 ## Beaufort scale
 Norwegian names of the scale: stille, flau vind, svak vind, lett bris, laber bris, frisk bris, liten kuling, stiv kuling, sterk kuling, liten storm, full storm, sterk storm, orkan.
 Checked in search results only, the pages could not be opened: results citing Yr and Store norske leksikon, and for forces 8 to 11 results citing Store norske leksikon and NGU, seen by the reviewer.
+
+## Mascot
+Short spoken sentences, first person, deadpan; "du" as elsewhere, small particles welcome (jo, bare). Still moderate Bokmål: kaken, kronen.
+"Halve kongeriket" is the reward in fairy tales; it got "ett mål" (1 000 m²), the land measure people know, though the site does not convert it.
+"Kronen" is both the crown and the currency. Tire pressure in bar.

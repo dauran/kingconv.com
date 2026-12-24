@@ -37,3 +37,8 @@ Standard Lithuanian for the general public.
 Boforto skalė (also spelled Beauforto), unit "balai". Pieced together from search excerpts of Lithuanian sites (toolsy.lt, 77.lt, a sailing glossary);
 meteo.lt could not be reached, so not confirmed as official: štilis, tylus, lengvas, silpnas, vidutinis, gaivus, stiprus, labai stiprus vėjas,
 audra, smarki audra, štormas, smarkus štormas, uraganas. Variants seen: "švelnus" for 3, "beveik audra" for 7, "audringas vėjas" for 8, "stiprus štormas" for 11.
+
+## Mascot
+Dry, spoken Lithuanian in short sentences, first person, straight face. The reader stays "jūs" ("Duokite skaičių").
+Local ideas rather than English ones: pėda, sprindis, uolektis for length; "šešis arus", the size of an allotment garden, for area.
+Tire pressure in bar: "2,4 baro", singular genitive after a decimal.

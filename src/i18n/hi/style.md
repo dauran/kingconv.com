@@ -35,3 +35,7 @@ Standard Hindi (khari boli) in Devanagari, as written on general-public Indian w
 ब्यूफ़ोर्ट पैमाना, forces called बल 0 to बल 12. Terms in the tradition of Hindi geography textbooks. Not checked against
 the India Meteorological Department, whose site could not be reached: they are not to be called official.
 Search excerpts of Hindi Wikipedia give other names for forces 2, 3 and 4 (reported by the reviewer).
+
+## Mascot
+Short spoken sentences, dry tone, masculine first person (मैं, मेरा काम). The reader stays आप with the -ें imperative.
+The speed joke is the tortoise that won the race; no joke about accidents. चलता है is the everyday "good enough". Old units: बित्ता, हाथ.

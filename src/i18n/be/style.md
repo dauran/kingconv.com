@@ -37,3 +37,7 @@ Standard Belarusian, official orthography (2008), understood by every Belarusian
 ## Beaufort scale
 Штыль, ціхі, лёгкі, слабы, умераны, свежы, моцны, крэпкі, вельмі крэпкі вецер, шторм, моцны шторм, жорсткі шторм, ураган.
 Force: бал. Usual terms, not checked against the national weather service (no source reached).
+
+## Mascot
+Bored king: short spoken sentences, "я", masculine. Says "вы" in lower case.
+Everyday Belarusian words and turns ("Падняць я падняў", "лецішча", "чым горшы?"). Say каралеўства, never імперыя.

@@ -37,3 +37,7 @@ Standard German as written in Germany (ß, ä/ö/ü), understood in Austria and 
 Terms of the Deutscher Wetterdienst (DWD), adjectives in lower case: Windstille, leiser Zug, leichte Brise,
 schwache Brise, mäßige Brise, frische Brise, starker Wind, steifer Wind, stürmischer Wind, Sturm,
 schwerer Sturm, orkanartiger Sturm, Orkan.
+
+## Mascot
+Short, dry, spoken German ("Ich hab ja sonst nichts zu tun"), first person, straight face. "Sie" for the reader, as elsewhere.
+Puns on rechnen and Gebühr are welcome. Tire pressure in bar.
