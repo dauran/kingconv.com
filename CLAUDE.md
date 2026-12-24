@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+kingconv.com : convertisseur d'unités et de devises, site statique multilingue, hébergé sur GitHub Pages derrière Cloudflare.
+
+**État : rien n'est encore développé.** Le plan détaillé est dans `docs/PLAN.md`. Lis la section utile avant de coder, et mets à jour ce fichier dès qu'une commande ou un dossier existe vraiment.
+
+## Stack
+
+Bun (runtime, paquets, tests), Astro en sortie statique, TypeScript strict, CSS natif, Biome, Playwright.
+Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajouter une dépendance de production.
+
+## Règles
+
+### URL
+- Un seul domaine, sans sous-domaine : `/{lang}/…`.
+- Segments **en anglais dans toutes les langues**, jamais traduits : `/fr/length/km-mi/`, `/fr/currency/EUR-USD/`.
+- Slash final, codes ISO des devises en majuscules, tout le reste en minuscules.
+- Une URL publiée ne change plus.
+- Aucune redirection ni correspondance avec l'ancien site.
+
+### Conversions
+- Chaque facteur cite sa source (BIPM, NIST) et a un test avec une valeur de référence.
+- On arrondit à l'affichage, jamais dans le calcul.
+- Gallon, tonne, once : toujours préciser la variante.
+
+### Cours des devises
+- Source : `https://www.mataf.io/api/conv/app/v1/iphone` (XML ISO-8859-1, base EUR, sans CORS).
+- Récupérés au build, jamais appelés depuis le navigateur.
+- Seules les devises de la liste blanche sont publiées. Le flux contient des codes obsolètes et des cours douteux.
+- Validation en échec : on garde le dernier cours valide et on fait échouer le workflow. On ne publie jamais un cours suspect.
+
+### Traductions
+- Aucun texte visible en dur dans un composant.
+- Noms de devises et d'unités : CLDR d'abord. Nombres et dates : `Intl`.
+- Pas de nom d'unité injecté au milieu d'une phrase : ça casse dans les langues à déclinaisons.
+- Toute traduction est relue par **un agent différent du traducteur**, avec un contexte vierge, qui juge le style autant que le sens.
+- Modifier un texte annule sa validation. Une langue non entièrement validée n'est pas publiée.
+- Ne jamais marquer soi-même un texte comme relu pour débloquer la CI.
+
+### Taille du site
+- Limite GitHub Pages : 1 Go. Chaque page est multipliée par le nombre de langues : chiffre l'impact avant d'ajouter un type de page.
+
+## Legacy
+
+Le repo `kingconv-legacy` sert de référence fonctionnelle uniquement. Tout ce qui est utile est résumé dans `docs/legacy-audit.md`.
+Ne copie ni code, ni traduction, ni facteur de conversion.
+
+## Git
+
+- Commits atomiques : un sujet par commit, et le projet reste fonctionnel à chaque commit.
+- Conventional Commits en anglais : `feat:`, `fix:`, `docs:`, `chore:`, `i18n(fr):`.
+- Jamais de secret ni de contenu de `dist/` dans le repo.
+- La documentation est en français, le code et ses commentaires en anglais.
