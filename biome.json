@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!bun.lock", "!src/i18n/**/review.json", "!public/*.svg"]
+    "includes": ["**", "!**/*.md", "!bun.lock", "!src/i18n/**/review.json", "!**/*.svg"]
   },
   "formatter": {
     "indentStyle": "space",
