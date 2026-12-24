@@ -19,6 +19,10 @@
     "note": "Read by screen readers only: name of the bar with the categories (length, area, currencies…) at the top of every page.",
     "max": 40
   },
+  "nav.theme": {
+    "note": "Button in the footer of every page: switches between the light and the dark theme. It does not say which one is on. Use the usual words of software in the language, such as “Light / dark mode”.",
+    "max": 30
+  },
   "conv.label": {
     "note": "Read by screen readers only: name of the converter form.",
     "max": 30
@@ -637,6 +641,10 @@
   },
   "privacy.input": {
     "note": "Paragraph.",
+    "max": 200
+  },
+  "privacy.theme": {
+    "note": "Paragraph. The choice made with the button nav.theme is saved in the browser itself and nowhere else.",
     "max": 200
   },
   "privacy.hosting": {

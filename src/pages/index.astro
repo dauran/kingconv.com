@@ -17,6 +17,7 @@ const languages = publishedLocales.toSorted((a, b) => a.name.localeCompare(b.nam
     {!isIndexable && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={absoluteUrl('')} />
     <link rel="icon" href="favicon.svg" />
+    <script is:inline src="theme.js"></script>
   </head>
   <body>
     <header><a class="brand" href="./">KingConv</a></header>
