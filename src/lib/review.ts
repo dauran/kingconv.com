@@ -11,6 +11,8 @@ import { currencyName, unitName, unitSymbol, unitsOf } from './names';
 export interface Note {
   note: string;
   max: number;
+  /** The page does without it: a language can be published before it is translated. */
+  optional?: true;
 }
 export type Notes = Readonly<Record<string, Note>>;
 
@@ -86,7 +88,7 @@ const variables = (text: string): string =>
 export function checkMessages(messages: Messages, source: Messages, notes: Notes): string[] {
   const problems = Object.keys(source)
     // A correction of CLDR made for English has no note, and concerns no other language.
-    .filter((key) => messages[key] === undefined && notes[key])
+    .filter((key) => messages[key] === undefined && notes[key] && !notes[key].optional)
     .map((key) => `missing text "${key}"`);
   for (const [key, text] of Object.entries(messages)) {
     const original = source[key];

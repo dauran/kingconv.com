@@ -35,6 +35,12 @@ describe('mistakes in translations', () => {
     expect(check({ a: 'De {x} à {y}', b: 'Oui', 'unit.zzz': '?' })).toContain('unknown text');
   });
 
+  test('an optional text can be missing, but not wrong', () => {
+    const optional: Notes = { ...notes, b: { note: 'Joke.', max: 5, optional: true } };
+    expect(checkMessages({ a: 'De {x} à {y}' }, source, optional)).toEqual([]);
+    expect(checkMessages({ a: 'De {x} à {y}', b: 'Sauver' }, source, optional)).toHaveLength(1);
+  });
+
   test('counts characters as people see them', () => {
     expect(check({ a: '{x}{y}', b: 'कि॰मी' })).toBe('');
   });
