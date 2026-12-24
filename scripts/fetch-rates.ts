@@ -4,7 +4,7 @@
  * Environment:
  * - RATES_SOURCE: fixture (default), xml or json
  * - RATES_JSON_URL: address of the JSON API, for the json source
- * - SITE_URL, BASE_PATH: where to read the last published rates
+ * - RATES_PUBLISHED_URL: where to read the last published rates, by default on SITE_URL and BASE_PATH
  * - RATES_ALLOW_CHANGE: codes allowed to move by more than 20 %, separated by commas or spaces
  * - PRODUCTION: when set, the fixture is refused
  *
@@ -65,9 +65,13 @@ async function readSource(): Promise<Rates> {
 }
 
 async function readPrevious(): Promise<Rates | undefined> {
-  if (source === 'fixture' || !env.SITE_URL) return undefined;
+  if (source === 'fixture') return undefined;
   const base = (env.BASE_PATH ?? '/').replace(/\/*$/, '/');
-  const text = await download(new URL(`${base}data/rates.json`, env.SITE_URL).href);
+  const url =
+    env.RATES_PUBLISHED_URL ||
+    (env.SITE_URL && new URL(`${base}data/rates.json`, env.SITE_URL).href);
+  if (!url) return undefined;
+  const text = await download(url);
   return text === undefined ? undefined : parseJson(text);
 }
 
