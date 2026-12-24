@@ -38,3 +38,7 @@ Standard Slovenian, plain and neutral.
 ## Beaufort scale
 "Beaufortova lestvica"; force: jakost; one step: stopnja. Usual Slovenian series, found in search summaries citing enavtika.si
 and znanjesveta.com; the pages were not opened. Not compared with the table of the weather service (ARSO).
+
+## Mascot
+The gorilla king speaks in the first person, deadpan, in everyday Slovenian; the reader stays "vi".
+Puns only Slovenian has: pretvarjati / pretvarjati se (speed), psi = dogs (pressure). Bare psi is fine after a figure here.
