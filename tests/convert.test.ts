@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test';
+import { bananas } from '../src/data/bananas';
 import { directedPairs } from '../src/data/units/pages';
 import { type Request, resultText, sourceText } from '../src/lib/convert';
-import { linearFormula, temperatureFormula } from '../src/lib/convert/formula';
+import { bananaText } from '../src/lib/convert/bananas';
+import {
+  isLinear,
+  linearFormula,
+  mentalRule,
+  rulerScale,
+  temperatureFormula,
+} from '../src/lib/convert/formula';
 import { convertUnits } from '../src/lib/convert/units';
 import { numberStyle } from '../src/lib/number-style';
 import { parseJson } from '../src/lib/rates/parse';
@@ -83,6 +91,47 @@ describe('formulas', () => {
       }
     }
   });
+});
+
+describe('rules of thumb', () => {
+  const rule = (category: string, from: string, to: string) => {
+    const found = mentalRule(category, from, to);
+    return found && `× ${found.times} ÷ ${found.by}`;
+  };
+
+  test('are the ones people know', () => {
+    expect(rule('length', 'km', 'mi')).toBe('× 5 ÷ 8');
+    expect(rule('length', 'mi', 'km')).toBe('× 8 ÷ 5');
+    expect(rule('length', 'ft', 'in')).toBeUndefined();
+  });
+
+  test('stay within 2 % of the exact result, and announce their real error', () => {
+    for (const { category, from, to } of directedPairs) {
+      const found = isLinear(category) && mentalRule(category, from, to);
+      if (!found) continue;
+      const factor = convertUnits(category, 1, from, to) ?? Number.NaN;
+      expect(found.error).toBeLessThanOrEqual(0.02);
+      expect(Math.abs(found.times / found.by / factor - 1)).toBeCloseTo(found.error, 12);
+    }
+  });
+});
+
+test('the second scale of the ruler lines up with the first one', () => {
+  // 100 km are 62.137 mi: 5 mi are 8.0467 % of the ruler.
+  const { step, width, count } = rulerScale('length', 'km', 'mi');
+  expect([step, count]).toEqual([5, 13]);
+  expect(width).toBeCloseTo(8.04672, 5);
+});
+
+test('bananas: 1 km is 5,260 of them, 1 kg is 8.47', () => {
+  const count = (category: string, from: string): string => {
+    const { unit, size } = bananas[category] ?? { unit: '', size: Number.NaN };
+    return bananaText(category, 1, from, unit, size, en);
+  };
+  // USDA FoodData Central, FDC ID 173944: 118 g, 7 to 7-7/8 in.
+  expect(count('length', 'km')).toBe('5,260');
+  expect(count('mass', 'kg')).toBe('8.47');
+  expect(count('mass', 'g')).toBe('0.00847');
 });
 
 describe('pages and links', () => {

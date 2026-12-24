@@ -66,3 +66,46 @@ export function temperatureFormula(
       throw new Error(`no formula from ${from} to ${to}`);
   }
 }
+
+/** Nice enough to be used without a calculator: "× 5 ÷ 8", "× 30", "÷ 28". */
+export interface MentalRule {
+  times: number;
+  by: number;
+  /** Relative distance to the exact result. */
+  error: number;
+}
+
+const MENTAL_ERROR = 0.02;
+
+/** The simplest rule of thumb within 2 %, if there is one and if the formula is not as simple. */
+export function mentalRule(category: string, from: string, to: string): MentalRule | undefined {
+  const factor = convertUnits(category, 1, from, to) ?? Number.NaN;
+  const isShort = (value: number): boolean =>
+    Math.abs(Number(value.toPrecision(2)) / value - 1) < 1e-12;
+  if (isShort(factor) || isShort(1 / factor)) return undefined;
+  // Tens are easy, whatever their size.
+  const effort = (n: number): number => (n % 10 === 0 ? n / 10 + 3 : n);
+  let best: MentalRule | undefined;
+  let least = Number.POSITIVE_INFINITY;
+  for (let times = 1; times <= 30; times += 1) {
+    for (let by = 1; by <= 30; by += 1) {
+      if (times === by || (Math.max(times, by) > 12 && Math.min(times, by) > 1)) continue;
+      const error = Math.abs(times / by / factor - 1);
+      const cost = effort(times) + effort(by);
+      if (error <= MENTAL_ERROR && cost < least) {
+        best = { times, by, error };
+        least = cost;
+      }
+    }
+  }
+  return best;
+}
+
+/** Second scale of a double ruler whose first scale goes from 0 to 100. */
+export function rulerScale(category: string, from: string, to: string) {
+  const length = convertUnits(category, 100, from, to) ?? Number.NaN;
+  // The smallest of 1, 2 or 5 times a power of ten that leaves room for its label.
+  const power = 10 ** Math.floor(Math.log10(length * 0.08));
+  const step = [1, 2, 5, 10].map((n) => n * power).find((n) => n >= length * 0.08) ?? length;
+  return { step, width: (step / length) * 100, count: Math.floor(length / step + 1e-9) + 1 };
+}
