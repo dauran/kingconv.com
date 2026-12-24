@@ -7,9 +7,9 @@ Mis à jour dans chaque PR. Une nouvelle session commence par ce fichier : elle 
 - [x] Préparation : licence, règles, audit, plan
 - [x] Phase 0 : fondations
 - [ ] Phase 1 : moteur de conversion et cours
-- [ ] Phase 2 : le site en anglais et en français
-- [ ] Phase 3 : chaîne de traduction et vague 1
-- [ ] Phase 4 : vagues 2 et 3
+- [x] Phase 2 : le site en anglais et en français
+- [x] Phase 3 : chaîne de traduction et vague 1
+- [x] Phase 4 : vagues 2 et 3
 - [ ] Phase 5 : mise en ligne sur `kingconv.com` (seulement sur demande du propriétaire)
 
 ## Actions réservées au propriétaire
@@ -23,13 +23,14 @@ Détail dans la [section 14 du plan](PLAN.md#14-actions-réservées-au-propriét
 - [ ] A5. Donner le feu vert à la bascule du domaine (phase 5)
 - [ ] A6. Déclarer le site dans Search Console (phase 5)
 - [ ] A7. Publier l'API JSON sur mataf.io (non bloquant)
-- [ ] A8. **Bloquant** : laisser GitHub Actions lire `https://www.mataf.io/api/conv/app/v1/iphone` (côté Cloudflare de mataf.io, une règle WAF « Skip » pour ce seul chemin), puis relancer le workflow Deploy
+- [x] A8. Laisser GitHub Actions lire `https://www.mataf.io/api/conv/app/v1/iphone` (phase 1)
 
 ## Points ouverts
 
 Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 
-- **Déploiement bloqué, action A8** : le flux XML s'ouvre normalement ailleurs, mais mataf.io répond 403 aux machines de GitHub Actions. C'est la page de vérification de Cloudflare (« Just a moment… »), qu'un script ne peut pas passer. Sans cours valide, rien n'est déployé : c'est le comportement voulu. Le site de test montre donc encore la page de la phase 0, et le critère de la phase 1 (cours réels publiés par la tâche planifiée) n'est pas vérifié. Les cases des phases 1 à 4 restent décochées tant que ce n'est pas réglé, même quand leur code est mergé.
+- Phase 1, dernière vérification : le workflow Deploy publie de vrais cours quand il est lancé à la main, mais son déclenchement quotidien (5 h 23 UTC) n'a pas encore eu lieu depuis le déblocage de la source. Cocher la phase 1 après le premier passage réussi.
+- Si le 403 de mataf.io revient (« Just a moment… » dans le log), c'est la protection anti-robots de son Cloudflare. Le site est alors déployé avec les derniers cours valides et leur vraie date, puis le workflow finit en erreur.
 - Force du vent, dans toutes les langues : les tables officielles des services météo ne sont pas accessibles depuis l'environnement de développement. Les noms ont été relus, mais pas comparés à ces tables. Doutes connus : indonésien (6), turc (10), thaï, serbe (5 à 11), ukrainien (7, 8 et 11), roumain (3 à 6), bulgare (8 à 11), grec (11), italien (11), arabe (8 à 11), japonais, biélorusse (7, 8 et 11), afrikaans (0, 1 et 11), gallois (8), irlandais (2, 4, 5 et 6), persan (1, 7 et 12), hindi (2 à 4), filipino, lituanien (3, 7, 8 et 11), macédonien, malais, slovaque (2, 3 et 6), slovène (1), albanais, swahili (5 à 9) et maltais. Pour le swahili, l'albanais et le maltais, aucune échelle publiée n'a été trouvée : les noms ont été composés par le traducteur. Le suédois reprend l'ancienne échelle de SMHI, qui emploie aujourd'hui des termes plus larges.
 - Allemand : la page légale s'appelle « Rechtliche Hinweise » et non « Impressum », car elle ne donne pas d'adresse postale. Savoir si le droit allemand en exige une pour ce site est une question pour le propriétaire.
 - Ukrainien : « сол » ou « соль » pour le sol péruvien, « Ранкіна » ou « Ренкіна », à faire trancher par un natif si l'occasion se présente.
@@ -55,3 +56,4 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | Phase 4 : début de la vague 3, dix langues validées (hu, pl, ja, zh-hans, zh-hant, nl, cs, af, be, ca). 28 langues, 14 590 pages, 70,5 Mo |
 | 2026-12-24 | Phase 4 : neuf langues de plus (da, cy, fa, et, fi, fil, hi, is, ga). 37 langues, 19 279 pages, 93,9 Mo |
 | 2026-12-24 | Phase 4 : onze dernières langues validées (lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw). Les 48 langues sont prêtes : 25 010 pages, 122,3 Mo. Leur publication sur le site de test attend l'action A8 |
+| 2026-12-24 | A8 réglée, premier déploiement complet : 48 langues, 25 010 pages et 66 cours réels sur `https://dauran.github.io/kingconv.com/`, identiques au flux de mataf.io. Phases 2, 3 et 4 vérifiées en ligne |
