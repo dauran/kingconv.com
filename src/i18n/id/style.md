@@ -35,3 +35,7 @@ Standard Indonesian as used in Indonesia (KBBI and EYD spelling), not Malay.
 A level is "skala 0" to "skala 12", as in "6 skala Beaufort". Published Indonesian lists differ. Terms used here, from weak to strong:
 tenang, angin sangat lemah, angin lemah, angin sepoi-sepoi, angin sedang, angin segar, angin kuat,
 angin kencang, angin ribut, angin ribut hebat, badai, badai dahsyat, topan.
+
+## Mascot
+Speaks as "saya", sometimes of itself as "raja". Addresses the reader as "Anda", like the rest of the site.
+Spoken, relaxed Indonesian (kok, cuma, biar saya), short dry sentences, no slang such as "gue" or "nggak".
