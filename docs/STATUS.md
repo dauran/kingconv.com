@@ -16,8 +16,8 @@ Mis à jour dans chaque PR. Une nouvelle session commence par ce fichier : elle 
 
 Détail dans la [section 14 du plan](PLAN.md#14-actions-réservées-au-propriétaire).
 
-- [ ] A1. Activer GitHub Pages, source « GitHub Actions » (phase 0)
-- [ ] A2. Activer Secret scanning et Push protection (phase 0)
+- [x] A1. Activer GitHub Pages, source « GitHub Actions » (phase 0)
+- [x] A2. Activer Secret scanning et Push protection (phase 0)
 - [ ] A3. Fournir les informations des mentions légales (phase 4)
 - [ ] A4. Créer le secret et la variable Cloudflare dans GitHub (phase 4)
 - [ ] A5. Donner le feu vert à la bascule du domaine (phase 4)
