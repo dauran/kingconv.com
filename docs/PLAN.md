@@ -459,7 +459,7 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 | A5 | Phase 5 | Feu vert explicite avant de modifier le DNS : le domaine est en production |
 | A6 | Phase 5 | Déclarer `kingconv.com` et l'index des sitemaps dans Search Console |
 | A7 | Quand possible | Publier l'API JSON ([contrat](rates-api.md)). Le flux XML suffit pour le lancement |
-| A8 | Phase 1, bloquant | Côté mataf.io, laisser GitHub Actions lire le flux XML `/api/conv/app/v1/iphone` : il répond 403 à ses machines, donc rien ne se déploie |
+| A8 | Phase 1, bloquant | Côté mataf.io, laisser GitHub Actions lire le flux XML `/api/conv/app/v1/iphone` : Cloudflare lui oppose une page de vérification (403), donc rien ne se déploie |
 
 ## Sources
 
