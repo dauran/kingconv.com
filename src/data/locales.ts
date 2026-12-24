@@ -99,7 +99,7 @@ export const locales: readonly Locale[] = [
     cldr: 'fa',
     dir: 'rtl',
     currency: 'IRR',
-    published: false,
+    published: true,
   },
   { code: 'fi', tag: 'fi', name: 'Suomi', cldr: 'fi', published: false },
   { code: 'fil', tag: 'fil', name: 'Filipino', cldr: 'fil', currency: 'PHP', published: false },
