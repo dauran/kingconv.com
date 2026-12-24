@@ -6,6 +6,9 @@ An Caighdeán Oifigiúil, plain modern Irish for the general public, with no str
 - Plain and neutral. Singular "tú" when the reader is addressed, as Irish public websites do.
 - Titles and headings are nouns ("Tiontaire faid"). Descriptions may use the imperative ("Tiontaigh…").
 
+## Mascot
+- "Tú" to the reader. Short, dry, spoken Irish built on idioms (préachta, slán le, plaic a bhaint as), no dialect verb forms.
+
 ## Mutations and variables
 - Variables never change form. "Go" (h before a vowel) and names in the genitive are avoided: "Tiontú idir {a} agus {b}", "{a}/{b}: ráta malairte". {from}, {to} and {name} stand apart.
 - "Ó" and "Go dtí" are the labels of the two lists: nothing after "go dtí" mutates.
