@@ -8,14 +8,15 @@ const page = pageContext(Astro.params.lang, 'about/');
 const { t } = page;
 ---
 
-<Base page={page} title={t('about.title')} description={t('about.description')} name={t('about.name')}>
-  <h1>{t('about.title')}</h1>
-  <p>{t('about.intro')}</p>
-  <h2>{t('about.sources')}</h2>
-  <p>{t('about.factors')}</p>
-  <p>{t('about.rates')}</p>
-  <p>{t('about.names')}</p>
-  <h2>{t('about.report')}</h2>
-  <p>{t('about.report.text')}</p>
-  <p><a href={ISSUES_URL}>{t('about.report.link')}</a></p>
+<Base page={page} title={t('about.title')} description={t('about.description')} name={t('about.name')} h1={t('about.title')}>
+  <section class="text">
+    <p>{t('about.intro')}</p>
+    <h2>{t('about.sources')}</h2>
+    <p>{t('about.factors')}</p>
+    <p>{t('about.rates')}</p>
+    <p>{t('about.names')}</p>
+    <h2>{t('about.report')}</h2>
+    <p>{t('about.report.text')}</p>
+    <p><a href={ISSUES_URL}>{t('about.report.link')}</a></p>
+  </section>
 </Base>

@@ -2,7 +2,15 @@ import { expect, test } from '@playwright/test';
 import { locales } from '../src/data/locales';
 
 /** Long words and long names break small screens first. */
-const pages = ['', 'volume/', 'wind-force/', 'volume/usgal-l/', 'currency/BAM/', 'legal/'];
+const pages = [
+  '',
+  'volume/',
+  'wind-force/',
+  'volume/usgal-l/',
+  'mass/kg-lb/',
+  'currency/BAM/',
+  'legal/',
+];
 
 test.use({ viewport: { width: 320, height: 640 } });
 
@@ -14,8 +22,13 @@ for (const { code, tag, dir } of locales.filter(({ published }) => published)) {
       const { direction, overflow, cut } = await page.evaluate(() => ({
         direction: getComputedStyle(document.body).direction,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        // Scrollable tables are fine: nothing else may be wider than its box.
-        cut: [...document.querySelectorAll('h1, h2, p, a, label, output, button')]
+        // Scrollable tables are fine, like the tip of the bubble and the labels of the ruler:
+        // nothing else may be wider than its box.
+        cut: [
+          ...document.querySelectorAll(
+            'h1, h2, p:not(.king p, .ruler p), a, label, output, button',
+          ),
+        ]
           .filter((element) => element.scrollWidth > element.clientWidth + 1 && element.clientWidth)
           .map((element) => element.textContent?.trim()),
       }));
@@ -56,6 +69,6 @@ test('from right to left, equations and minus signs keep their order', async ({ 
   expect(await order('output span', ['1', 'كم', '='])).toEqual(['=', 'كم', '1']);
   await page.goto('ar/temperature/');
   await page.locator('input').fill('-40');
-  await expect(page.locator('output b')).toContainText('40');
-  expect(await order('output b', ['-', '40', 'ف'])).toEqual(['ف', '-', '40']);
+  await expect(page.locator('[data-u="f"]')).toContainText('40');
+  expect(await order('li:nth-child(2) span', ['-', '40', 'ف'])).toEqual(['ف', '-', '40']);
 });

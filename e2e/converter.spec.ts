@@ -2,8 +2,9 @@ import { expect, type Page, test } from '@playwright/test';
 
 const result = (page: Page) => page.locator('output b');
 const from = (page: Page) => page.getByRole('combobox', { name: 'From' });
-const to = (page: Page) => page.getByRole('combobox', { name: 'To' });
-const value = (page: Page) => page.getByRole('textbox');
+const to = (page: Page) => page.getByRole('combobox', { name: 'To', exact: true });
+const value = (page: Page) => page.getByRole('textbox', { name: /^From/ });
+const other = (page: Page) => page.getByRole('textbox', { name: /^To/ });
 
 test.describe('units', () => {
   test.beforeEach(({ page }) => page.goto('en/length/km-mi/'));
@@ -18,9 +19,38 @@ test.describe('units', () => {
     await expect(result(page)).toHaveText('26.09759 mi');
   });
 
+  test('converts back when the second field is typed', async ({ page }) => {
+    await other(page).fill('26.2');
+    await expect(value(page)).toHaveValue('42.16481');
+    await expect(result(page)).toHaveText('42.16481 km');
+    await expect(page.locator('output')).toContainText('26.2 mi =');
+    // Changing a unit keeps the value that was typed, not the one that was computed.
+    await to(page).selectOption('m');
+    await expect(other(page)).toHaveValue('26.2');
+    await expect(value(page)).toHaveValue('0.0262');
+    await value(page).fill('2');
+    await expect(other(page)).toHaveValue('2,000');
+  });
+
+  test('offers usual values', async ({ page }) => {
+    await other(page).fill('3');
+    await page.getByRole('button', { name: '50', exact: true }).click();
+    await expect(value(page)).toHaveValue('50');
+    await expect(result(page)).toHaveText('31.06856 mi');
+  });
+
+  test('counts in bananas', async ({ page }) => {
+    await expect(page.locator('[data-ban]')).toHaveText('5,260');
+    await value(page).fill('2');
+    await expect(page.locator('[data-ban]')).toHaveText('10,500');
+    await value(page).fill('');
+    await expect(page.locator('[data-ban]')).toHaveText('–');
+  });
+
   test('asks for a number', async ({ page }) => {
     await value(page).fill('abc');
     await expect(page.locator('output')).toHaveText('Enter a number');
+    await expect(other(page)).toHaveValue('');
   });
 
   test('swaps the units', async ({ page }) => {
@@ -49,6 +79,29 @@ test.describe('units', () => {
   });
 });
 
+test('copies the result', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('en/length/km-mi/');
+  await page.getByRole('button', { name: 'Copy' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('0.6213712');
+  await expect(page.getByRole('button', { name: 'Copy', exact: true })).toBeVisible();
+});
+
+test('a category shows every unit at once', async ({ page }) => {
+  await page.goto('en/length/');
+  await expect(page.locator('[data-u]')).toHaveCount(9);
+  await value(page).fill('2');
+  await expect(page.locator('[data-u="mi"]')).toHaveText('1.242742');
+  await from(page).focus();
+  await expect(from(page).locator('option')).toHaveCount(9);
+  await from(page).selectOption('ft');
+  await expect(page.locator('[data-u="in"]')).toHaveText('24');
+  await value(page).fill('two');
+  await expect(page.locator('[data-u="in"]')).toHaveText('–');
+  await expect(page.locator('output')).toHaveText('Enter a number');
+});
+
 test('says so when the list cannot be loaded, then tries again', async ({ page }) => {
   await page.goto('en/length/km-mi/');
   await page.route('**/units.json', (route) => route.abort());
@@ -73,11 +126,28 @@ test('wind converts to the Beaufort scale and back', async ({ page }) => {
   await expect(result(page)).toHaveText('62–74 km/h');
 });
 
+test('wind: the slider and the table follow the converter', async ({ page }) => {
+  await page.goto('en/wind-force/');
+  const row = page.locator('.wind .on');
+  await expect(row).toContainText('Fresh breeze');
+  await page.getByRole('slider').fill('70');
+  await expect(value(page)).toHaveValue('70');
+  await expect(result(page)).toHaveText('8 Bft');
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('62–74');
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await value(page).fill('12');
+  await expect(row).toContainText('118');
+  await expect(page.getByRole('slider')).toHaveValue('12');
+});
+
 test('home page: choosing a category changes the units', async ({ page }) => {
   await page.goto('en/');
   await expect(result(page)).toContainText('EUR');
   await page.getByRole('combobox', { name: 'Category' }).selectOption('mass');
   await expect(result(page)).toHaveText('2.204623 lb');
+  await expect(page.locator('.king')).toHaveClass('king k-mass');
+  await expect(page.locator('.king p')).toHaveText('I lift. You count.');
   await expect(from(page).locator('option')).toHaveCount(9);
   await page.getByRole('combobox', { name: 'Category' }).selectOption('currency');
   await expect(from(page).locator('option')).toHaveCount(66);
@@ -107,8 +177,22 @@ test.describe('currencies', () => {
     await page.goto('en/currency/EUR-USD/');
     await expect(result(page)).toHaveText('2.00 USD');
     await expect(page.locator('.formula').first()).toHaveText('1 EUR = 2 USD');
-    await expect(page.locator('tbody tr').nth(3)).toHaveText('10 20.00');
+    await expect(page.locator('tbody tr').nth(3)).toHaveText(/^\s*10\s+20\.00\s+10\s+5\.00\s*$/);
     await expect(page.locator('time')).toHaveAttribute('datetime', day(1));
+  });
+
+  test('takes the fees off', async ({ page }) => {
+    await page.route('**/data/rates.json', (route) => route.fulfill({ json: rates(2, day(1)) }));
+    await page.goto('en/currency/EUR-USD/');
+    const [net, bank] = [page.locator('[data-net]').first(), page.locator('[data-net]').last()];
+    await value(page).fill('100');
+    await expect(net).toHaveText('196.00 USD');
+    await expect(bank).toHaveText('4.00 USD');
+    await page.getByText('5%').click();
+    await expect(net).toHaveText('190.00 USD');
+    await other(page).fill('1000');
+    await expect(value(page)).toHaveValue('500.00');
+    await expect(net).toHaveText('950.00 USD');
   });
 
   test('shows no figure when the rate is too old', async ({ page }) => {

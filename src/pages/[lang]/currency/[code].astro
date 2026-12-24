@@ -13,13 +13,14 @@ import { currencyCountries } from '../../../lib/names';
 import { formatRate } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { crossRate } from '../../../lib/rates/age';
-import { buildTime, currentRates } from '../../../lib/rates/current';
+import { buildTime, currentRates, usualAmount } from '../../../lib/rates/current';
 
 export const getStaticPaths = () => forEachLocale(currencies.map((code) => ({ params: { code } })));
 
 const { lang, code } = Astro.params;
 const page = pageContext(lang, `currency/${code}/`);
 const { t, link, currency, style, locale } = page;
+const step = usualAmount(code);
 const to = code === 'USD' ? 'EUR' : 'USD';
 const cross = crossRate(currentRates, code, to, buildTime);
 const name = currency(code);
@@ -34,34 +35,45 @@ const rate = (from: string, target: string) => {
   page={page}
   title={t('fx.code.title', { name, code })}
   description={t('fx.code.description', { code })}
+  category="currency"
+  h1={name}
+  small={code}
   trail={[[t('cat.currency.name'), 'currency/']]}
   name={code}
 >
-  <h1>{name} <small>{code}</small></h1>
-  <Converter page={page} category="currency" from={code} to={to} />
-  <RateDate page={page} pair={`${code} ${to}`} date={cross?.updatedAt} />
-  {officialRateOnly.has(code) && <p class="warning">{t('fx.official')}</p>}
-  <h2>{t('fx.code.majors')}</h2>
-  <table class="pair">
-    <thead><tr><td></td><th>1 {code}</th></tr></thead>
-    <tbody>
-      {
-        majors.map((other) => (
-          <tr>
-            <th>{currency(other)}</th>
-            <td><span data-fx={`${code} ${other}`}>{rate(code, other)}</span> {other}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <Converter slot="hero" page={page} category="currency" from={code} to={to} quick={[1, 5, 10, 20, 50, 100].map((n) => n * step)} />
+  <section class="tint cols">
+    <div>
+      <h2>{t('fx.code.majors')}</h2>
+      <table class="pair">
+        <thead><tr><td></td><th>1 {code}</th></tr></thead>
+        <tbody>
+          {
+            majors.map((other) => (
+              <tr>
+                <th>{currency(other)}</th>
+                <td><span data-fx={`${code} ${other}`}>{rate(code, other)}</span> {other}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="cards">
+      <div>
+        <RateDate page={page} pair={`${code} ${to}`} date={cross?.updatedAt} />
+      </div>
+      {officialRateOnly.has(code) && <p class="warning">{t('fx.official')}</p>}
+      <div>
+        <h2>{t('fx.code.countries')}</h2>
+        <ul class="plain">{currencyCountries(locale, code).map((country) => <li>{country}</li>)}</ul>
+      </div>
+    </div>
+  </section>
   <Links
-    compact
     title={t('fx.code.pairs')}
     links={directedCurrencyPairs
       .filter(([from]) => from === code)
       .map(([from, target]) => ({ href: link(`currency/${from}-${target}/`), text: target }))}
   />
-  <h2>{t('fx.code.countries')}</h2>
-  <ul class="plain">{currencyCountries(locale, code).map((country) => <li>{country}</li>)}</ul>
 </Base>

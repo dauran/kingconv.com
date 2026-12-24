@@ -21,10 +21,17 @@ const languages = publishedLocales.toSorted((a, b) => a.name.localeCompare(b.nam
   <body>
     <header><a class="brand" href="./">KingConv</a></header>
     <main>
-      <h1>{texts.heading}</h1>
-      <ul class="links" id="languages">
+      <div class="hero">
+        <div class="top">
+          <h1>{texts.heading}</h1>
+          <div class="king"></div>
+        </div>
+      </div>
+      <section>
+      <ul class="chips" id="languages">
         {languages.map(({ code, tag, name, dir }) => <li><a href={`${code}/`} lang={tag} hreflang={tag} dir={dir}>{name}</a></li>)}
       </ul>
+      </section>
     </main>
     <script is:inline>
       {

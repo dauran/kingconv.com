@@ -1,0 +1,34 @@
+---
+import { decimalsOf } from '../lib/convert';
+import { formatNumber } from '../lib/number';
+import type { PageContext } from '../lib/page';
+
+interface Props {
+  page: PageContext;
+  /** Amount shown by the converter when the page opens, in the target currency. */
+  total: number;
+  to: string;
+}
+const { page, total, to } = Astro.props;
+const { maybe, percent, style } = page;
+const title = maybe('fx.fees');
+const money = (value: number) =>
+  `${formatNumber(value, style, decimalsOf(to), decimalsOf(to))} ${to}`;
+const START = 2;
+---
+
+{
+  title && (
+    <section class="fees">
+      <fieldset aria-describedby="fees">
+        <legend><h2>{title}</h2></legend>
+        <p id="fees">{maybe('fx.fees.text')}</p>
+        {[0, 1, 2, 3, 5].map((fee) => (
+          <label><input type="radio" name="fee" form="conv" autocomplete="off" value={fee} checked={fee === START} />{percent(fee / 100)}</label>
+        ))}
+      </fieldset>
+      <p>{maybe('fx.fees.net')}<b data-net>{money(total * (1 - START / 100))}</b></p>
+      <p>{maybe('fx.fees.bank')}<b data-net>{money((total * START) / 100)}</b></p>
+    </section>
+  )
+}

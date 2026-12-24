@@ -16,14 +16,22 @@ const to = locale.currency ?? 'EUR';
 const cross = crossRate(currentRates, 'USD', to, buildTime);
 ---
 
-<Base page={page} title={t('cat.currency.title')} description={t('cat.currency.description')} name={t('cat.currency.name')}>
-  <h1>{t('cat.currency.h1')}</h1>
-  <Converter page={page} category="currency" from="USD" to={to} />
-  <RateDate page={page} pair={`USD ${to}`} date={cross?.updatedAt} />
+<Base
+  page={page}
+  title={t('cat.currency.title')}
+  description={t('cat.currency.description')}
+  category="currency"
+  h1={t('cat.currency.h1')}
+  name={t('cat.currency.name')}
+>
+  <Converter slot="hero" page={page} category="currency" from="USD" to={to} quick={[1, 5, 10, 20, 50, 100, 500]} />
   <Links
     title={t('fx.all')}
     links={currencies.toSorted().map((code) => ({ href: link(`currency/${code}/`), text: `${code} ${currency(code)}` }))}
   />
-  <h2>{t('about.heading')}</h2>
-  <p>{t('cat.currency.about')}</p>
+  <section class="tint">
+    <h2>{t('about.heading')}</h2>
+    <RateDate page={page} pair={`USD ${to}`} date={cross?.updatedAt} />
+    <p class="text">{t('cat.currency.about')}</p>
+  </section>
 </Base>

@@ -8,18 +8,19 @@ const page = pageContext(Astro.params.lang, 'legal/');
 const { t } = page;
 ---
 
-<Base page={page} title={t('legal.title')} description={t('legal.description')} name={t('legal.name')}>
-  <h1>{t('legal.name')}</h1>
-  <dl>
-    <dt>{t('legal.publisher')}</dt>
-    <dd>{PUBLISHER} – {t('legal.personal')}</dd>
-    <dt>{t('legal.hosting')}</dt>
-    {HOSTS.map(({ name, url }) => <dd><a href={url}>{name}</a></dd>)}
-    <dt>{t('legal.contact')}</dt>
-    <dd><a href={ISSUES_URL}>{t('about.report.link')}</a></dd>
-  </dl>
-  <h2>{t('legal.accuracy')}</h2>
-  <p>{t('legal.accuracy.text')}</p>
-  <h2>{t('legal.copyright')}</h2>
-  <p>{t('legal.copyright.text')}</p>
+<Base page={page} title={t('legal.title')} description={t('legal.description')} name={t('legal.name')} h1={t('legal.name')}>
+  <section class="text">
+    <dl>
+      <dt>{t('legal.publisher')}</dt>
+      <dd>{PUBLISHER} – {t('legal.personal')}</dd>
+      <dt>{t('legal.hosting')}</dt>
+      {HOSTS.map(({ name, url }) => <dd><a href={url}>{name}</a></dd>)}
+      <dt>{t('legal.contact')}</dt>
+      <dd><a href={ISSUES_URL}>{t('about.report.link')}</a></dd>
+    </dl>
+    <h2>{t('legal.accuracy')}</h2>
+    <p>{t('legal.accuracy.text')}</p>
+    <h2>{t('legal.copyright')}</h2>
+    <p>{t('legal.copyright.text')}</p>
+  </section>
 </Base>

@@ -1,16 +1,24 @@
 /* One sheet for every page: 4 kB compressed at most, checked by check-budget. */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fbfcfb, #101412);
-  --panel: light-dark(#fff, #181e1b);
-  --ink: light-dark(#16201c, #e6ece9);
-  --soft: light-dark(#55635d, #9dada6);
-  --line: light-dark(#d9e0dc, #2c3632);
-  --field: light-dark(#7b8a83, #74837c);
-  --accent: light-dark(#0a6b4f, #6bd3ab);
-  --tint: light-dark(#e9f3ee, #1b2b25);
+  --paper: light-dark(#fff, #1f1c1a);
+  --panel: light-dark(#fff, #2b2724);
+  --tint: light-dark(#f6f4f1, #181513);
+  --ink: light-dark(#2b2623, #f6f2ec);
+  --soft: light-dark(#5f5750, #c2b9af);
+  --line: light-dark(#e3ded8, #48413b);
+  --accent: light-dark(#3f7a0b, #a9e24b);
+  --bar: light-dark(#95d625, #2b4a0c);
+  --sky: light-dark(#e4fbc4, #3f6a12);
+  --floor: light-dark(#b9ea7c, #335710);
+  --field: light-dark(#eefbdc, #3a4527);
+  --edge: light-dark(#6da526, #7ba63f);
+  --banana: light-dark(#fff3c2, #4a3f14);
+  /* Every full-width band keeps its content in the same column. */
+  --side: max(1.25rem, 50% - 32.5rem);
+  --king: clamp(9rem, 24vw, 14.75rem);
   font:
-    1.0625rem / 1.6 system-ui,
+    1.0625rem / 1.55 system-ui,
     sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -22,9 +30,7 @@
 }
 
 body {
-  max-width: 46rem;
-  margin: auto;
-  padding: 0 1.25rem 2rem;
+  margin: 0;
   overflow-wrap: break-word;
 }
 
@@ -39,7 +45,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -53,7 +59,15 @@ a:hover {
 
 .skip:focus {
   inset-block-start: 0.5rem;
-  z-index: 1;
+  z-index: 2;
+}
+
+header,
+.cats,
+.hero,
+section,
+footer {
+  padding-inline: var(--side);
 }
 
 header {
@@ -61,177 +75,397 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 0;
+  padding-block: 0.6rem;
+  background: light-dark(#fff, #3f6a12);
+}
+
+/* Next to a long language name, the logo gets smaller. */
+.lang {
+  flex: none;
 }
 
 header a {
+  color: light-dark(#3f7a0b, #fff);
   padding: 0.4rem 0;
 }
 
+/* The head is the eleventh drawing of the sprite, the name is a mask that takes the text color. */
 .brand {
-  font-size: 1.2rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0;
+}
+
+.brand::before {
+  content: "";
+  flex: none;
+  width: 2.7rem;
+  height: 3.35rem;
+  background: url(../assets/king.svg) -1.05rem -44rem / 4.8rem;
+}
+
+.brand::after {
+  content: "";
+  width: 8.8rem;
+  height: 1.95rem;
+  background: currentColor;
+  mask: url(../assets/word.svg) 0 / contain no-repeat;
+}
+
+.cats {
+  display: flex;
+  gap: 2px;
+  padding-block: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bar);
+}
+
+.cats a {
+  flex: none;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 650;
   color: inherit;
   text-decoration: none;
 }
 
+.cats a:hover {
+  text-decoration: underline;
+}
+
+.cats [aria-current] {
+  color: light-dark(#2b2623, #1f1c1a);
+  background: light-dark(#fff, #a9e24b);
+}
+
+.hero {
+  padding-block: 1rem 2.5rem;
+  background: linear-gradient(var(--sky) calc(100% - var(--ground, 8rem)), var(--floor) 0);
+}
+
+.hero:not(:has(form)) {
+  --ground: 2rem;
+  padding-bottom: 0;
+}
+
+.hero :is(.trail a, small) {
+  color: inherit;
+}
+
+.trail a:not(:last-child)::after {
+  content: "/";
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
 h1 {
-  margin: 1.25rem 0;
-  font-size: clamp(1.6rem, 1.2rem + 2.2vw, 2.3rem);
-  line-height: 1.2;
+  flex: 1 1 18rem;
+  min-width: 0;
+  margin: 1rem 0;
+  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 small {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 1.0625rem;
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
   font-weight: 400;
-  color: var(--soft);
+  letter-spacing: 0;
+}
+
+/* The gorilla holds the edge of the converter. --k is the position of its drawing in the sprite. */
+.king {
+  --k: 0;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  margin-inline-start: auto;
+  margin-bottom: calc(var(--king) / -15);
+}
+
+.king::after {
+  content: "";
+  flex: none;
+  position: relative;
+  z-index: 1;
+  width: var(--king);
+  aspect-ratio: 12 / 11;
+  background: url(../assets/king.svg) 0 calc(var(--k) * var(--king) * -11 / 12) / 100%;
+}
+
+.k-currency {
+  --k: 1;
+}
+.k-length {
+  --k: 2;
+}
+.k-mass {
+  --k: 3;
+}
+.k-temperature {
+  --k: 4;
+}
+.k-volume {
+  --k: 5;
+}
+.k-area {
+  --k: 6;
+}
+.k-speed {
+  --k: 7;
+}
+.k-pressure {
+  --k: 8;
+}
+.k-wind-force {
+  --k: 9;
+}
+
+.king p {
+  position: relative;
+  max-width: 17.5rem;
+  margin: 0 0 1rem;
+  margin-inline-end: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 1.25rem;
+  background: var(--panel);
+  line-height: 1.35;
+  font-weight: 550;
+}
+
+.king p::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 100%;
+  top: 50%;
+  border: 0.6rem solid #0000;
+  border-inline: 1.1rem solid var(--panel);
+  border-inline-end: 0;
+  border-top-width: 0;
 }
 
 h2 {
-  margin: 2.75rem 0 0.75rem;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 p {
   margin: 0.5rem 0;
 }
 
-.trail {
-  font-size: 0.9375rem;
+section {
+  padding-block: clamp(2rem, 5vw, 3.25rem);
 }
 
-.trail a:not(:last-child)::after {
-  content: "/";
-  display: inline-block;
-  margin: 0 0.5rem;
-  color: var(--soft);
+.tint {
+  background: var(--tint);
 }
 
-/* The converter. The marks along the top are those of a ruler. */
 form {
-  position: relative;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 2rem 1.25rem 1.25rem;
+  gap: 1rem 0.75rem;
+  padding: 1.75rem clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem);
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-form::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 0.9rem;
-  background:
-    repeating-linear-gradient(90deg, var(--accent) 0 1px, #0000 1px 5rem),
-    repeating-linear-gradient(90deg, var(--field) 0 1px, #0000 1px 0.5rem) 0 0 / 100% 50% no-repeat;
-}
-
-[dir="rtl"] form::before {
-  scale: -1 1;
+  border-radius: 1.4rem;
+  box-shadow: 0 6px var(--edge);
 }
 
 /* "1 EUR = 1.07 USD" keeps its order in a page written from right to left. */
-[dir="rtl"] :is(.formula, .pair *, output, output *, input) {
+[dir="rtl"] :is(.formula, .pair *, output *, input, li b, li a) {
   unicode-bidi: plaintext;
   text-align: right;
 }
 
-label {
-  display: grid;
-  gap: 0.25rem;
-  align-content: start;
-  font-size: 0.9375rem;
-  color: var(--soft);
+[dir="rtl"] output span {
+  display: block;
+}
+
+.box {
   min-width: 0;
+  padding: 0.8rem 1rem 1rem;
+  border-radius: 1rem;
+  background: var(--field);
+}
+
+label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--soft);
 }
 
 input,
 select,
-form button {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.5rem 0.75rem;
+button {
   font: inherit;
-  font-size: 1.0625rem;
   color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--field);
-  border-radius: 0.5rem;
 }
 
-input {
-  font-size: 1.5rem;
-  font-variant-numeric: tabular-nums;
+.box input {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.4rem;
+  border: 0;
+  background: none;
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.6rem;
+  background: var(--panel);
+  font-size: 1.0625rem;
+  font-weight: 600;
   text-overflow: ellipsis;
 }
 
-form button {
-  width: 3rem;
-  margin: auto;
-  color: var(--accent);
+button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: none;
+  font-weight: 600;
   cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--ink);
+}
+
+[name="swap"] {
+  z-index: 1;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: -1.9rem 1rem -1.9rem auto;
+  padding: 0;
+  border: 4px solid var(--panel);
+  background: #ffd23f;
+  color: #2b2623;
+  font-size: 1.5rem;
   rotate: 90deg;
 }
 
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+[name="copy"] {
+  margin-inline-start: auto;
+  color: var(--accent);
+}
+
 /* Useless without the script. Its place is kept, so that nothing moves when it appears. */
-king-conv:not(:defined) button {
+king-conv:not(:defined) :is(button, [type="range"]) {
   visibility: hidden;
 }
 
-output {
-  display: block;
-  padding-top: 0.25rem;
-  min-height: 5rem;
-  font-variant-numeric: tabular-nums;
+input[type="range"] {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
-output span {
-  display: block;
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  min-height: 3.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--banana);
+}
+
+.strip p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Only there for the mistakes. */
+.every .strip:not(:has(p)) {
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.strip p::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 2rem;
+  background: url(../assets/king.svg) 0 -25.21rem / 100%;
+}
+
+.every ul {
+  display: grid;
+  order: 1;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.every li {
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
   color: var(--soft);
 }
 
-output b {
-  font-size: clamp(1.7rem, 1.2rem + 3vw, 2.6rem);
-  line-height: 1.2;
+.every span {
+  display: block;
+  color: var(--ink);
+}
+
+b {
+  font-weight: 800;
+}
+
+:is(.every, .frequent) b {
+  font-size: 1.15rem;
   letter-spacing: -0.02em;
 }
 
-@media (min-width: 36rem) {
-  form {
-    grid-template-columns: 1fr 3rem 1fr;
-    padding: 2.25rem 1.75rem 1.5rem;
-  }
-
-  .wide,
-  output {
-    grid-column: 1 / -1;
-  }
-
-  form label:last-of-type {
-    grid-column: 3;
-  }
-
-  form button {
-    margin: auto 0 0;
-    rotate: none;
-  }
+:is(input, output, b, table, .formula) {
+  font-variant-numeric: tabular-nums;
 }
 
 .formula {
-  font-size: 1.25rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  font-weight: 750;
 }
 
 .note {
@@ -239,21 +473,97 @@ output b {
   font-size: 0.9375rem;
 }
 
-.warning {
-  padding: 0.75rem 1rem;
-  background: var(--tint);
-  border-radius: 0.5rem;
+.text {
+  max-width: 50rem;
+}
+
+section.text {
+  max-width: none;
+  padding-inline-end: max(var(--side), 100% - 50rem - var(--side));
+}
+
+.text h2:not(:first-child) {
+  margin-top: 2.25rem;
+}
+
+.cols,
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.cards > *,
+.fees {
+  min-width: 0;
+  margin: 0;
+}
+
+.cards > * {
+  padding: 1.25rem 1.4rem;
+  border-radius: 1.1rem;
+  background: var(--panel);
+}
+
+.cards h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.cards .warning {
+  background: var(--banana);
+}
+
+/* Two scales drawn by gradients: only the labels are in the page. */
+.ruler {
+  padding: 0.4rem 3.5rem 0.4rem 1.25rem;
+  border-radius: 1rem;
+  background: #ffd23f;
+  color: #2b2623;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.ruler p {
+  --w: 10%;
+  display: flex;
+  height: 2.8rem;
+  margin: 0;
+  background:
+    repeating-linear-gradient(90deg, #2b2623 0 1px, #0000 1px calc(var(--w) / 10)) 0 100% / 100%
+    0.7rem no-repeat;
+  border-bottom: 2px solid;
+}
+
+.ruler p + p {
+  --w: var(--s);
+  align-items: end;
+  background-position: 0 0;
+  border: 0;
+}
+
+.ruler i {
+  flex: 0 0 var(--w);
+  /* A label wider than its step must not push the next ones. */
+  min-width: 0;
+  height: 100%;
+  padding-inline-start: 0.3rem;
+  border-inline-start: 2px solid;
+  font-style: normal;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ruler p + p i {
+  padding-top: 1.4rem;
 }
 
 /* A shadow on the side where the table goes on. The page color hides it at the end. */
 .scroll {
   overflow-x: auto;
-  background:
-    linear-gradient(90deg, var(--paper) 1rem, #0000) local left / 2rem 100%,
-    linear-gradient(-90deg, var(--paper) 1rem, #0000) local right / 2rem 100%,
-    linear-gradient(90deg, var(--line), #0000) left / 1rem 100%,
-    linear-gradient(-90deg, var(--line), #0000) right / 1rem 100%;
-  background-repeat: no-repeat;
+  border-radius: 1rem;
 }
 
 .scroll td:not(:nth-child(2)) {
@@ -267,31 +577,42 @@ output b {
 
 table {
   width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
+  border-spacing: 0;
+  border-radius: 1rem;
+  overflow: clip;
+  background: var(--panel);
 }
 
 th,
 td {
-  padding-block: 0.5rem;
-  padding-inline: 0 1rem;
+  padding: 0.55rem 0.85rem;
   text-align: start;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 tbody th {
   font-weight: 400;
 }
 
-thead th {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--soft);
+thead :is(th, td) {
+  border: 0;
+  background: var(--bar);
 }
 
 .pair {
   table-layout: fixed;
+}
+
+.pair td:nth-child(even) {
+  font-weight: 700;
+}
+
+.pair tr > :nth-child(3) {
+  border-inline-start: 6px solid var(--tint);
+}
+
+.wind .on {
+  background: var(--banana);
 }
 
 ul {
@@ -300,32 +621,130 @@ ul {
   list-style: none;
 }
 
-.links {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0 1.5rem;
-}
-
-.links a {
-  display: block;
-  padding: 0.45rem 0;
-}
-
-.links .suggested {
-  font-weight: 700;
-}
-
 .chips,
 .plain {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.plain {
   gap: 0.25rem 1.25rem;
 }
 
 .chips a {
   display: block;
-  min-width: 2.5rem;
-  padding: 0.25rem 0;
+  min-width: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 1.4rem;
+  background: var(--field);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.chips a:hover {
+  text-decoration: underline;
+}
+
+.chips .suggested {
+  background: #ffd23f;
+  color: #2b2623;
+}
+
+.ask,
+.frequent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1.75rem 1.25rem;
+}
+
+.frequent {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+:is(.ask, .frequent) a {
+  position: relative;
+  display: grid;
+  height: 100%;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.9rem;
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+}
+
+:is(.ask, .frequent) a:hover b {
+  text-decoration: underline;
+}
+
+.ask a {
+  gap: 0.6rem;
+  align-content: space-between;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1.4rem;
+  background: var(--field);
+}
+
+.ask a::after {
+  content: "";
+  position: absolute;
+  inset: 100% auto auto 2rem;
+  border: 0 solid #0000;
+  border-width: 0 1.4rem 1rem 0;
+  border-inline-start: 0.2rem solid #0000;
+  border-top: 1rem solid var(--field);
+  border-bottom: 0;
+}
+
+.ask b {
+  font-size: 1.8rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.fees {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+.fees b {
+  display: block;
+  font-size: 1.9rem;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+.fees h2 {
+  margin: 0;
+}
+
+.fees label {
+  display: inline-block;
+  margin: 0.4rem 0.4rem 0 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: inherit;
+}
+
+.fees label:has(:checked) {
+  background: #ffd23f;
+  color: #2b2623;
+}
+
+.fees input {
+  margin-inline: 0 0.4rem;
+  accent-color: #2b2623;
 }
 
 dt {
@@ -338,14 +757,79 @@ dd {
 }
 
 footer {
-  margin-top: 4rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 2rem;
+  padding-block: 1.5rem;
+  background: #2b2623;
+  color: #f6f2ec;
 }
 
 footer a {
   display: inline-block;
-  padding: 0.25rem 0;
+  padding: 0.4rem 0;
   margin-inline-end: 1.25rem;
+  color: #c6f07f;
+}
+
+@media (min-width: 48rem) {
+  form {
+    grid-template-columns: 1fr 3.75rem 1fr;
+  }
+
+  .every {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .every ul {
+    grid-area: 1 / 2 / 4;
+  }
+
+  .every .wide {
+    grid-column: 1;
+  }
+
+  form:not(.every) .wide {
+    grid-column: 1 / -1;
+  }
+
+  [name="swap"] {
+    margin: auto 0;
+    rotate: none;
+  }
+
+  .fees {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+  }
+
+  .cols {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  .ruler {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* The other way round has its own page. */
+  .pair tr > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .ruler p {
+    background: none;
+  }
+
+  .ruler i:nth-child(even) {
+    border-color: #0000;
+    font-size: 0;
+  }
+
+  .king:not(:has(p)) {
+    --king: 8rem;
+  }
 }

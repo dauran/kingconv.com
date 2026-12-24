@@ -29,7 +29,7 @@ TypeScript reste en 6.x : `astro check` ne supporte pas encore la 7.
 
 En production : `SITE_URL=https://kingconv.com` et `BASE_PATH=/`. `SITE_URL` et `BASE_PATH` donnent l'adresse et le sous-dossier du site, au build comme pour `check:budget`.
 
-Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de contrôle), `tests/` (unitaires), `e2e/` (navigateur), `docs/i18n/` (traduire une langue), `.claude/agents/` (traducteur et relecteur), `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
+Dossiers : `src/` (site et logique partagée ; `src/assets/king.svg` contient tous les dessins de la mascotte), `scripts/` (outils de build et de contrôle), `tests/` (unitaires), `e2e/` (navigateur), `docs/i18n/` (traduire une langue), `.claude/agents/` (traducteur et relecteur), `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
 
 ## Priorité : des pages légères
 
@@ -74,6 +74,7 @@ Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de
 - Pas de nom d'unité injecté au milieu d'une phrase : ça casse dans les langues à déclinaisons.
 - Toute traduction est relue par **un agent différent du traducteur**, avec un contexte vierge, qui juge le style autant que le sens.
 - Modifier un texte annule sa validation. Une langue non entièrement validée n'est pas publiée.
+- Les textes `optional` de `notes.json` (voix de la mascotte et ses blocs) peuvent manquer : la page s'affiche sans eux. Traduits, ils sont relus comme les autres.
 - Ne jamais marquer soi-même un texte comme relu pour débloquer la CI.
 
 ### Taille du site

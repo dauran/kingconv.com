@@ -1,5 +1,6 @@
 ---
 import Converter from '../../../components/Converter.astro';
+import Fees from '../../../components/Fees.astro';
 import Links from '../../../components/Links.astro';
 import RateDate from '../../../components/RateDate.astro';
 import { directedCurrencyPairs, officialRateOnly } from '../../../data/currencies';
@@ -8,7 +9,7 @@ import { decimalsOf } from '../../../lib/convert';
 import { formatMoney, formatNumber, formatRate } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { crossRate } from '../../../lib/rates/age';
-import { buildTime, currentRates } from '../../../lib/rates/current';
+import { buildTime, currentRates, usualAmount } from '../../../lib/rates/current';
 import { relatedCurrencyPairs } from '../../../lib/related';
 
 export const getStaticPaths = () =>
@@ -23,11 +24,11 @@ const reverse = crossRate(currentRates, to, from, buildTime);
 const missing = t('fx.unavailable');
 const rate = (found: typeof cross) => (found ? formatRate(found.rate, style) : missing);
 
-// Amounts people really use: nobody converts 1 rupiah or 1 dong. The step follows the value of
-// the currency: 1 for the euro, 10 000 for the rupiah.
-const perEuro = crossRate(currentRates, 'EUR', from, buildTime)?.rate ?? 1;
-const unit = 10 ** Math.max(Math.floor(Math.log10(perEuro)), 0);
-const amounts = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].map((value) => value * unit);
+const amounts = (code: string) =>
+  [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].map((value) => value * usualAmount(code));
+const values = amounts(from);
+const back = amounts(to);
+const unit = usualAmount(from);
 const whole = (value: number) => formatNumber(value, style, 0);
 const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}`;
 ---
@@ -36,34 +37,50 @@ const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}
   page={page}
   title={t('fx.title', { a: from, b: to })}
   description={t('fx.description', { equation, a: from, b: to })}
+  category="currency"
+  h1={`${currency(from)} ${arrow} ${currency(to)}`}
+  small={`${from} → ${to}`}
   trail={[[t('cat.currency.name'), 'currency/'], [from, `currency/${from}/`]]}
   name={`${from} → ${to}`}
 >
-  <h1>{currency(from)} {arrow} {currency(to)} <small>{from} → {to}</small></h1>
-  <Converter page={page} category="currency" from={from} to={to} value={unit} />
-  <h2>{t('fx.rate')}</h2>
-  <p class="formula">{whole(1)} {from} = <span data-fx={`${from} ${to}`}>{rate(cross)}</span> {to}</p>
-  <p class="formula">{whole(1)} {to} = <span data-fx={`${to} ${from}`}>{rate(reverse)}</span> {from}</p>
-  <RateDate page={page} pair={`${from} ${to}`} date={cross?.updatedAt} />
-  {(officialRateOnly.has(from) || officialRateOnly.has(to)) && <p class="warning">{t('fx.official')}</p>}
-  {
-    cross && (
-      <>
-        <h2>{t('fx.table')}</h2>
-        <table class="pair">
-          <thead><tr><th>{from}</th><th>{to}</th></tr></thead>
-          <tbody>
-            {amounts.map((amount) => (
-              <tr>
-                <td>{whole(amount)}</td>
-                <td data-fx={`${from} ${to} ${amount}`}>{formatMoney(amount * cross.rate, decimalsOf(to), style)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    )
-  }
+  <Converter slot="hero" page={page} category="currency" from={from} to={to} value={unit} quick={values.slice(0, 7)} />
+  {cross && <Fees page={page} total={unit * cross.rate} to={to} />}
+  <section class="tint cols">
+    {
+      cross && reverse && (
+        <div>
+          <h2>{t('fx.table')}</h2>
+          <table class="pair">
+            <thead><tr><th>{from}</th><th>{to}</th><th>{to}</th><th>{from}</th></tr></thead>
+            <tbody>
+              {values.map((amount, row) => {
+                const other = back[row] ?? amount;
+                return (
+                  <tr>
+                    <td>{whole(amount)}</td>
+                    <td data-fx={`${from} ${to} ${amount}`}>{formatMoney(amount * cross.rate, decimalsOf(to), style)}</td>
+                    <td>{whole(other)}</td>
+                    <td data-fx={`${to} ${from} ${other}`}>{formatMoney(other * reverse.rate, decimalsOf(from), style)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <div class="cards">
+      <div>
+        <h2>{t('fx.rate')}</h2>
+        <p class="formula">{whole(1)} {from} = <span data-fx={`${from} ${to}`}>{rate(cross)}</span> {to}</p>
+        <p class="formula">{whole(1)} {to} = <span data-fx={`${to} ${from}`}>{rate(reverse)}</span> {from}</p>
+      </div>
+      {(officialRateOnly.has(from) || officialRateOnly.has(to)) && <p class="warning">{t('fx.official')}</p>}
+      <div>
+        <RateDate page={page} pair={`${from} ${to}`} date={cross?.updatedAt} />
+      </div>
+    </div>
+  </section>
   <Links
     title={t('pair.related')}
     links={[[to, from] as const, ...relatedCurrencyPairs(from, to)].map(([a, b]) => ({

@@ -1,5 +1,7 @@
 import { decimalsOf, resultText, sourceText } from '../lib/convert';
-import { formatMoney, formatRate, parseNumber, unpackStyle } from '../lib/number';
+import { bananaText } from '../lib/convert/bananas';
+import { isWindUnit, speedToForce } from '../lib/convert/beaufort';
+import { formatMoney, formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
 import { crossRate } from '../lib/rates/age';
 import type { Rates } from '../lib/rates/types';
 
@@ -11,19 +13,31 @@ class KingConv extends HTMLElement {
   #names: Names = {};
   #loading = new Map<string, Promise<void>>();
 
+  /** The second field was typed last: the first one is then the result. */
+  #back = false;
+
   connectedCallback(): void {
-    const { form, swap } = this.#parts;
+    const { form, value, other, range } = this.#parts;
     form.addEventListener('submit', (event) => event.preventDefault());
-    form.addEventListener('input', () => this.#update());
-    swap.addEventListener('click', () => {
-      const { from, to } = this.#parts;
-      const { selectedOptions: a } = from;
-      const { selectedOptions: b } = to;
-      // Before the lists are loaded, each one only holds its own option.
-      if (a[0] && b[0]) {
-        const [first, second] = [a[0], b[0]];
-        this.#choose(from, second);
-        this.#choose(to, first);
+    // On the document: the fees are outside the form.
+    document.addEventListener('input', ({ target }) => {
+      if (target === range) value.value = range.value;
+      if (target === other || target === value || target === range) this.#back = target === other;
+      this.#update();
+    });
+    form.addEventListener('click', ({ target }) => {
+      const button = (target as Element).closest('button');
+      if (button?.name === 'swap') this.#swap();
+      else if (button?.name === 'copy') {
+        navigator.clipboard.writeText(other.value).then(() => {
+          button.textContent = button.dataset.ok ?? '';
+          setTimeout(() => {
+            button.textContent = button.value;
+          }, 2000);
+        }, this.#fail);
+      } else if (button) {
+        value.value = button.textContent;
+        this.#back = false;
         this.#update();
       }
     });
@@ -37,7 +51,7 @@ class KingConv extends HTMLElement {
     }
     document.addEventListener('touchstart', prepare, { once: true, passive: true });
     for (const select of [from, to]) {
-      select.addEventListener('mousedown', (event) => {
+      select?.addEventListener('mousedown', (event) => {
         if (this.#names[this.#category]) return;
         event.preventDefault();
         this.#fill().then(() => {
@@ -66,16 +80,19 @@ class KingConv extends HTMLElement {
 
   get #parts() {
     const form = this.querySelector('form') as HTMLFormElement;
-    const get = <T extends Element | null>(name: string): T =>
+    const get = <T extends Element | RadioNodeList | null>(name: string): T =>
       form.elements.namedItem(name) as unknown as T;
     return {
       form,
       category: get<HTMLSelectElement | null>('category'),
       value: get<HTMLInputElement>('value'),
       from: get<HTMLSelectElement>('from'),
-      to: get<HTMLSelectElement>('to'),
+      // Missing when the converter shows every unit of a category.
+      other: get<HTMLInputElement>('other'),
+      to: get<HTMLSelectElement | null>('to'),
+      range: get<HTMLInputElement>('range'),
+      fee: get<RadioNodeList | null>('fee'),
       output: get<HTMLOutputElement>('result'),
-      swap: this.querySelector('button') as HTMLButtonElement,
     };
   }
 
@@ -86,6 +103,18 @@ class KingConv extends HTMLElement {
   #fail = (): void => {
     this.#parts.output.textContent = this.dataset.err ?? '';
   };
+
+  #swap(): void {
+    const { from, to } = this.#parts;
+    const a = from.selectedOptions[0];
+    const b = to?.selectedOptions[0];
+    // Before the lists are loaded, each one only holds its own option.
+    if (to && a && b) {
+      this.#choose(from, b);
+      this.#choose(to, a);
+      this.#update();
+    }
+  }
 
   #choose(select: HTMLSelectElement, option: HTMLOptionElement): void {
     if (![...select.options].some(({ value }) => value === option.value)) {
@@ -114,17 +143,17 @@ class KingConv extends HTMLElement {
   }
 
   /** Writes the full lists, and keeps the current choices unless others are given. */
-  async #fill(choices?: [from: string, to: string]): Promise<void> {
+  async #fill(choices?: string[]): Promise<void> {
     const category = this.#category;
     await this.#load(category);
     if (category !== this.#category) return;
     const { from, to } = this.#parts;
-    const [first, second] = choices ?? [from.value, to.value];
+    const [first, second] = choices ?? [from.value, to?.value];
     for (const [select, choice] of [
       [from, first],
       [to, second],
     ] as const) {
-      select.replaceChildren(
+      select?.replaceChildren(
         ...(this.#names[category] ?? []).map(([id, label, symbol]) => {
           const option = new Option(label, id, false, id === choice);
           option.dataset.s = symbol ?? id;
@@ -135,33 +164,74 @@ class KingConv extends HTMLElement {
   }
 
   #changeCategory(): void {
-    const pairs = JSON.parse(this.dataset.pairs ?? '{}') as Record<string, [string, string]>;
-    this.#fill(pairs[this.#category]).then(() => this.#update(), this.#fail);
+    const category = this.#category;
+    const pairs = JSON.parse(this.dataset.pairs ?? '{}') as Record<string, string[]>;
+    const king = document.querySelector('.king');
+    if (king) king.className = `king k-${category}`;
+    const quip = king?.querySelector('p');
+    if (quip) quip.textContent = pairs[category]?.[2] ?? '';
+    this.#fill(pairs[category]).then(() => this.#update(), this.#fail);
   }
 
   #update(): void {
-    const { value, from, to, output } = this.#parts;
+    const { value, other, from, to, range, fee, output } = this.#parts;
     const { dataset } = this;
     const style = unpackStyle(dataset.n ?? '');
-    const amount = parseNumber(value.value, style);
     const category = this.#category;
+    const rates = this.#rates;
     // Until the rates arrive, the result written in the page is the right one.
-    if (category === 'currency' && !this.#rates) return;
-    if (amount === undefined) {
-      output.textContent = dataset.nan ?? '';
-      return;
+    if (category === 'currency' && !rates) return;
+    const [input, a, b] = this.#back && to ? [other, to, from] : [value, from, to];
+    const amount = parseNumber(input.value, style) ?? Number.NaN;
+    const now = Date.now();
+    const request = { category, value: amount, from: a.value, to: a.value };
+    const convert = (target = ''): string | undefined =>
+      !Number.isNaN(amount) ? resultText({ ...request, to: target }, style, rates, now) : undefined;
+    const set = (selector: string, text: (element: HTMLElement) => string | undefined): void => {
+      for (const element of document.querySelectorAll<HTMLElement>(selector)) {
+        element.textContent = text(element) ?? '–';
+      }
+    };
+
+    set('[data-u]', ({ dataset: { u } }) => convert(u));
+    set('[data-ban]', ({ dataset: { ban = '' } }) => {
+      const [unit = '', size] = ban.split(' ');
+      return !Number.isNaN(amount)
+        ? bananaText(category, amount, a.value, unit, Number(size), style)
+        : undefined;
+    });
+    if (range) {
+      const force = isWindUnit(a.value) ? speedToForce(amount, a.value) : Math.round(amount);
+      range.max = a.value === 'bft' ? '12' : '130';
+      range.value = String(amount);
+      document.querySelectorAll('.wind tbody tr').forEach((row, index) => {
+        row.classList.toggle('on', index === force);
+      });
     }
-    const request = { category, value: amount, from: from.value, to: to.value };
-    const result = resultText(request, style, this.#rates, Date.now());
-    if (result === undefined) {
-      output.textContent = dataset.na ?? '';
+
+    const result = b ? convert(b.value) : '';
+    if (b) (this.#back ? value : other).value = result ?? '';
+    if (fee && to && rates) {
+      const rate = this.#back ? 1 : crossRate(rates, a.value, to.value, now)?.rate;
+      const share = Number(fee.value) / 100;
+      const parts = [1 - share, share];
+      set('[data-net]', () => {
+        const part = (parts.shift() ?? 0) * amount * (rate ?? Number.NaN);
+        return !Number.isNaN(part)
+          ? `${formatNumber(part, style, decimalsOf(to.value), decimalsOf(to.value))} ${to.value}`
+          : undefined;
+      });
+    }
+
+    if (!b || !result) {
+      output.textContent = (!Number.isNaN(amount) ? b && dataset.na : dataset.nan) || '';
       return;
     }
     const sign = (select: HTMLSelectElement): string => select.selectedOptions[0]?.dataset.s ?? '';
     const source = document.createElement('span');
     const target = document.createElement('b');
-    source.textContent = `${sourceText(request, style)} ${sign(from)} = `;
-    target.textContent = `${result} ${sign(to)}`;
+    source.textContent = `${sourceText(request, style)} ${sign(a)} = `;
+    target.textContent = `${result} ${sign(b)}`;
     output.replaceChildren(source, target);
   }
 
@@ -170,12 +240,14 @@ class KingConv extends HTMLElement {
     const style = unpackStyle(this.dataset.n ?? '');
     const now = Date.now();
     for (const element of document.querySelectorAll<HTMLElement>('[data-fx]')) {
-      const [from = '', to = '', amount] = (element.dataset.fx ?? '').split(' ');
+      const [from = '', to = '', amount, decimals] = (element.dataset.fx ?? '').split(' ');
       const cross = this.#rates && crossRate(this.#rates, from, to, now);
       element.textContent = !cross
         ? (this.dataset.na ?? '')
         : amount
-          ? formatMoney(Number(amount) * cross.rate, decimalsOf(to), style)
+          ? decimals
+            ? formatNumber(Number(amount) * cross.rate, style, Number(decimals), Number(decimals))
+            : formatMoney(Number(amount) * cross.rate, decimalsOf(to), style)
           : formatRate(cross.rate, style);
     }
     const time = document.querySelector<HTMLTimeElement>('[data-fx-date]');

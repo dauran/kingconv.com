@@ -1,11 +1,11 @@
 ---
 import Converter from '../../../components/Converter.astro';
 import Links from '../../../components/Links.astro';
+import Ruler from '../../../components/Ruler.astro';
 import { type DirectedPair, directedPairs } from '../../../data/units/pages';
 import Base from '../../../layouts/Base.astro';
-import { linearFormula, temperatureFormula } from '../../../lib/convert/formula';
+import { linearFormula, mentalRule, temperatureFormula } from '../../../lib/convert/formula';
 import { convertUnits } from '../../../lib/convert/units';
-import { unitLabel } from '../../../lib/labels';
 import { formatNumber, round } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { relatedPairs } from '../../../lib/related';
@@ -21,9 +21,12 @@ export const getStaticPaths = () =>
 const pair: DirectedPair = Astro.props;
 const { category, from, to, values, example } = pair;
 const page = pageContext(Astro.params.lang, `${category}/${from}-${to}/`);
-const { t, link, arrow, unit, Unit, symbol, number, style } = page;
+const { t, maybe, link, arrow, unit, Unit, symbol, number, percent, style } = page;
 
-const compute = (value: number): number => convertUnits(category, value, from, to) ?? Number.NaN;
+const compute = (value: number, a = from, b = to): number =>
+  convertUnits(category, value, a, b) ?? Number.NaN;
+// The table goes both ways: its right half is the table of the reverse page.
+const back = directedPairs.find((other) => other.from === to && other.to === from)?.values ?? [];
 const a = symbol(from);
 const b = symbol(to);
 const exactNumber = (value: number): string => formatNumber(value, style, 15);
@@ -49,6 +52,12 @@ if (category === 'temperature') {
   if (!step) throw new Error(`no formula from ${from} to ${to}`);
   worked = `${exactNumber(example)} ${step.operator} ${exactNumber(step.factor)} ${equals(example, step.exact)} ${number(compute(example))}`;
 }
+const mental = category === 'temperature' ? undefined : mentalRule(category, from, to);
+const rule =
+  mental &&
+  a +
+    (mental.times > 1 ? ` × ${number(mental.times)}` : '') +
+    (mental.by > 1 ? ` ÷ ${number(mental.by)}` : '');
 const pairLink = (target: { category: string; from: string; to: string }) => ({
   href: link(`${target.category}/${target.from}-${target.to}/`),
   text: `${Unit(target.from)} ${arrow} ${unit(target.to)}`,
@@ -60,21 +69,44 @@ const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
   page={page}
   title={t('pair.title', { a, b, from: unit(from), to: unit(to), arrow })}
   description={t('pair.description', { equation, a, b })}
+  category={category}
+  h1={`${Unit(from)} ${arrow} ${unit(to)}`}
+  small={`${a} ${arrow} ${b}`}
   trail={[[t(`cat.${category}.name`), `${category}/`]]}
   name={`${a} ${arrow} ${b}`}
 >
-  <h1>{Unit(from)} {arrow} {unit(to)} <small>{a} {arrow} {b}</small></h1>
-  <Converter page={page} category={category} from={from} to={to} />
-  <h2>{t('pair.formula')}</h2>
-  {formulas.map((formula) => <p class="formula">{formula}</p>)}
-  <h2>{t('pair.example')}</h2>
-  <p>{exactNumber(example)} {a} {arrow} {worked} {b}</p>
-  <h2>{t('pair.table')}</h2>
-  <table class="pair">
-    <thead><tr><th>{unitLabel(page, from)}</th><th>{unitLabel(page, to)}</th></tr></thead>
-    <tbody>
-      {values.map((value) => <tr><td>{exactNumber(value)}</td><td>{number(compute(value))}</td></tr>)}
-    </tbody>
-  </table>
+  <Converter slot="hero" page={page} category={category} from={from} to={to} quick={values.slice(0, 7)} />
+  <section class="tint cols">
+    <div>
+      <h2>{t('pair.table')}</h2>
+      <table class="pair">
+        <thead><tr><th>{a}</th><th>{b}</th><th>{b}</th><th>{a}</th></tr></thead>
+        <tbody>
+          {values.map((value, row) => {
+            const other = back[row] ?? value;
+            return <tr><td>{exactNumber(value)}</td><td>{number(compute(value))}</td><td>{exactNumber(other)}</td><td>{number(compute(other, to, from))}</td></tr>;
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div class="cards">
+      <div>
+        <h2>{t('pair.formula')}</h2>
+        {formulas.map((formula) => <p class="formula">{formula}</p>)}
+      </div>
+      {rule && maybe('pair.mental') && (
+        <div>
+          <h2>{maybe('pair.mental')}</h2>
+          <p class="formula">{rule}</p>
+          <p class="note">{maybe('pair.mental.text', { percent: percent(Math.ceil(mental.error * 1000) / 1000) })}</p>
+        </div>
+      )}
+      <div>
+        <h2>{t('pair.example')}</h2>
+        <p>{exactNumber(example)} {a} {arrow} {worked} {b}</p>
+      </div>
+    </div>
+    {category !== 'temperature' && <Ruler page={page} category={category} from={from} to={to} />}
+  </section>
   <Links title={t('pair.related')} links={[{ category, from: to, to: from }, ...relatedPairs(pair)].map(pairLink)} />
 </Base>

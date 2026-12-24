@@ -1,0 +1,25 @@
+---
+import { rulerScale } from '../lib/convert/formula';
+import { formatNumber } from '../lib/number';
+import type { PageContext } from '../lib/page';
+
+interface Props {
+  page: PageContext;
+  category: string;
+  from: string;
+  to: string;
+}
+const { page, category, from, to } = Astro.props;
+const { symbol, style } = page;
+const { step, width, count } = rulerScale(category, from, to);
+// The unit is written once, after the zero.
+const labels = (by: number, total: number, unit: string) =>
+  Array.from({ length: total }, (_, index) =>
+    index === 0 ? symbol(unit) : formatNumber(index * by, style, 12),
+  );
+---
+
+<div class="ruler" aria-hidden="true" dir="ltr" style={`--s:${+width.toFixed(3)}%`}>
+  <p>{labels(10, 11, from).map((text) => <i>{text}</i>)}</p>
+  <p>{labels(step, count, to).map((text) => <i>{text}</i>)}</p>
+</div>
