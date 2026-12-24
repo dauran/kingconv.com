@@ -62,7 +62,7 @@ export const locales: readonly Locale[] = [
     dir: 'rtl',
     format: 'ar-u-nu-latn',
     currency: 'SAR',
-    published: false,
+    published: true,
   },
   // Wave 3.
   { code: 'hu', tag: 'hu', name: 'Magyar', cldr: 'hu', currency: 'HUF', published: false },
