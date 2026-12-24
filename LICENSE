@@ -1,0 +1,44 @@
+kingconv.com - Proprietary License
+Copyright (c) 2026 the owner of kingconv.com (GitHub: dauran). All rights reserved.
+
+This repository is publicly visible for hosting and transparency purposes only.
+It is NOT open source. No license is granted except as stated below.
+
+1. Permitted
+   You may view this repository on GitHub, and use the rights that the GitHub
+   Terms of Service grant to every user of a public repository (viewing, and
+   forking within GitHub). Nothing more.
+
+2. Prohibited without prior written permission from the owner
+   a. copying, reproducing or redistributing all or part of the code, texts,
+      translations, data selections or design, outside the rights in section 1;
+   b. modifying them or creating derivative works;
+   c. hosting, publishing or operating a site or service based on them;
+   d. any commercial use, direct or indirect, including sale, sublicensing and
+      advertising-funded use;
+   e. using them to train, fine-tune or evaluate machine learning models, or to
+      build datasets;
+   f. using the kingconv name, logo or domain in a way that suggests affiliation.
+
+3. Third-party material
+   Dependencies, public reference data (such as Unicode CLDR) and other
+   third-party components remain under their own licenses, which this license
+   does not restrict.
+
+4. Contributions
+   No contribution is accepted without a prior agreement with the owner.
+
+5. No warranty
+   This material is provided "as is", without warranty of any kind. Conversions
+   and exchange rates are indicative. To the extent permitted by law, the owner
+   is not liable for any damage arising from their use.
+
+6. Termination
+   Any breach ends the permissions in section 1 that depend on the owner.
+
+Permission requests: open an issue on the GitHub repository.
+
+---
+Résumé en français, sans valeur juridique : le code est visible mais n'est pas
+libre. Toute copie, modification, réutilisation ou exploitation commerciale est
+interdite sans accord écrit préalable. Le texte anglais fait foi.
