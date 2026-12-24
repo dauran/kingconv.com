@@ -36,7 +36,7 @@
   "cat.mass.h1": "Weight converter",
   "cat.mass.title": "Weight converter: kg, pounds, ounces, stone",
   "cat.mass.description": "Convert kilograms, pounds, grams, ounces, stone, metric tons, US tons and UK tons. Exact factors, with a table of units.",
-  "cat.mass.about": "The pound is defined in terms of the kilogram: it is exactly 0.45359237 kg. Be careful with tons: a metric ton is 1,000 kg, a US ton is 2,000 lb (about 907 kg) and a UK ton is 2,240 lb (about 1,016 kg).",
+  "cat.mass.about": "The pound is defined in terms of the kilogram: it is exactly 0.45359237 kg. The ounce here is the everyday (avoirdupois) ounce: 16 ounces make a pound, so one is about 28.35 g. Gold and silver are sold by the troy ounce, about 31.1 g. Be careful with tons: a metric ton is 1,000 kg, a US ton is 2,000 lb (about 907 kg) and a UK ton is 2,240 lb (about 1,016 kg).",
   "cat.temperature.name": "Temperature",
   "cat.temperature.h1": "Temperature converter",
   "cat.temperature.title": "Temperature converter: Celsius, Fahrenheit, Kelvin",
