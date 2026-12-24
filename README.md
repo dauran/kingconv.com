@@ -2,7 +2,7 @@
 
 Convertisseur d'unités et de devises, statique et multilingue.
 
-Le site est en construction, sur une adresse de test non indexée :
+Le site est en ligne sur [kingconv.com](https://kingconv.com), en 48 langues.
 
 - [Avancement](docs/STATUS.md)
 - [Plan détaillé](docs/PLAN.md)
