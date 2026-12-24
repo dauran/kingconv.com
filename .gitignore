@@ -26,3 +26,6 @@ search_console*.csv
 # Local
 .DS_Store
 .claude/settings.local.json
+
+# Exchange rates written by scripts/fetch-rates.ts
+src/generated/
