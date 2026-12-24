@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { checkPage, findAssets, isForbiddenFile, LIMITS } from '../src/lib/budget';
+import { checkPage, findAssets, findCssAssets, isForbiddenFile, LIMITS } from '../src/lib/budget';
 
 // Random content does not compress, so its gzip size is close to its raw size.
 const noise = (bytes: number): Uint8Array => crypto.getRandomValues(new Uint8Array(bytes));
@@ -43,6 +43,19 @@ describe('page weight budget', () => {
       }),
     );
     expect(problems.join()).toContain('first visit');
+  });
+
+  test('counts the images of the stylesheet, once each', () => {
+    const css =
+      'a{background:url(/k.svg)}b{background:url("k.svg")}c{mask:url(data:image/svg+xml,x)}';
+    expect(findCssAssets(css, '/x/a.css')).toEqual(['/k.svg', '/x/k.svg']);
+    const html = '<link rel="stylesheet" href="/a.css">';
+    const sheet = new TextEncoder().encode('a{background:url(/k.svg)}b{mask:url(k.svg)}');
+    expect(checkPage(html, files({ '/a.css': sheet, '/k.svg': noise(24_000) }))).toEqual([]);
+    expect(checkPage(html, files({ '/a.css': sheet, '/k.svg': noise(26_000) })).join()).toContain(
+      'first visit',
+    );
+    expect(checkPage(html, files({ '/a.css': sheet })).join()).toContain('missing resource');
   });
 
   test('rejects missing and third-party resources', () => {
