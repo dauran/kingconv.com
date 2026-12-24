@@ -50,6 +50,8 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.formula').first()).toHaveText('mi = km ÷ 1.609344');
     await expect(page.locator('tbody tr')).toHaveCount(10);
     await expect(page.getByRole('button')).toHaveCount(0);
+    await page.goto('en/length/');
+    await expect(page.locator('[data-u="mi"]')).toHaveText('0.6213712');
   });
 
   test('every language can be reached', async ({ page }) => {
@@ -79,7 +81,10 @@ test.describe('language of the browser', () => {
 
 test('goes from a category to a pair, then to the reverse pair', async ({ page }) => {
   await page.goto('en/');
-  await page.getByRole('main').getByRole('link', { name: 'Length converter' }).click();
+  await page
+    .getByRole('navigation', { name: 'All conversions' })
+    .getByRole('link', { name: 'Length' })
+    .click();
   await page.getByRole('link', { name: 'Kilometers → miles', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Kilometers → miles');
   await page.getByRole('link', { name: 'Miles → kilometers', exact: true }).click();

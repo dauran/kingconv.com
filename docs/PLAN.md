@@ -78,6 +78,7 @@ src/
   lib/rates/         lecture et validation des cours
   i18n/{lang}/       textes et fichier de relecture
   components/ layouts/ pages/
+  assets/            dessins de la mascotte (un seul SVG) et nom du site
 scripts/             fetch-rates, check-i18n, check-budget
 tests/
 docs/
@@ -123,7 +124,9 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 
 Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
-Mesuré en phase 4, avec les 48 langues : **122,3 Mo** en tout, soit 2,5 Mo par langue. Une page pèse 4,7 Ko en moyenne et 9,6 Ko au plus (les devises en thaï), les écritures non latines étant plus lourdes.
+Mesuré après la refonte du design, avec les 48 langues : **150,8 Mo** en tout. Une page pèse 5,8 Ko en moyenne et 10,2 Ko au plus.
+
+Mesuré en phase 4, avant cette refonte : **122,3 Mo** en tout, soit 2,5 Mo par langue. Une page pèse 4,7 Ko en moyenne et 9,6 Ko au plus (les devises en thaï), les écritures non latines étant plus lourdes.
 
 La CI alerte à 400 Mo et bloque à 600 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
@@ -226,17 +229,22 @@ Chaque paire a une page dans les deux sens : 30 paires, donc 60 pages.
 
 | Page | Contenu, dans l'ordre |
 |---|---|
-| Accueil d'une langue | Convertisseur, liens vers les 9 catégories, quelques conversions populaires |
-| Catégorie de mesures | Convertisseur, liens vers les paires, table des unités, courte explication |
-| Paire d'unités | Convertisseur prérempli, résultat pour 1, formule, table de 10 valeurs, exemple, lien vers le sens inverse et 4 conversions proches |
+| Toutes | Barre des 9 catégories, titre, mascotte et sa bulle |
+| Accueil d'une langue | Convertisseur, questions du quotidien avec leur réponse, conversions populaires avec leur résultat |
+| Catégorie de mesures | Convertisseur vers toutes les unités à la fois, liens vers les paires, table des unités, courte explication |
+| Paire d'unités | Convertisseur prérempli, table de 10 valeurs dans les deux sens, formule, règle de calcul mental quand il en existe une à moins de 2 % d'erreur, exemple, règle graduée double, lien vers le sens inverse et 4 conversions proches |
 | Devises | Convertisseur, date des cours, liens vers les 66 devises |
 | Une devise | Convertisseur, table face à 10 devises majeures, pays utilisateurs, liens vers ses paires |
-| Paire de devises | Convertisseur prérempli, cours et cours inverse, date, table de 10 montants, lien vers le sens inverse et 4 paires proches |
+| Paire de devises | Convertisseur prérempli, montant après les frais de la banque, table de 10 montants dans les deux sens, cours et cours inverse, date, lien vers le sens inverse et 4 paires proches |
 | `about`, `legal`, `privacy` | Texte court. Éditeur : Arnaud Jeulin, site personnel. Hébergeur : GitHub, puis Cloudflare en intermédiaire après la mise en ligne. Contact : issues du repo GitHub, ne pas publier d'adresse mail |
 
-Le convertisseur calcule pendant la saisie, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
+Le convertisseur calcule pendant la saisie, dans les deux sens : on peut taper dans l'un ou l'autre champ. Il propose des montants courants, copie le résultat, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
 
-Style : sobre, beaucoup d'espace, une couleur d'accent, clair et sombre selon le système. Pas de logo de l'ancien site.
+Style : les couleurs de l'ancien site (vert, jaune banane), clair et sombre selon le système, et une mascotte, un gorille roi redessiné pour ce site. Rien n'est repris des fichiers de l'ancien.
+
+- La mascotte change d'accessoire selon la catégorie. Ses dix dessins, sa tête (le logo) et la banane tiennent dans un seul SVG, `src/assets/king.svg`, téléchargé une fois.
+- Elle parle dans une bulle. Ses textes, comme ceux des blocs ajoutés avec elle (copie, frais, calcul mental, questions, bananes), sont **facultatifs** : une langue qui ne les a pas affiche la page sans eux. Le ton est décrit dans `docs/i18n/style-guide.md`.
+- Tout ce qui est décoratif est dessiné en CSS ou dans ce SVG, jamais répété dans le HTML.
 
 ## 7. Langues et traductions
 

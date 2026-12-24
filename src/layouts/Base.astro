@@ -8,13 +8,18 @@ interface Props {
   page: PageContext;
   title: string;
   description: string;
+  h1: string;
+  /** Second line of the heading. */
+  small?: string;
+  /** Category of the page: selects its tab, the mascot and its joke. */
+  category?: string;
   /** Steps between the home page and this one: name and path inside the language. */
   trail?: [name: string, path: string][];
   /** Name of this page in the navigation path. */
   name?: string;
 }
-const { page, title, description, trail = [], name } = Astro.props;
-const { locale, path, t, link } = page;
+const { page, title, description, h1, small, category, trail = [], name } = Astro.props;
+const { locale, path, t, maybe, link } = page;
 const self = `${locale.code}/${path}`;
 const toRoot = (target: string) => relativeLink(self, target);
 const steps: [string, string][] = [[t('nav.home'), ''], ...trail];
@@ -28,6 +33,8 @@ const breadcrumb = name && {
     item: absoluteUrl(`${locale.code}/${target}`),
   })),
 };
+const quip = category ? maybe(`voice.${category}`) : name ? undefined : maybe('voice.home');
+const footer = maybe('voice.footer');
 ---
 
 <!doctype html>
@@ -48,22 +55,30 @@ const breadcrumb = name && {
       <a class="brand" href={link('')}>KingConv</a>
       <a class="lang" href={`${toRoot('')}#${path}`} aria-label={`${locale.name} – ${t('nav.language')}`}>{locale.name}</a>
     </header>
+    <nav class="cats" aria-label={t('nav.categories')}>
+      {categories.map((id) => <a href={link(`${id}/`)} aria-current={id !== category ? undefined : path === `${id}/` ? 'page' : 'true'}>{t(`cat.${id}.name`)}</a>)}
+    </nav>
     <main id="main">
-      {
-        name && (
-          <nav class="trail" aria-label={t('nav.breadcrumb')}>
-            {steps.map(([label, target]) => (
-              <a href={link(target)}>{label}</a>
-            ))}
-          </nav>
-        )
-      }
+      <div class="hero">
+        {
+          name && (
+            <nav class="trail" aria-label={t('nav.breadcrumb')}>
+              {steps.map(([label, target]) => (
+                <a href={link(target)}>{label}</a>
+              ))}
+            </nav>
+          )
+        }
+        <div class="top">
+          <h1>{h1}{small && <small>{small}</small>}</h1>
+          <div class={`king k-${category}`}>{quip && <p>{quip}</p>}</div>
+        </div>
+        <slot name="hero" />
+      </div>
       <slot />
     </main>
     <footer>
-      <nav aria-label={t('nav.categories')}>
-        {categories.map((id) => <a href={link(`${id}/`)}>{t(`cat.${id}.name`)}</a>)}
-      </nav>
+      {footer && <p>{footer}</p>}
       <p>
         {['about', 'legal', 'privacy'].map((id) => <a href={link(`${id}/`)}>{t(`${id}.name`)}</a>)}
       </p>

@@ -3,6 +3,7 @@
   "description": "Choose your language to convert units and currencies with KingConv.",
   "heading": "Choose your language",
   "notFound.title": "Page not found – KingConv",
-  "notFound.heading": "Page not found",
+  "notFound.heading": "This page slipped on a banana peel",
+  "notFound.text": "I looked everywhere. Even under the bananas.",
   "notFound.link": "Choose your language"
 }

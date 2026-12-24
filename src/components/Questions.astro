@@ -1,0 +1,57 @@
+---
+import { resultText } from '../lib/convert';
+import { convertUnits } from '../lib/convert/units';
+import { formatNumber } from '../lib/number';
+import type { PageContext } from '../lib/page';
+import { crossRate } from '../lib/rates/age';
+import { buildTime, currentRates } from '../lib/rates/current';
+
+/** Everyday questions with their answers, in the languages that have them. */
+interface Props {
+  page: PageContext;
+}
+const { page } = Astro.props;
+const { maybe, link, symbol, style } = page;
+const title = maybe('home.ask');
+const measure = (category: string, value: number, from: string, to: string, decimals: number) =>
+  `${formatNumber(convertUnits(category, value, from, to) ?? Number.NaN, style, decimals)} ${symbol(to)}`;
+const inches = Math.round(convertUnits('length', 1.8, 'm', 'in') ?? 0);
+const dollar = crossRate(currentRates, 'USD', 'EUR', buildTime);
+const questions = [
+  ...(dollar
+    ? [
+        {
+          id: 'usd',
+          path: 'currency/USD-EUR/',
+          answer: formatNumber(100 * dollar.rate, style, 2, 2),
+        },
+      ]
+    : []),
+  {
+    id: 'wind',
+    path: 'wind-force/',
+    answer: `${resultText({ category: 'wind-force', value: 6, from: 'bft', to: 'kmh' }, style, undefined, 0)} ${symbol('kmh')}`,
+  },
+  {
+    id: 'height',
+    path: 'length/m-ft/',
+    answer: `${formatNumber(Math.floor(inches / 12), style, 0)} ${symbol('ft')} ${formatNumber(inches % 12, style, 0)} ${symbol('in')}`,
+  },
+  { id: 'oven', path: 'temperature/f-c/', answer: measure('temperature', 350, 'f', 'c', 0) },
+  { id: 'fuel', path: 'volume/usgal-l/', answer: measure('volume', 10, 'usgal', 'l', 1) },
+  { id: 'tires', path: 'pressure/psi-bar/', answer: measure('pressure', 32, 'psi', 'bar', 1) },
+];
+---
+
+{
+  title && (
+    <section>
+      <h2>{title}</h2>
+      <ul class="ask">
+        {questions.map(({ id, path, answer }) => (
+          <li><a href={link(path)}>{maybe(`ask.${id}`)}{id === 'usd' ? <b><span data-fx="USD EUR 100 2">{answer}</span> EUR</b> : <b>{answer}</b>}</a></li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -16,7 +16,7 @@
     "max": 40
   },
   "nav.categories": {
-    "note": "Heading of the list of categories on the home page (length, area, currencies…). In the footer, read by screen readers only.",
+    "note": "Read by screen readers only: name of the bar with the categories (length, area, currencies…) at the top of every page.",
     "max": 40
   },
   "conv.label": {
@@ -36,11 +36,11 @@
     "max": 20
   },
   "conv.from": {
-    "note": "Label of the drop-down list of the source unit or currency (\"From: kilometers\").",
+    "note": "Label of the first field and of its drop-down list, the source unit or currency (\"From: kilometers\").",
     "max": 20
   },
   "conv.to": {
-    "note": "Label of the drop-down list of the target unit or currency (\"To: miles\").",
+    "note": "Label of the second field and of its drop-down list, the target unit or currency (\"To: miles\").",
     "max": 20
   },
   "conv.swap": {
@@ -650,5 +650,150 @@
   "privacy.cdn.link": {
     "note": "Link to the privacy policy of Cloudflare, right under the one of GitHub. Same wording as the GitHub link where it is natural.",
     "max": 60
+  },
+  "conv.copy": {
+    "note": "Button that copies the result. A verb, or the word used for this button in software.",
+    "max": 20,
+    "optional": true
+  },
+  "conv.copied": {
+    "note": "Replaces the text of the copy button once the result is copied.",
+    "max": 20,
+    "optional": true
+  },
+  "units.all": {
+    "note": "Line under the title of a category page: the converter shows the value in all the units together.",
+    "max": 70,
+    "optional": true
+  },
+  "pair.mental": {
+    "note": "Heading of a rule of thumb to convert without a calculator, such as \"km × 5 ÷ 8\".",
+    "max": 30,
+    "optional": true
+  },
+  "pair.mental.text": {
+    "note": "Under the rule of thumb: how far it is from the exact result. {percent} is a number with its sign, such as \"0.6%\". The second sentence is a joke of the mascot, a gorilla king.",
+    "max": 80,
+    "optional": true
+  },
+  "fx.fees": {
+    "note": "Heading of the part that takes the fees of the bank off the result.",
+    "max": 40,
+    "optional": true
+  },
+  "fx.fees.text": {
+    "note": "Under the heading \"And after fees?\", above buttons 0%, 1%, 2%… Said by the mascot.",
+    "max": 120,
+    "optional": true
+  },
+  "fx.fees.net": {
+    "note": "Label above the amount left once the fees are taken off.",
+    "max": 40,
+    "optional": true
+  },
+  "fx.fees.bank": {
+    "note": "Label above the amount of the fees.",
+    "max": 40,
+    "optional": true
+  },
+  "home.ask": {
+    "note": "Heading of a list of everyday questions, each followed by its answer. The mascot speaks.",
+    "max": 40,
+    "optional": true
+  },
+  "ask.usd": {
+    "note": "Everyday question on the home page. The answer below is an amount in EUR. US dollars.",
+    "max": 70,
+    "optional": true
+  },
+  "ask.wind": {
+    "note": "Everyday question on the home page. The answer below is a range of speeds in km/h.",
+    "max": 70,
+    "optional": true
+  },
+  "ask.height": {
+    "note": "Everyday question on the home page. The answer below is \"5 ft 11 in\".",
+    "max": 70,
+    "optional": true
+  },
+  "ask.oven": {
+    "note": "Everyday question on the home page, about an oven. The answer below is in °C.",
+    "max": 70,
+    "optional": true
+  },
+  "ask.fuel": {
+    "note": "Everyday question on the home page. The answer below is in liters. Say that the gallons are American.",
+    "max": 70,
+    "optional": true
+  },
+  "ask.tires": {
+    "note": "Everyday question on the home page. The answer below is in bars.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.home": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the home page. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.currency": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the currency pages. The bank is hungry: it takes its fees. Any other joke about banks and fees is welcome. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.length": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the length pages. Old units come from the body (the inch from the thumb, the foot from the foot), none from a banana. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.mass": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the weight pages. It is drawn lifting a barbell. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.temperature": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the temperature pages. It wears a woolly hat. The figure is true: keep it. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.volume": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the volume pages: the US gallon and the imperial gallon. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.area": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the area pages. Use the land unit people know best. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.speed": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the speed pages. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.pressure": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the pressure pages. A normal pressure for a car tire, in the unit used in the country. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.wind-force": {
+    "note": "Joke in the speech bubble of the mascot, a jaded gorilla king, on the wind page. Its crown is blown away. Adapt it freely: it must be funny in the language, and short.",
+    "max": 70,
+    "optional": true
+  },
+  "voice.footer": {
+    "note": "In the footer of every page. The first two are facts, the third is a joke of the mascot, a gorilla.",
+    "max": 60,
+    "optional": true
+  },
+  "voice.bananas.length": {
+    "note": "Under the converter: the same length, counted in bananas. {n} is a number, which can be 0.5, 1 or 526,000. Joke.",
+    "max": 50,
+    "optional": true
+  },
+  "voice.bananas.mass": {
+    "note": "Under the converter: the same weight, counted in bananas without their peel. {n} is a number, which can be 0.5, 1 or 8,470. Joke.",
+    "max": 50,
+    "optional": true
   }
 }

@@ -57,6 +57,9 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 - Bulgare : les terrains s'y mesurent souvent en décares (1 000 m²), une unité que le site n'a pas.
 - TypeScript est figé en 6.0.3 : `@astrojs/check` 0.9.12 n'accepte pas encore la version 7.
 - Beaufort : les sites de l'OMM et des services météo sont inaccessibles depuis l'environnement de développement. Les seuils en m/s et en nœuds viennent de la table 1100 de l'OMM, ceux en km/h et mph ont été recoupés entre eux et avec une librairie tierce. Une relecture face à la source officielle reste souhaitable.
+- Mascotte : ses textes et les blocs qui en dépendent (copie, frais, calcul mental, questions du quotidien, bananes) n'existent qu'en français et en anglais. Dans les 46 autres langues, le nouveau design s'affiche avec une mascotte muette. À adapter langue par langue, avec le traducteur puis le relecteur : 32 textes chacune.
+- JavaScript : 5,0 Ko compressés pour un maximum de 5. Toute nouvelle fonction du convertisseur doit d'abord faire de la place.
+- La taille de la banane de référence (USDA FoodData Central, FDC ID 173944) a été lue dans des copies de la fiche. À comparer un jour avec la fiche officielle.
 
 ## Journal
 
@@ -75,3 +78,4 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | Phase 4 : onze dernières langues validées (lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw). Les 48 langues sont prêtes : 25 010 pages, 122,3 Mo. Leur publication sur le site de test attend l'action A8 |
 | 2026-12-24 | A8 réglée, premier déploiement complet : 48 langues, 25 010 pages et 66 cours réels sur `https://dauran.github.io/kingconv.com/`, identiques au flux de mataf.io. Phases 2, 3 et 4 vérifiées en ligne |
 | 2026-12-24 | Phase 5 préparée : adresse de production, purge du cache, textes sur Cloudflare relus dans les 48 langues |
+| 2026-12-24 | Refonte du design : mascotte, couleurs de l'ancien site, convertisseur dans les deux sens, toutes les unités sur les pages de catégorie, règle graduée, frais bancaires, favicon. Textes français et anglais relus. 150,8 Mo, 5,8 Ko par page en moyenne. Pas encore en ligne |

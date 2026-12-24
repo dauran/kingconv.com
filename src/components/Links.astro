@@ -2,13 +2,13 @@
 interface Props {
   title: string;
   links: { href: string; text: string }[];
-  /** Short texts, such as currency codes, sit side by side. */
-  compact?: boolean;
 }
-const { title, links, compact } = Astro.props;
+const { title, links } = Astro.props;
 ---
 
-<h2>{title}</h2>
-<ul class={compact ? 'chips' : 'links'}>
-  {links.map(({ href, text }) => <li><a href={href}>{text}</a></li>)}
-</ul>
+<section>
+  <h2>{title}</h2>
+  <ul class="chips">
+    {links.map(({ href, text }) => <li><a href={href}>{text}</a></li>)}
+  </ul>
+</section>

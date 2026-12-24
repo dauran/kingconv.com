@@ -18,8 +18,15 @@ const root = import.meta.env.BASE_URL.replace(/\/*$/, '/');
   <body>
     <header><a class="brand" href={root}>KingConv</a></header>
     <main>
-      <h1>{texts['notFound.heading']}</h1>
-      <p><a href={root}>{texts['notFound.link']}</a></p>
+      <div class="hero">
+        <div class="top">
+          <h1>{texts['notFound.heading']}<small>{texts['notFound.text']}</small></h1>
+          <div class="king k-area"></div>
+        </div>
+      </div>
+      <section>
+        <ul class="chips"><li><a href={root}>{texts['notFound.link']}</a></li></ul>
+      </section>
     </main>
   </body>
 </html>

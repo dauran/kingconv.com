@@ -8,11 +8,12 @@ const page = pageContext(Astro.params.lang, 'privacy/');
 const { t } = page;
 ---
 
-<Base page={page} title={t('privacy.title')} description={t('privacy.description')} name={t('privacy.name')}>
-  <h1>{t('privacy.name')}</h1>
-  <p>{t('privacy.cookies')}</p>
-  <p>{t('privacy.input')}</p>
-  <p>{t('privacy.hosting')}</p>
-  <p><a href={HOST_PRIVACY_URL}>{t('privacy.hosting.link')}</a></p>
-  <p><a href={CDN_PRIVACY_URL}>{t('privacy.cdn.link')}</a></p>
+<Base page={page} title={t('privacy.title')} description={t('privacy.description')} name={t('privacy.name')} h1={t('privacy.name')}>
+  <section class="text">
+    <p>{t('privacy.cookies')}</p>
+    <p>{t('privacy.input')}</p>
+    <p>{t('privacy.hosting')}</p>
+    <p><a href={HOST_PRIVACY_URL}>{t('privacy.hosting.link')}</a></p>
+    <p><a href={CDN_PRIVACY_URL}>{t('privacy.cdn.link')}</a></p>
+  </section>
 </Base>

@@ -10,6 +10,17 @@ KingConv is a plain, precise tool. People arrive from a search engine, need one 
 - Titles and descriptions use the words people really type in a search engine in that language ("convertisseur km en miles", not "outil de conversion").
 - Respect the maximum length of each text. It counts characters as they are seen.
 
+## The voice of the mascot
+
+The mascot is a gorilla king: jaded, a little lazy, never mean. It speaks in `voice.*`, `ask.*`, `home.ask`, `fx.fees*` and `pair.mental.text`, and nowhere else. Titles, descriptions, formulas, legal pages and error messages stay plain.
+
+- It speaks in the first person, in short sentences, with a straight face. The joke comes from the understatement: no exclamation mark, no emoji, no explanation.
+- Write a joke that works in the language, not the translation of an English joke. Another idea is welcome if it fits the page and the drawing described in the note.
+- Spoken language is fine in these texts, even in a language whose register is formal elsewhere. The reader is addressed as everywhere else on the site.
+- Nothing about a country, a people, a religion, money troubles or someone's body, the mascot's own aside.
+- Every fact in a joke is true: −40 °C is −40 °F, and a tire does take about 35 psi.
+- These texts are optional. Without a good idea, leave the key out: the page does without the bubble.
+
 ## Names and grammar
 
 - `{a}` and `{b}` are symbols or codes (km, USD). They can go anywhere in a sentence.

@@ -1,0 +1,39 @@
+---
+import { convertUnits } from '../lib/convert/units';
+import { formatNumber, formatRate } from '../lib/number';
+import type { PageContext } from '../lib/page';
+import { crossRate } from '../lib/rates/age';
+import { buildTime, currentRates } from '../lib/rates/current';
+
+/** Links to the most useful pairs, with the result already there. */
+interface Props {
+  page: PageContext;
+  money: [from: string, to: string][];
+}
+const { page, money } = Astro.props;
+const { t, link, symbol, style, number } = page;
+const measures = [
+  ['length', 1, 'km', 'mi'],
+  ['length', 1, 'cm', 'in'],
+  ['mass', 1, 'kg', 'lb'],
+  ['temperature', 20, 'c', 'f'],
+  ['speed', 100, 'kmh', 'mph'],
+  ['volume', 1, 'l', 'usgal'],
+] as const;
+const rate = (from: string, to: string) => {
+  const cross = crossRate(currentRates, from, to, buildTime);
+  return cross ? formatRate(cross.rate, style) : t('fx.unavailable');
+};
+---
+
+<section class="tint">
+  <h2>{t('home.popular')}</h2>
+  <ul class="frequent">
+    {money.map(([from, to]) => <li><a href={link(`currency/${from}-${to}/`)}>{formatNumber(1, style, 0)} {from} = <b><span data-fx={`${from} ${to}`}>{rate(from, to)}</span> {to}</b></a></li>)}
+    {
+      measures.map(([category, value, from, to]) => (
+        <li><a href={link(`${category}/${from}-${to}/`)}>{number(value)} {symbol(from)} = <b>{number(convertUnits(category, value, from, to) ?? Number.NaN)} {symbol(to)}</b></a></li>
+      ))
+    }
+  </ul>
+</section>

@@ -4,36 +4,40 @@ import type { PageContext } from '../lib/page';
 
 interface Props {
   page: PageContext;
+  /** Force shown by the converter when the page opens. */
+  current: number;
 }
-const { page } = Astro.props;
+const { page, current } = Astro.props;
 const { t, symbol, style } = page;
 const speeds = ['kmh', 'mph', 'kn', 'ms'];
 const range = (force: number, to: string) =>
   resultText({ category: 'wind-force', value: force, from: 'bft', to }, style, undefined, 0);
 ---
 
-<h2>{t('cat.wind-force.name')}</h2>
-<div class="scroll" tabindex="0" role="region" aria-label={t('cat.wind-force.name')}>
-  <table>
-    <thead>
-      <tr>
-        <th>{t('wind.force')}</th>
-        <th>{t('wind.description')}</th>
-        {speeds.map((id) => <th>{symbol(id)}</th>)}
-      </tr>
-    </thead>
-    <tbody>
-      {
-        Array.from({ length: 13 }, (_, force) => (
-          <tr>
-            <td>{page.number(force)}</td>
-            <th>{t(`wind.${force}`)}</th>
-            {speeds.map((id) => (
-              <td>{range(force, id)}</td>
-            ))}
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-</div>
+<section class="tint">
+  <h2>{t('cat.wind-force.name')}</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label={t('cat.wind-force.name')}>
+    <table class="wind">
+      <thead>
+        <tr>
+          <th>{t('wind.force')}</th>
+          <th>{t('wind.description')}</th>
+          {speeds.map((id) => <th>{symbol(id)}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          Array.from({ length: 13 }, (_, force) => (
+            <tr class={force === current ? 'on' : undefined}>
+              <td><b>{page.number(force)}</b></td>
+              <th>{t(`wind.${force}`)}</th>
+              {speeds.map((id) => (
+                <td>{range(force, id)}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

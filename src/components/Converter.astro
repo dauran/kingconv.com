@@ -1,7 +1,10 @@
 ---
+import { bananas } from '../data/bananas';
 import { resultText, sourceText } from '../lib/convert';
+import { bananaText } from '../lib/convert/bananas';
 import { currencyLabel, unitLabel } from '../lib/labels';
-import { packStyle } from '../lib/number';
+import { unitsOf } from '../lib/names';
+import { formatNumber, packStyle } from '../lib/number';
 import type { PageContext } from '../lib/page';
 import { relativeLink } from '../lib/paths';
 import { buildTime, currentRates } from '../lib/rates/current';
@@ -10,21 +13,32 @@ interface Props {
   page: PageContext;
   category: string;
   from: string;
-  to: string;
+  /** Without it, the converter shows the value in every unit of the category. */
+  to?: string;
   value?: number;
+  /** Values offered as buttons. */
+  quick: readonly number[];
   /** Categories to choose from, on the home page only. */
   choices?: readonly string[];
-  /** Units selected when a category is chosen. */
+  /** Units selected when a category is chosen, and what the mascot says. */
   pairs?: Record<string, unknown>;
 }
-const { page, category, from, to, value = 1, choices, pairs } = Astro.props;
-const { t, style, symbol, locale } = page;
+const { page, category, from, to, value = 1, quick, choices, pairs } = Astro.props;
+const { t, maybe, style, symbol, locale } = page;
 const isMoney = category === 'currency';
 const label = (id: string) => (isMoney ? currencyLabel(page, id) : unitLabel(page, id));
 const sign = (id: string) => (isMoney ? id : symbol(id));
-const request = { category, value, from, to };
-const result = resultText(request, style, currentRates, buildTime);
+const convert = (target: string) =>
+  resultText({ category, value, from, to: target }, style, currentRates, buildTime);
+const source = sourceText({ category, value, from, to: from }, style);
+const result = to && convert(to);
+const field = t(isMoney ? 'conv.amount' : 'conv.value');
 const file = (target: string) => relativeLink(`${locale.code}/${page.path}`, target);
+
+const banana = bananas[category];
+const [before, after] =
+  (banana && maybe(`voice.bananas.${category}`, { n: '{n}' })?.split('{n}')) || [];
+const copy = to && maybe('conv.copy');
 ---
 
 <king-conv
@@ -37,7 +51,7 @@ const file = (target: string) => relativeLink(`${locale.code}/${page.path}`, tar
   data-nan={t('conv.invalid')}
   data-err={t('conv.error')}
 >
-  <form aria-label={t('conv.label')}>
+  <form id="conv" class={to ? undefined : 'every'} aria-label={t('conv.label')}>
     {
       choices && (
         <label class="wide">
@@ -52,35 +66,48 @@ const file = (target: string) => relativeLink(`${locale.code}/${page.path}`, tar
         </label>
       )
     }
-    <label class="wide">
-      <span>{t(isMoney ? 'conv.amount' : 'conv.value')}</span>
-      <input name="value" inputmode="decimal" autocomplete="off" value={sourceText(request, style)} />
-    </label>
-    <label>
-      {t('conv.from')}
-      <select name="from" autocomplete="off"><option value={from} data-s={sign(from)}>{label(from)}</option></select>
-    </label>
-    <button type="button" aria-label={t('conv.swap')}>⇄</button>
-    <label>
-      {t('conv.to')}
-      <select name="to" autocomplete="off"><option value={to} data-s={sign(to)}>{label(to)}</option></select>
-    </label>
-    <output name="result">
-      {
-        result === undefined ? (
-          t('fx.unavailable')
-        ) : (
-          <>
-            <span>
-              {sourceText(request, style)} {sign(from)} =
-            </span>
-            <b>
-              {result} {sign(to)}
-            </b>
-          </>
-        )
-      }
-    </output>
+    <div class="box">
+      <label>{t('conv.from')}<input name="value" inputmode="decimal" autocomplete="off" aria-label={`${t('conv.from')} – ${field}`} value={source} /></label>
+      <select name="from" autocomplete="off" aria-label={t('conv.from')}><option value={from} data-s={sign(from)}>{label(from)}</option></select>
+    </div>
+    {
+      to ? (
+        <>
+          <button type="button" name="swap" aria-label={t('conv.swap')}>⇄</button>
+          <div class="box">
+            <label>{t('conv.to')}<input name="other" inputmode="decimal" autocomplete="off" aria-label={`${t('conv.to')} – ${field}`} value={result} /></label>
+            <select name="to" autocomplete="off" aria-label={t('conv.to')}><option value={to} data-s={sign(to)}>{label(to)}</option></select>
+          </div>
+        </>
+      ) : (
+        <ul>
+          {unitsOf(category).map((id) => <li>{page.Unit(id)}<span><b data-u={id}>{convert(id)}</b> {symbol(id)}</span></li>)}
+        </ul>
+      )
+    }
+    {category === 'wind-force' && <input class="wide" type="range" name="range" max="130" value={value} aria-label={t('cat.speed.name')} />}
+    <div class="wide quick">
+      {quick.map((amount) => <button type="button">{formatNumber(amount, style, 2)}</button>)}
+      {copy && <button type="button" name="copy" value={copy} data-ok={t('conv.copied')}>{copy}</button>}
+    </div>
+    <div class="wide strip">
+      <output name="result">{
+          to &&
+            (result === undefined ? (
+              t('fx.unavailable')
+            ) : (
+              <>
+                <span>
+                  {source} {sign(from)} =
+                </span>
+                <b>
+                  {result} {sign(to)}
+                </b>
+              </>
+            ))
+        }</output>
+      {banana && before !== undefined && <p><span>{before}<b data-ban={`${banana.unit} ${banana.size}`}>{bananaText(category, value, from, banana.unit, banana.size, style)}</b>{after}</span></p>}
+    </div>
   </form>
 </king-conv>
 <script src="../scripts/converter.ts"></script>

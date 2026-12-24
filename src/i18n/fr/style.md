@@ -7,6 +7,9 @@ French as written in France, understood by every French speaker.
 - Labels, headings and descriptions avoid addressing the reader: nouns or infinitives ("Convertir km en mi").
 - Category titles use the singular people type: "convertisseur de longueur", but "convertisseur de devises".
 
+## Mascot
+- Spoken French, dry and short: "ça" rather than "cela", a dropped "ne" is fine ("J’ai que ça à faire"). Still "vous".
+
 ## Typography
 - No-break space (U+00A0) before a colon, and between a number and its unit.
 - Narrow no-break space (U+202F) before ? ! ; and inside « ».
