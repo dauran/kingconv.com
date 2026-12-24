@@ -34,3 +34,7 @@ Standard Finnish (yleiskieli), as recommended by Kotus.
 ## Beaufort scale
 Current terms of the Finnish Meteorological Institute, in the nominative, matched by speed in m/s. It no longer uses Beaufort numbers,
 so 1–2, 3–4, 5–6 and 7–8 share a name. The older names (hiljainen, luja, myrskyinen tuuli) are not used. Checked through search results only.
+
+## Mascot
+Dry, short sentences in light spoken style ("bensa", "Eipä tässä"), still in the second person singular. "Sinä" is allowed once, in
+"Minä nostan. Sinä lasket." (lasket: you count, you lower). Other puns: eväste/eväs, baari. Height is given in cm (180 cm).
