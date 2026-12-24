@@ -34,3 +34,7 @@ Standard Serbian of Serbia, Ekavian, Latin script only. Never Cyrillic, never Ij
 Boforova skala, stepen (0 to 12), bofori: tišina, lahor, povetarac, slab vetar, umeren vetar, umereno jak vetar,
 jak vetar, žestok vetar, olujni vetar, jak olujni vetar, orkanski vetar, jak orkanski vetar, orkan.
 Not compared with the official RHMZ table, which could not be opened: based on web search summaries only.
+
+## Mascot
+The gorilla king speaks in the first person, deadpan, in everyday spoken Serbian; the reader stays "vi".
+Clipped spoken forms are fine ("Ode kruna"). Land joke: ar ("plac od pet ari"), the way building plots are sold.
