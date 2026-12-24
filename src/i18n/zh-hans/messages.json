@@ -194,6 +194,7 @@
   "currency.IDR": "印尼盾",
   "currency.BAM": "波黑可兑换马克",
   "currency.MZN": "莫桑比克梅蒂卡尔",
+  "symbol.minkm": "min/km",
   "conv.copy": "复制",
   "conv.copied": "已复制",
   "units.all": "输入一个数值，所有单位一目了然。",

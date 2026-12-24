@@ -171,6 +171,7 @@
   "symbol.ac": "ac",
   "currency.SAR": "Саудитски риал",
   "currency.ILS": "Нов израелски шекел",
+  "symbol.minkm": "min/km",
   "conv.copy": "Копиране",
   "conv.copied": "Копирано",
   "units.all": "Една стойност във всички единици наведнъж.",

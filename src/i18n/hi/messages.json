@@ -222,6 +222,8 @@
   "currency.SEK": "स्वीडिश क्रोना",
   "currency.CZK": "चेक कोरुना",
   "currency.THB": "थाई बाट",
+  "unit.minkm": "मिनट प्रति किलोमीटर",
+  "symbol.minkm": "min/km",
   "conv.copy": "कॉपी करें",
   "conv.copied": "कॉपी हो गया",
   "units.all": "एक मान, सभी इकाइयों में एक साथ।",

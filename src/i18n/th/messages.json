@@ -209,6 +209,8 @@
   "currency.XAF": "ฟรังก์ซีเอฟเอแอฟริกากลาง",
   "currency.QAR": "ริยัลกาตาร์",
   "currency.MAD": "เดอร์แฮมโมร็อกโก",
+  "unit.minkm": "นาทีต่อกิโลเมตร",
+  "symbol.minkm": "min/km",
   "conv.copy": "คัดลอก",
   "conv.copied": "คัดลอกแล้ว",
   "units.all": "กรอกค่าเดียว เห็นครบทุกหน่วย",

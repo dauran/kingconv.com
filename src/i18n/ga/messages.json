@@ -194,6 +194,8 @@
   "symbol.mmhg": "mmHg",
   "symbol.inhg": "inHg",
   "currency.USD": "Dollar SAM",
+  "unit.minkm": "nóiméid sa chiliméadar",
+  "symbol.minkm": "min/km",
   "conv.copy": "Cóipeáil",
   "conv.copied": "Cóipeáilte",
   "units.all": "Luach amháin, gach aonad ag an am céanna.",

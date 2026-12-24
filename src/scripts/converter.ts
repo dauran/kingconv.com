@@ -1,4 +1,4 @@
-import { decimalsOf, resultText, sourceText } from '../lib/convert';
+import { decimalsOf, isPace, resultText, sourceText } from '../lib/convert';
 import { bananaText } from '../lib/convert/bananas';
 import { isWindUnit, speedToForce } from '../lib/convert/beaufort';
 import { formatMoney, formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
@@ -183,6 +183,9 @@ class KingConv extends HTMLElement {
     if (category === 'currency' && !rates) return;
     const [input, a, b] = this.#back && to ? [other, to, from] : [value, from, to];
     const amount = parseNumber(input.value, style) ?? Number.NaN;
+    // The numeric keyboard of phones has no colon.
+    value.inputMode = isPace(from.value) ? 'text' : 'decimal';
+    if (to) other.inputMode = isPace(to.value) ? 'text' : 'decimal';
     const now = Date.now();
     const request = { category, value: amount, from: a.value, to: a.value };
     const convert = (target = ''): string | undefined =>

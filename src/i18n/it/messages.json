@@ -172,6 +172,7 @@
   "currency.MMK": "kyat birmano",
   "currency.EGP": "lira egiziana",
   "currency.QAR": "riyal del Qatar",
+  "unit.minkm": "minuti al chilometro",
   "conv.copy": "Copia",
   "conv.copied": "Copiato",
   "units.all": "Un valore, tutte le unità in un colpo solo.",

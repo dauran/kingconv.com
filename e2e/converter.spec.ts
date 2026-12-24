@@ -112,6 +112,36 @@ test('says so when the list cannot be loaded, then tries again', async ({ page }
   await expect(from(page).locator('option')).toHaveCount(9);
 });
 
+test('a pace is shown and typed in minutes and seconds', async ({ page }) => {
+  await page.goto('en/speed/kmh-minkm/');
+  await expect(result(page)).toHaveText('7:30 min/km');
+  await page.getByRole('button', { name: '5', exact: true }).click();
+  await expect(result(page)).toHaveText('12:00 min/km');
+  await other(page).fill('5:00');
+  await expect(value(page)).toHaveValue('12');
+  // Phones show a keyboard with a colon for the pace only.
+  await expect(value(page)).toHaveAttribute('inputmode', 'decimal');
+  await expect(other(page)).toHaveAttribute('inputmode', 'text');
+  await value(page).fill('0');
+  await expect(result(page)).toHaveText('∞ min/km');
+
+  await page.goto('en/speed/minkm-kmh/');
+  await page.getByRole('button', { name: '5:30', exact: true }).click();
+  await expect(result(page)).toHaveText('10.90909 km/h');
+  await expect(page.locator('output')).toContainText('5:30 min/km =');
+  // The value stays when the units are swapped: it is still understood.
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(page.locator('output')).toContainText('5.5 km/h = 10:55 min/km');
+  await expect(value(page)).toHaveAttribute('inputmode', 'decimal');
+});
+
+test('speed offers 5 and shows the pace', async ({ page }) => {
+  await page.goto('en/speed/');
+  await page.getByRole('button', { name: '5', exact: true }).click();
+  await expect(page.locator('[data-u="minkm"]')).toHaveText('12:00');
+  await expect(page.locator('[data-u="ms"]')).toHaveText('1.388889');
+});
+
 test('temperature accepts negative values', async ({ page }) => {
   await page.goto('en/temperature/c-f/');
   await value(page).fill('-40');

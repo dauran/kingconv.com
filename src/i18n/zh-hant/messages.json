@@ -228,6 +228,8 @@
   "currency.RSD": "塞爾維亞第納爾",
   "currency.AED": "阿拉伯聯合大公國迪拉姆",
   "currency.ZAR": "南非幣",
+  "unit.minkm": "分鐘/公里",
+  "symbol.minkm": "min/km",
   "conv.copy": "複製",
   "conv.copied": "已複製",
   "units.all": "輸入一個數值，所有單位一次看完。",

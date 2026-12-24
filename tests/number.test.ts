@@ -4,6 +4,7 @@ import {
   formatMeasure,
   formatMoney,
   formatNumber,
+  formatPace,
   formatRate,
   packStyle,
   parseNumber,
@@ -115,6 +116,35 @@ describe('number input', () => {
       for (const value of [0, 0.5, 1000, 1234.5678, 9_876_543.21, -40]) {
         expect(parseNumber(formatNumber(value, style, 4), style)).toBe(value);
       }
+    }
+  });
+});
+
+describe('paces', () => {
+  test('minutes and seconds, in the digits of the language', () => {
+    expect(formatPace(5.5, en)).toBe('5:30');
+    expect(formatPace(4.05, en)).toBe('4:03');
+    // 59.6 s round up to the next minute, never to "4:60".
+    expect(formatPace(4 + 59.6 / 60, en)).toBe('5:00');
+    expect(formatPace(0.3, en)).toBe('0:18');
+    expect(formatPace(-5.5, en)).toBe('-5:30');
+    expect(formatPace(6000, en)).toBe('6,000:00');
+    expect(formatPace(5.5, fa)).toBe('۵:۳۰');
+  });
+
+  test('stays readable at the limits', () => {
+    expect(formatPace(0, en)).toBe('0');
+    expect(formatPace(0.001, en)).toBe('0.001');
+    expect(formatPace(Number.POSITIVE_INFINITY, en)).toBe('∞');
+  });
+
+  test('are read back, with or without a colon', () => {
+    expect(parseNumber('5:30', en)).toBe(5.5);
+    expect(parseNumber(' ۵:۳۰ ', fa)).toBe(5.5);
+    expect(parseNumber('6,000:30', en)).toBe(6000.5);
+    expect(parseNumber('5.5', en)).toBe(5.5);
+    for (const text of ['5:', ':30', '5:3', '5:60', '5.5:30', '1:05:30', '-5:30']) {
+      expect(parseNumber(text, en)).toBeUndefined();
     }
   });
 });

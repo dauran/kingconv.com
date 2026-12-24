@@ -1,10 +1,10 @@
 ---
 import { bananas } from '../data/bananas';
-import { resultText, sourceText } from '../lib/convert';
+import { isPace, resultText, sourceText } from '../lib/convert';
 import { bananaText } from '../lib/convert/bananas';
 import { currencyLabel, unitLabel } from '../lib/labels';
 import { unitsOf } from '../lib/names';
-import { formatNumber, packStyle } from '../lib/number';
+import { packStyle } from '../lib/number';
 import type { PageContext } from '../lib/page';
 import { relativeLink } from '../lib/paths';
 import { buildTime, currentRates } from '../lib/rates/current';
@@ -30,7 +30,9 @@ const label = (id: string) => (isMoney ? currencyLabel(page, id) : unitLabel(pag
 const sign = (id: string) => (isMoney ? id : symbol(id));
 const convert = (target: string) =>
   resultText({ category, value, from, to: target }, style, currentRates, buildTime);
-const source = sourceText({ category, value, from, to: from }, style);
+const write = (amount: number) => sourceText({ category, value: amount, from, to: from }, style);
+const source = write(value);
+const keyboard = (id: string) => (isPace(id) ? 'text' : 'decimal');
 const result = to && convert(to);
 const field = t(isMoney ? 'conv.amount' : 'conv.value');
 const file = (target: string) => relativeLink(`${locale.code}/${page.path}`, target);
@@ -67,7 +69,7 @@ const copy = to && maybe('conv.copy');
       )
     }
     <div class="box">
-      <label>{t('conv.from')}<input name="value" inputmode="decimal" autocomplete="off" aria-label={`${t('conv.from')} – ${field}`} value={source} /></label>
+      <label>{t('conv.from')}<input name="value" inputmode={keyboard(from)} autocomplete="off" aria-label={`${t('conv.from')} – ${field}`} value={source} /></label>
       <select name="from" autocomplete="off" aria-label={t('conv.from')}><option value={from} data-s={sign(from)}>{label(from)}</option></select>
     </div>
     {
@@ -75,7 +77,7 @@ const copy = to && maybe('conv.copy');
         <>
           <button type="button" name="swap" aria-label={t('conv.swap')}>⇄</button>
           <div class="box">
-            <label>{t('conv.to')}<input name="other" inputmode="decimal" autocomplete="off" aria-label={`${t('conv.to')} – ${field}`} value={result} /></label>
+            <label>{t('conv.to')}<input name="other" inputmode={keyboard(to)} autocomplete="off" aria-label={`${t('conv.to')} – ${field}`} value={result} /></label>
             <select name="to" autocomplete="off" aria-label={t('conv.to')}><option value={to} data-s={sign(to)}>{label(to)}</option></select>
           </div>
         </>
@@ -87,7 +89,7 @@ const copy = to && maybe('conv.copy');
     }
     {category === 'wind-force' && <input class="wide" type="range" name="range" max="130" value={value} aria-label={t('cat.speed.name')} />}
     <div class="wide quick">
-      {quick.map((amount) => <button type="button">{formatNumber(amount, style, 2)}</button>)}
+      {quick.map((amount) => <button type="button">{write(amount)}</button>)}
       {copy && <button type="button" name="copy" value={copy} data-ok={t('conv.copied')}>{copy}</button>}
     </div>
     <div class="wide strip">

@@ -169,6 +169,7 @@
   "symbol.mph": "mph",
   "currency.XOF": "Länsi-Afrikan CFA-frangi",
   "currency.XAF": "Keski-Afrikan CFA-frangi",
+  "unit.minkm": "minuutit kilometriä kohti",
   "conv.copy": "Kopioi",
   "conv.copied": "Kopioitu",
   "units.all": "Yksi arvo, kaikki yksiköt kerralla.",

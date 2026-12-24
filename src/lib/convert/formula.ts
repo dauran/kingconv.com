@@ -1,6 +1,6 @@
 import { units } from '../../data/units';
 import { formatNumber, type NumberStyle, round } from '../number';
-import { convertUnits } from './units';
+import { convertUnits, isInverse } from './units';
 
 export interface Formula {
   /** What comes after the source value: "× 2.54", "÷ 1.609344". */
@@ -35,6 +35,13 @@ export function linearFormula(category: string, from: string, to: string): Formu
       { operator: '×', factor: rounded, exact: false },
     ],
   };
+}
+
+/** For two units that count in opposite ways, such as a speed and a pace: `to = result / from`. */
+export function inverseFormula(category: string, from: string, to: string): number | undefined {
+  return isInverse(units[category]?.[from]) === isInverse(units[category]?.[to])
+    ? undefined
+    : exactValue(convertUnits(category, 1, from, to) ?? Number.NaN);
 }
 
 export const isLinear = (category: string): boolean =>

@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 import { bananas } from '../src/data/bananas';
-import { directedPairs } from '../src/data/units/pages';
+import { directedPairs, quickValues } from '../src/data/units/pages';
 import { type Request, resultText, sourceText } from '../src/lib/convert';
 import { bananaText } from '../src/lib/convert/bananas';
 import {
+  inverseFormula,
   isLinear,
   linearFormula,
   mentalRule,
@@ -30,6 +31,15 @@ describe('result of the converter', () => {
     expect(result('length', 3, 'km', 'kg')).toBeUndefined();
   });
 
+  test('paces are written in minutes and seconds', () => {
+    expect(result('speed', 12, 'kmh', 'minkm')).toBe('5:00');
+    expect(result('speed', 11, 'kmh', 'minkm')).toBe('5:27');
+    expect(result('speed', 5.5, 'minkm', 'kmh')).toBe('10.90909');
+    expect(result('speed', 5.5, 'minkm', 'minkm')).toBe('5:30');
+    expect(result('speed', 0, 'kmh', 'minkm')).toBe('∞');
+    expect(result('speed', 0, 'minkm', 'kmh')).toBe('∞');
+  });
+
   test('currencies', () => {
     expect(result('currency', 100, 'EUR', 'USD')).toBe('106.869');
     expect(result('currency', 1000, 'EUR', 'USD')).toBe('1,068.69');
@@ -53,6 +63,9 @@ describe('result of the converter', () => {
       sourceText({ category, value, from: 'EUR', to: 'USD' }, en);
     expect(source('length', 1234.5)).toBe('1,234.5');
     expect(source('currency', 12.5)).toBe('12.50');
+    expect(sourceText({ category: 'speed', value: 5.5, from: 'minkm', to: 'kmh' }, en)).toBe(
+      '5:30',
+    );
   });
 });
 
@@ -71,6 +84,12 @@ describe('formulas', () => {
     expect(steps('pressure', 'bar', 'psi')).toEqual(['≈ × 14.50377']);
   });
 
+  test('a speed and a pace divide the same number', () => {
+    expect(inverseFormula('speed', 'kmh', 'minkm')).toBe(60);
+    expect(inverseFormula('speed', 'minkm', 'kmh')).toBe(60);
+    expect(inverseFormula('speed', 'kmh', 'mph')).toBeUndefined();
+  });
+
   test('every formula gives the same result as the converter', () => {
     for (const { category, from, to, values } of directedPairs) {
       if (category === 'temperature') {
@@ -81,6 +100,14 @@ describe('formulas', () => {
             new Function(`return ${text.replace(/−/g, '-').replace(/×/g, '*')}`)(),
           );
           expect(computed).toBeCloseTo(expected, 8);
+        }
+        continue;
+      }
+      const inverse = inverseFormula(category, from, to);
+      if (inverse !== undefined) {
+        for (const value of values) {
+          const expected = convertUnits(category, value, from, to) ?? Number.NaN;
+          expect(inverse / value).toBeCloseTo(expected, 12);
         }
         continue;
       }
@@ -135,11 +162,20 @@ test('bananas: 1 km is 5,260 of them, 1 kg is 8.47', () => {
 });
 
 describe('pages and links', () => {
-  test('30 pairs both ways: 60 pages, all of them convertible', () => {
-    expect(directedPairs).toHaveLength(60);
+  test('31 pairs both ways: 62 pages, all of them convertible', () => {
+    expect(directedPairs).toHaveLength(62);
     for (const { category, from, to, values } of directedPairs) {
       expect(convertUnits(category, 1, from, to)).toBeFinite();
       expect(values).toHaveLength(10);
+    }
+  });
+
+  test('the buttons of every speed include 5, without losing any usual value', () => {
+    for (const pair of directedPairs) {
+      const quick = quickValues(pair);
+      expect(quick).toEqual(expect.arrayContaining(pair.values.slice(0, 7)));
+      if (pair.category === 'speed') expect(quick).toContain(5);
+      else expect(quick).toHaveLength(7);
     }
   });
 

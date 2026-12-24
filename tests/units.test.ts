@@ -67,6 +67,12 @@ const references: [string, number, string, number, string, number][] = [
   ['speed', 1, 'mph', 1.609344, 'kmh', EXACT],
   ['speed', 1, 'kn', 1.852, 'kmh', EXACT],
   ['speed', 1, 'fts', 0.3048, 'ms', EXACT],
+  // BIPM, SI Brochure, table 8: 1 h = 60 min, so 1 km/h is a kilometer in 60 min.
+  ['speed', 1, 'kmh', 60, 'minkm', EXACT],
+  ['speed', 12, 'kmh', 5, 'minkm', EXACT],
+  ['speed', 5, 'minkm', 12, 'kmh', EXACT],
+  // The marathon in 3 h: 180 min for 42.195 km.
+  ['speed', 14.065, 'kmh', 180 / 42.195, 'minkm', EXACT],
   // NIST SP 811, appendix B.8 (pressure), printed with 7 digits when not exact.
   ['pressure', 1, 'hpa', 100, 'pa', EXACT],
   ['pressure', 1, 'kpa', 1000, 'pa', EXACT],

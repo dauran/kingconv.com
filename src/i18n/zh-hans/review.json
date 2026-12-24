@@ -194,6 +194,7 @@
 "currency.IDR": {"source":"b47c7f6aa44b","target":"17cb0b66387d","verdict":"approved","rounds":1},
 "currency.BAM": {"source":"eb9455a6eff5","target":"703f41b2017e","verdict":"approved","rounds":1},
 "currency.MZN": {"source":"99d10302d619","target":"19ffb556b296","verdict":"approved","rounds":1},
+"symbol.minkm": {"source":"1e91d2b84604","target":"1e91d2b84604","verdict":"approved","rounds":1},
 "conv.copy": {"source":"e21f935f11d7","target":"63d90d977348","verdict":"approved","rounds":1},
 "conv.copied": {"source":"8d525e5f158b","target":"8f6f8d979c98","verdict":"approved","rounds":1},
 "units.all": {"source":"f4c70ae92ee9","target":"8470c1940092","verdict":"approved","rounds":1},
@@ -223,5 +224,5 @@
 "voice.footer": {"source":"a136fd51bcd2","target":"a9005e0e9d07","verdict":"approved","rounds":1},
 "voice.bananas.length": {"source":"ed8124d91919","target":"a4a0313abfce","verdict":"approved","rounds":1},
 "voice.bananas.mass": {"source":"4a8b306c18a7","target":"eae322ecc057","verdict":"approved","rounds":1},
-"@names": {"source":"be9c7af94263","target":"f46d8b306baa","verdict":"approved","rounds":1}
+"@names": {"source":"121757d173ed","target":"23fbd7622a35","verdict":"approved","rounds":3}
 }
