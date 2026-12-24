@@ -30,6 +30,9 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 - Une URL publiée ne change plus.
 - Aucune redirection ni correspondance avec l'ancien site.
 
+### Hébergement
+- Tant que la phase 5 n'est pas demandée, le site vit sur `https://dauran.github.io/kingconv.com/`, en `noindex`. Ne touche ni au DNS ni à Cloudflare.
+
 ### Conversions
 - Chaque facteur cite sa source (BIPM, NIST) et a un test avec une valeur de référence.
 - On arrondit à l'affichage, jamais dans le calcul.
