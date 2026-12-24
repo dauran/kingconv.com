@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { categories } from '../data/units/pages';
+import type { PageContext } from '../lib/page';
+import { absoluteUrl, isIndexable, relativeLink } from '../lib/paths';
+
+interface Props {
+  page: PageContext;
+  title: string;
+  description: string;
+  /** Steps between the home page and this one: name and path inside the language. */
+  trail?: [name: string, path: string][];
+  /** Name of this page in the navigation path. */
+  name?: string;
+}
+const { page, title, description, trail = [], name } = Astro.props;
+const { locale, path, t, link } = page;
+const self = `${locale.code}/${path}`;
+const toRoot = (target: string) => relativeLink(self, target);
+const steps: [string, string][] = [[t('nav.home'), ''], ...trail];
+const breadcrumb = name && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...steps, [name, path] as const].map(([label, target], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: label,
+    item: absoluteUrl(`${locale.code}/${target}`),
+  })),
+};
+---
+
+<!doctype html>
+<html lang={locale.tag} dir={locale.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!isIndexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absoluteUrl(self)} />
+    <link rel="icon" href={toRoot('favicon.svg')} />
+    {breadcrumb && <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('nav.skip')}</a>
+    <header>
+      <a class="brand" href={link('')}>KingConv</a>
+      <a class="lang" href={`${toRoot('')}#${path}`} aria-label={`${locale.name} – ${t('nav.language')}`}>{locale.name}</a>
+    </header>
+    <main id="main">
+      {
+        name && (
+          <nav class="trail" aria-label={t('nav.breadcrumb')}>
+            {steps.map(([label, target]) => (
+              <a href={link(target)}>{label}</a>
+            ))}
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+    <footer>
+      <nav aria-label={t('nav.categories')}>
+        {categories.map((id) => <a href={link(`${id}/`)}>{t(`cat.${id}.name`)}</a>)}
+      </nav>
+      <p>
+        {['about', 'legal', 'privacy'].map((id) => <a href={link(`${id}/`)}>{t(`${id}.name`)}</a>)}
+      </p>
+    </footer>
+  </body>
+</html>

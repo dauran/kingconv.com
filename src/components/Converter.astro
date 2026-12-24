@@ -1,0 +1,86 @@
+---
+import { resultText, sourceText } from '../lib/convert';
+import { currencyLabel, unitLabel } from '../lib/labels';
+import { packStyle } from '../lib/number';
+import type { PageContext } from '../lib/page';
+import { relativeLink } from '../lib/paths';
+import { buildTime, currentRates } from '../lib/rates/current';
+
+interface Props {
+  page: PageContext;
+  category: string;
+  from: string;
+  to: string;
+  value?: number;
+  /** Categories to choose from, on the home page only. */
+  choices?: readonly string[];
+  /** Units selected when a category is chosen. */
+  pairs?: Record<string, unknown>;
+}
+const { page, category, from, to, value = 1, choices, pairs } = Astro.props;
+const { t, style, symbol, locale } = page;
+const isMoney = category === 'currency';
+const label = (id: string) => (isMoney ? currencyLabel(page, id) : unitLabel(page, id));
+const sign = (id: string) => (isMoney ? id : symbol(id));
+const request = { category, value, from, to };
+const result = resultText(request, style, currentRates, buildTime);
+const file = (target: string) => relativeLink(`${locale.code}/${page.path}`, target);
+---
+
+<king-conv
+  data-c={category}
+  data-n={packStyle(style)}
+  data-names={file(`data/names/${locale.code}/`)}
+  data-rates={(isMoney || choices) && file('data/rates.json')}
+  data-pairs={pairs && JSON.stringify(pairs)}
+  data-na={t('fx.unavailable')}
+  data-nan={t('conv.invalid')}
+  data-err={t('conv.error')}
+>
+  <form aria-label={t('conv.label')}>
+    {
+      choices && (
+        <label class="wide">
+          {t('conv.category')}
+          <select name="category" autocomplete="off">
+            {choices.map((id) => (
+              <option value={id} selected={id === category}>
+                {t(`cat.${id}.name`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )
+    }
+    <label class="wide">
+      <span>{t(isMoney ? 'conv.amount' : 'conv.value')}</span>
+      <input name="value" inputmode="decimal" autocomplete="off" value={sourceText(request, style)} />
+    </label>
+    <label>
+      {t('conv.from')}
+      <select name="from" autocomplete="off"><option value={from} data-s={sign(from)}>{label(from)}</option></select>
+    </label>
+    <button type="button" aria-label={t('conv.swap')}>⇄</button>
+    <label>
+      {t('conv.to')}
+      <select name="to" autocomplete="off"><option value={to} data-s={sign(to)}>{label(to)}</option></select>
+    </label>
+    <output name="result">
+      {
+        result === undefined ? (
+          t('fx.unavailable')
+        ) : (
+          <>
+            <span>
+              {sourceText(request, style)} {sign(from)} =
+            </span>
+            <b>
+              {result} {sign(to)}
+            </b>
+          </>
+        )
+      }
+    </output>
+  </form>
+</king-conv>
+<script src="../scripts/converter.ts"></script>

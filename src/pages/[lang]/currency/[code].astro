@@ -1,0 +1,67 @@
+---
+import Converter from '../../../components/Converter.astro';
+import Links from '../../../components/Links.astro';
+import RateDate from '../../../components/RateDate.astro';
+import {
+  currencies,
+  directedCurrencyPairs,
+  majorCurrencies,
+  officialRateOnly,
+} from '../../../data/currencies';
+import Base from '../../../layouts/Base.astro';
+import { currencyCountries } from '../../../lib/names';
+import { formatRate } from '../../../lib/number';
+import { forEachLocale, pageContext } from '../../../lib/page';
+import { crossRate } from '../../../lib/rates/age';
+import { buildTime, currentRates } from '../../../lib/rates/current';
+
+export const getStaticPaths = () => forEachLocale(currencies.map((code) => ({ params: { code } })));
+
+const { lang, code } = Astro.params;
+const page = pageContext(lang, `currency/${code}/`);
+const { t, link, currency, style, locale } = page;
+const to = code === 'USD' ? 'EUR' : 'USD';
+const cross = crossRate(currentRates, code, to, buildTime);
+const name = currency(code);
+const majors = majorCurrencies.filter((other) => other !== code).slice(0, 10);
+const rate = (from: string, target: string) => {
+  const found = crossRate(currentRates, from, target, buildTime);
+  return found ? formatRate(found.rate, style) : t('fx.unavailable');
+};
+---
+
+<Base
+  page={page}
+  title={t('fx.code.title', { name, code })}
+  description={t('fx.code.description', { code })}
+  trail={[[t('cat.currency.name'), 'currency/']]}
+  name={code}
+>
+  <h1>{name} <small>{code}</small></h1>
+  <Converter page={page} category="currency" from={code} to={to} />
+  <RateDate page={page} pair={`${code} ${to}`} date={cross?.updatedAt} />
+  {officialRateOnly.has(code) && <p class="warning">{t('fx.official')}</p>}
+  <h2>{t('fx.code.majors')}</h2>
+  <table class="pair">
+    <thead><tr><td></td><th>1 {code}</th></tr></thead>
+    <tbody>
+      {
+        majors.map((other) => (
+          <tr>
+            <th>{currency(other)}</th>
+            <td><span data-fx={`${code} ${other}`}>{rate(code, other)}</span> {other}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Links
+    compact
+    title={t('fx.code.pairs')}
+    links={directedCurrencyPairs
+      .filter(([from]) => from === code)
+      .map(([from, target]) => ({ href: link(`currency/${from}-${target}/`), text: target }))}
+  />
+  <h2>{t('fx.code.countries')}</h2>
+  <ul class="plain">{currencyCountries(locale, code).map((country) => <li>{country}</li>)}</ul>
+</Base>

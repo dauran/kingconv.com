@@ -1,16 +1,54 @@
 ---
+import { publishedLocales } from '../data/locales';
+import texts from '../i18n/root.json';
 import '../styles/global.css';
+import { absoluteUrl, isIndexable } from '../lib/paths';
+
+const languages = publishedLocales.toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex" />
-    <title>KingConv</title>
+    <title>{texts.title}</title>
+    <meta name="description" content={texts.description} />
+    {!isIndexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absoluteUrl('')} />
+    <link rel="icon" href="favicon.svg" />
   </head>
   <body>
-    <h1>KingConv</h1>
-    <p>Test deployment.</p>
+    <header><a class="brand" href="./">KingConv</a></header>
+    <main>
+      <h1>{texts.heading}</h1>
+      <ul class="links" id="languages">
+        {languages.map(({ code, tag, name, dir }) => <li><a href={`${code}/`} lang={tag} hreflang={tag} dir={dir}>{name}</a></li>)}
+      </ul>
+    </main>
+    <script is:inline>
+      {
+        // The languages of the browser come first; nobody is redirected.
+        // The hash is the page to keep when the language changes: "#length/km-mi/".
+      }
+      (() => {
+        const list = document.getElementById('languages');
+        const links = [...list.querySelectorAll('a')];
+        const path = location.hash.slice(1);
+        if (/^[\w-]+(\/[\w-]+)*\/$/.test(path)) for (const link of links) link.href += path;
+        const wanted = [];
+        for (const tag of navigator.languages) {
+          const [language] = tag.split('-');
+          const script = /^zh-(Hant|TW|HK|MO)/i.test(tag) ? 'zh-Hant' : 'zh-Hans';
+          const code = { zh: script, no: 'nb', nn: 'nb', tl: 'fil' }[language] ?? language;
+          const link = links.find((item) => item.lang === code || item.lang.split('-')[0] === code);
+          if (link && !wanted.includes(link)) wanted.push(link);
+        }
+        for (const link of wanted.reverse()) {
+          link.className = 'suggested';
+          list.prepend(link.parentElement);
+        }
+      })();
+    </script>
   </body>
 </html>

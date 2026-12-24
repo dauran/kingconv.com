@@ -1,0 +1,17 @@
+---
+import { HOST_PRIVACY_URL } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import { forEachLocale, pageContext } from '../../lib/page';
+
+export const getStaticPaths = () => forEachLocale([{ params: {} }]);
+const page = pageContext(Astro.params.lang, 'privacy/');
+const { t } = page;
+---
+
+<Base page={page} title={t('privacy.title')} description={t('privacy.description')} name={t('privacy.name')}>
+  <h1>{t('privacy.name')}</h1>
+  <p>{t('privacy.cookies')}</p>
+  <p>{t('privacy.input')}</p>
+  <p>{t('privacy.hosting')}</p>
+  <p><a href={HOST_PRIVACY_URL}>{t('privacy.hosting.link')}</a></p>
+</Base>

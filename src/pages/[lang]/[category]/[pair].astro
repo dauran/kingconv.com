@@ -1,0 +1,79 @@
+---
+import Converter from '../../../components/Converter.astro';
+import Links from '../../../components/Links.astro';
+import { type DirectedPair, directedPairs } from '../../../data/units/pages';
+import Base from '../../../layouts/Base.astro';
+import { linearFormula, temperatureFormula } from '../../../lib/convert/formula';
+import { convertUnits } from '../../../lib/convert/units';
+import { formatNumber, round } from '../../../lib/number';
+import { forEachLocale, pageContext } from '../../../lib/page';
+import { relatedPairs } from '../../../lib/related';
+
+export const getStaticPaths = () =>
+  forEachLocale(
+    directedPairs.map((pair) => ({
+      params: { category: pair.category, pair: `${pair.from}-${pair.to}` },
+      props: pair,
+    })),
+  );
+
+const pair: DirectedPair = Astro.props;
+const { category, from, to, values, example } = pair;
+const page = pageContext(Astro.params.lang, `${category}/${from}-${to}/`);
+const { t, link, arrow, unit, Unit, symbol, number, style } = page;
+
+const compute = (value: number): number => convertUnits(category, value, from, to) ?? Number.NaN;
+const a = symbol(from);
+const b = symbol(to);
+const exactNumber = (value: number): string => formatNumber(value, style, 15);
+/** "=" when the number shown is the exact result, "≈" when it is rounded. */
+const equals = (value: number, factorIsExact = true): string => {
+  const result = compute(value);
+  const digits = Math.max(6 - Math.floor(Math.log10(Math.abs(result) || 1)), 2);
+  const shown = round(result, digits);
+  return factorIsExact && Math.abs(shown - result) <= Math.abs(result) * 1e-14 ? '=' : '≈';
+};
+
+const formulas: string[] = [];
+let worked: string;
+if (category === 'temperature') {
+  formulas.push(`${b} = ${temperatureFormula(from, to, a, style)}`);
+  worked = `${temperatureFormula(from, to, exactNumber(example), style)} ${equals(example)} ${number(compute(example))}`;
+} else {
+  const { steps } = linearFormula(category, from, to);
+  for (const { operator, factor, exact } of steps) {
+    formulas.push(`${b} ${exact ? '=' : '≈'} ${a} ${operator} ${exactNumber(factor)}`);
+  }
+  const step = steps[0];
+  if (!step) throw new Error(`no formula from ${from} to ${to}`);
+  worked = `${exactNumber(example)} ${step.operator} ${exactNumber(step.factor)} ${equals(example, step.exact)} ${number(compute(example))}`;
+}
+const pairLink = (target: { category: string; from: string; to: string }) => ({
+  href: link(`${target.category}/${target.from}-${target.to}/`),
+  text: `${Unit(target.from)} ${arrow} ${unit(target.to)}`,
+});
+const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
+---
+
+<Base
+  page={page}
+  title={t('pair.title', { a, b, from: unit(from), to: unit(to), arrow })}
+  description={t('pair.description', { equation, a, b })}
+  trail={[[t(`cat.${category}.name`), `${category}/`]]}
+  name={`${a} ${arrow} ${b}`}
+>
+  <h1>{Unit(from)} {arrow} {unit(to)} <small>{a} {arrow} {b}</small></h1>
+  <Converter page={page} category={category} from={from} to={to} />
+  <h2>{t('pair.formula')}</h2>
+  {formulas.map((formula) => <p class="formula">{formula}</p>)}
+  <h2>{t('pair.example')}</h2>
+  <p>{exactNumber(example)} {a} {arrow} {worked} {b}</p>
+  <h2>{t('pair.table')}</h2>
+  <table class="pair">
+    <thead><tr><th>{Unit(from)} ({a})</th><th>{Unit(to)} ({b})</th></tr></thead>
+    <tbody>
+      {values.map((value) => <tr><td>{exactNumber(value)}</td><td>{number(compute(value))}</td></tr>)}
+    </tbody>
+  </table>
+  <Links title={t('pair.related')} links={[{ category, from: to, to: from }, ...relatedPairs(pair)].map(pairLink)} />
+</Base>

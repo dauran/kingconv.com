@@ -1,0 +1,55 @@
+---
+import Converter from '../../components/Converter.astro';
+import Links from '../../components/Links.astro';
+import { categories, categoryPages } from '../../data/units/pages';
+import Base from '../../layouts/Base.astro';
+import { forEachLocale, pageContext } from '../../lib/page';
+
+export const getStaticPaths = () => forEachLocale([{ params: {} }]);
+
+const page = pageContext(Astro.params.lang, '');
+const { t, link, arrow, Unit, unit, locale } = page;
+const local = locale.currency ?? 'EUR';
+const money: [string, string][] = [
+  ['USD', local],
+  [local, 'USD'],
+  ...(local === 'EUR' ? [] : [['EUR', local] as [string, string]]),
+];
+const measures = [
+  ['length', 'km', 'mi'],
+  ['length', 'cm', 'in'],
+  ['mass', 'kg', 'lb'],
+  ['temperature', 'c', 'f'],
+  ['speed', 'kmh', 'mph'],
+  ['volume', 'l', 'usgal'],
+] as const;
+// First choice of each category when it is picked in the converter.
+const pairs = Object.fromEntries([
+  ['currency', money[0]],
+  ...Object.entries(categoryPages).map(
+    ([
+      id,
+      {
+        pairs: [first],
+      },
+    ]) => [id, [first?.from, first?.to]],
+  ),
+  ['wind-force', ['kmh', 'bft']],
+]);
+---
+
+<Base page={page} title={t('home.title')} description={t('home.description')}>
+  <h1>{t('home.h1')}</h1>
+  <Converter page={page} category="currency" from="USD" to={local} choices={categories} pairs={pairs} />
+  <Links
+    title={t('home.popular')}
+    links={[
+      ...money.map(([from, to]) => ({ href: link(`currency/${from}-${to}/`), text: `${from} ${arrow} ${to}` })),
+      ...measures.map(([category, from, to]) => ({
+        href: link(`${category}/${from}-${to}/`),
+        text: `${Unit(from)} ${arrow} ${unit(to)}`,
+      })),
+    ]}
+  />
+  <Links title={t('nav.categories')} links={categories.map((id) => ({ href: link(`${id}/`), text: t(`cat.${id}.h1`) }))} />
+</Base>

@@ -1,0 +1,91 @@
+---
+import Converter from '../../../components/Converter.astro';
+import Links from '../../../components/Links.astro';
+import WindScale from '../../../components/WindScale.astro';
+import { categoryPages, directedPairs } from '../../../data/units/pages';
+import Base from '../../../layouts/Base.astro';
+import { convertUnits } from '../../../lib/convert/units';
+import { unitsOf } from '../../../lib/names';
+import { formatNumber } from '../../../lib/number';
+import { forEachLocale, pageContext } from '../../../lib/page';
+
+export const getStaticPaths = () =>
+  forEachLocale(
+    [...Object.keys(categoryPages), 'wind-force'].map((category) => ({ params: { category } })),
+  );
+
+const { lang, category } = Astro.params;
+const page = pageContext(lang, `${category}/`);
+const { t, link, arrow, unit, Unit, symbol, style } = page;
+const isWind = category === 'wind-force';
+const { reference = '', pairs: [first] = [] } = categoryPages[category] ?? {};
+const from = first?.from ?? 'kmh';
+const to = first?.to ?? 'bft';
+
+/** Value of a unit in the reference unit, exact when 13 digits are enough. */
+const inReference = (id: string): string => {
+  const value = convertUnits(category, 1, id, reference) ?? Number.NaN;
+  return formatNumber(value, style, Math.max(12 - Math.floor(Math.log10(value)), 0));
+};
+const temperatureAt = (celsius: number, id: string): string =>
+  formatNumber(convertUnits(category, celsius, 'c', id) ?? Number.NaN, style, 2);
+---
+
+<Base page={page} title={t(`cat.${category}.title`)} description={t(`cat.${category}.description`)} name={t(`cat.${category}.name`)}>
+  <h1>{t(`cat.${category}.h1`)}</h1>
+  <Converter page={page} category={category} from={from} to={to} value={isWind ? 30 : 1} />
+  {
+    isWind ? (
+      <WindScale page={page} />
+    ) : (
+      <>
+        <Links
+          title={t('units.pairs')}
+          links={directedPairs
+            .filter((pair) => pair.category === category)
+            .map((pair) => ({
+              href: link(`${category}/${pair.from}-${pair.to}/`),
+              text: `${Unit(pair.from)} ${arrow} ${unit(pair.to)}`,
+            }))}
+        />
+        <h2>{t('units.table')}</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label={t('units.table')}>
+          <table>
+            <thead>
+              <tr>
+                <th>{t('units.unit')}</th>
+                <th>{t('units.symbol')}</th>
+                {category === 'temperature' ? (
+                  <>
+                    <th>{t('temp.freezing')}</th>
+                    <th>{t('temp.boiling')}</th>
+                  </>
+                ) : (
+                  <th>{symbol(reference)}</th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {unitsOf(category).map((id) => (
+                <tr>
+                  <th>{Unit(id)}</th>
+                  <td>{symbol(id)}</td>
+                  {category === 'temperature' ? (
+                    <>
+                      <td>{temperatureAt(0, id)}</td>
+                      <td>{temperatureAt(100, id)}</td>
+                    </>
+                  ) : (
+                    <td>{inReference(id)}</td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+  <h2>{t('about.heading')}</h2>
+  <p>{t(`cat.${category}.about`)}</p>
+</Base>
