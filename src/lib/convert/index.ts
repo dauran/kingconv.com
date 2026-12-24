@@ -1,0 +1,51 @@
+import { zeroDecimals } from '../../data/currencies';
+import { formatMeasure, formatMoney, formatNumber, type NumberStyle } from '../number';
+import { crossRate } from '../rates/age';
+import type { Rates } from '../rates/types';
+import { forceToSpeed, isWindUnit, speedToForce } from './beaufort';
+import { convertUnits } from './units';
+
+export const decimalsOf = (currency: string): number => (zeroDecimals.has(currency) ? 0 : 2);
+
+export interface Request {
+  category: string;
+  value: number;
+  from: string;
+  to: string;
+}
+
+/** Text of a result without its unit, or undefined if it cannot be computed. Same code on both sides. */
+export function resultText(
+  { category, value, from, to }: Request,
+  style: NumberStyle,
+  rates: Rates | undefined,
+  now: number,
+): string | undefined {
+  if (category === 'currency') {
+    const cross = rates && crossRate(rates, from, to, now);
+    return cross && formatMoney(value * cross.rate, decimalsOf(to), style);
+  }
+  if (category === 'wind-force' && from !== to) {
+    if (to === 'bft' && isWindUnit(from)) return formatNumber(speedToForce(value, from), style, 0);
+    if (from === 'bft' && isWindUnit(to)) {
+      const range = forceToSpeed(Math.min(Math.max(Math.round(value), 0), 12), to);
+      const decimals = to === 'ms' ? 1 : 0;
+      const text = (speed: number): string => formatNumber(speed, style, decimals, decimals);
+      if (range.from === undefined) return `< ${text(range.to ?? 0)}`;
+      return range.to === undefined
+        ? `≥ ${text(range.from)}`
+        : `${text(range.from)}–${text(range.to)}`;
+    }
+  }
+  const result =
+    from === to
+      ? value
+      : convertUnits(category === 'wind-force' ? 'speed' : category, value, from, to);
+  return result === undefined ? undefined : formatMeasure(result, style);
+}
+
+/** Text of the value to convert, as understood by the converter. */
+export const sourceText = ({ category, value, from }: Request, style: NumberStyle): string =>
+  category === 'currency' && !Number.isInteger(value)
+    ? formatMoney(value, decimalsOf(from), style)
+    : formatNumber(value, style, 12);
