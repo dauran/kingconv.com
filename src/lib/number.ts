@@ -41,9 +41,8 @@ export function round(value: number, decimals: number): number {
   return Math.sign(value) * shift(Math.round(shift(Math.abs(value), decimals)), -decimals);
 }
 
-/** Position of the first digit: 3 for 1234, -2 for 0.012. */
-const magnitude = (value: number): number =>
-  value === 0 ? 0 : Number(value.toExponential().split('e')[1]);
+/** Position of the first digit: 3 for 1234, -2 for 0.012. 15 digits, to ignore the binary noise. */
+const magnitude = (value: number): number => Number(value.toExponential(14).split('e')[1]);
 
 /** Writes a number with at most `most` decimals, and at least `least`. */
 export function formatNumber(value: number, style: NumberStyle, most: number, least = 0): string {
@@ -51,8 +50,7 @@ export function formatNumber(value: number, style: NumberStyle, most: number, le
   // Beyond 15 digits, toFixed would show the binary noise: 10.763909999999999 for 10.76391.
   const shown = Math.min(Math.max(14 - magnitude(rounded), 0), most);
   let [integer = '0', fraction = ''] = Math.abs(rounded).toFixed(shown).split('.');
-  fraction = fraction.padEnd(least, '0');
-  while (fraction.length > least && fraction.endsWith('0')) fraction = fraction.slice(0, -1);
+  fraction = fraction.replace(/0+$/, '').padEnd(least, '0');
   if (integer.length >= 3 + style.minimum) {
     let groups = integer.slice(-3);
     for (let end = integer.length - 3; end > 0; end -= style.secondary) {
@@ -71,13 +69,12 @@ const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 
 /** Very small and very large numbers are written with a power of ten. */
 function formatScientific(value: number, style: NumberStyle): string {
-  const exponent = magnitude(value);
-  const power = String(Math.abs(exponent)).replace(
-    /\d/g,
-    (digit) => SUPERSCRIPT[Number(digit)] ?? '',
-  );
-  const digits = Number(value.toExponential().split('e')[0]);
-  return `${formatNumber(digits, style, 6)} × 10${exponent < 0 ? '⁻' : ''}${power}`;
+  // Rounded first: 9.9999999 × 10⁻¹² is 1 × 10⁻¹¹, not 10 × 10⁻¹².
+  const [digits, exponent] = value.toExponential(6).split('e');
+  const power = String(Number(exponent))
+    .replace('-', '⁻')
+    .replace(/\d/g, (digit) => SUPERSCRIPT.charAt(Number(digit)));
+  return `${formatNumber(Number(digits), style, 6)} × 10${power}`;
 }
 
 /**
