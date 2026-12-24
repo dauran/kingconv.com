@@ -38,3 +38,8 @@ Standard Icelandic, in the current official spelling.
 "Vindstig" is both the scale and its degrees. Logn, andvari, kul, gola, stinningsgola, kaldi, stinningskaldi,
 allhvass vindur, hvassviðri, stormur, rok, ofsaveður, fárviðri. Not official: vedur.is could not be opened. Seen only in
 search summaries, pages not opened: 0–4, 9, 10, 12 (islenzka.net), 5–11 (Vísindavefurinn, Icelandic Wikipedia; by the reviewer).
+
+## Mascot
+Short spoken sentences, first person, deadpan; "þú" as elsewhere. The king is masculine: "spurður".
+"Hálft konungsríki" is the reward in fairy tales. "Engin pressa" is everyday speech.
+Tire pressure in psi: bar would force the plural "bör" on the joke, and psi is common for tires.
