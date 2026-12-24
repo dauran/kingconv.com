@@ -9,10 +9,10 @@ Un convertisseur d'unités et de devises, rapide, 100 % statique, dans un maximu
 
 **Dans la V1**
 - mesures : longueur, superficie, volume, masse, température, vitesse, pression, force du vent (Beaufort) ;
-- devises : 147 devises en circulation, avec un cours mis à jour chaque jour ;
+- devises : environ 50 devises en circulation, avec un cours mis à jour chaque jour ;
 - 48 langues au lancement complet, publiées par vagues.
 
-**Pas dans la V1** : fuseaux horaires, tailles de vêtements, historique des cours, anciennes devises, énergie, données informatiques, consommation de carburant. L'architecture doit permettre de les ajouter sans rien casser.
+**Pas dans la V1** : fuseaux horaires, tailles de vêtements, historique des cours, énergie, données informatiques, consommation de carburant. L'architecture doit permettre de les ajouter sans rien casser.
 
 **Décisions prises**
 - un seul domaine, sans sous-domaine : `https://kingconv.com/{lang}/…` ;
@@ -22,7 +22,7 @@ Un convertisseur d'unités et de devises, rapide, 100 % statique, dans un maximu
 ## 2. Architecture
 
 ```
-mataf.io (XML) ──> GitHub Actions, une fois par jour et à chaque push sur main
+mataf.io (JSON) ─> GitHub Actions, une fois par jour et à chaque push sur main
                      1. récupère et valide les cours
                      2. build Astro avec Bun
                      3. tests et contrôle du budget
@@ -39,7 +39,7 @@ visiteur ──> Cloudflare (cache) ──> GitHub Pages
 | Runtime, paquets, tests unitaires | Bun | Demandé, et rapide |
 | Générateur de site | Astro, sortie statique | Très documenté, bien connu des LLM, zéro JS par défaut |
 | Langage | TypeScript strict | Les erreurs de données se voient au build |
-| Style | CSS natif avec variables | Léger, pas de classes répétées sur 15 000 pages |
+| Style | CSS natif avec variables | Léger, pas de classes répétées sur 10 000 pages |
 | Interactivité | Un custom element en TypeScript | Un champ, deux listes, un résultat : pas besoin de framework |
 | Tests navigateur | Playwright | Standard |
 | Lint et format | Biome | Un seul outil, rapide |
@@ -102,47 +102,42 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 | Accueil | 1 |
 | Catégories (8 mesures + devises) | 9 |
 | Paires d'unités | 60 |
-| Pages par devise | 147 |
+| Pages par devise | 50 |
 | Paires de devises (10 principales entre elles) | 90 |
 | À propos, mentions légales, confidentialité | 3 |
-| **Total** | **310** |
+| **Total** | **213** |
 
-Pour 48 langues : **14 880 pages**, soit environ 220 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
+Pour 48 langues : **10 224 pages**, soit environ 150 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
 
-La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (147 × 146 par langue) est exclu : plus d'un million de pages, hors limites, et sans valeur pour les moteurs de recherche. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
+La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (50 × 49 par langue) est exclu : près de 118 000 pages, soit environ 1,7 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
 ## 5. Devises
 
-### Ce que renvoie l'API
+### Source
 
-`https://www.mataf.io/api/conv/app/v1/iphone`, vérifié le 24 décembre 2026 : XML en ISO-8859-1, 210 codes, base 1 EUR, environ 6 chiffres significatifs, une date sans heure.
+mataf.io, via une **nouvelle API JSON** à créer. Le format attendu est décrit dans [rates-api.md](rates-api.md).
 
-Deux conséquences :
-- **pas d'en-tête CORS** : le navigateur ne peut pas appeler l'API directement. On passe par GitHub Actions ;
-- **pas de cache côté Cloudflare** : un appel par build évite aussi de charger mataf.io.
+En attendant, le développement utilise une fixture au même format. L'API n'est nécessaire qu'à la phase 4.
 
-### Points à corriger dans les données
+Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan B. Vérifié le 24 décembre 2026, il mélange 210 codes dont beaucoup d'obsolètes, ne date pas les cours devise par devise, et n'a pas BYN, MRU, SLE, STN, VES, XCG ni ZWG. Le SSP y paraît faux (130 pour 1 USD).
 
-| Problème | Codes | Traitement |
-|---|---|---|
-| Devises en circulation absentes | BYN, MRU, SLE, STN, VES, XCG, ZWG | Non publiées tant que la source ne les fournit pas. Idéalement, à ajouter dans mataf.io |
-| Cours douteux | SSP (130 pour 1 USD), BYR (3 010 pour 1 USD), VEF, ZWD | À vérifier contre une autre source. SSP non publié d'ici là, ce qui ramène à 146 devises |
-| Devises remplacées par l'euro | ATS, BEF, BGN, DEM, FRF, HRK… | Le cours fourni est arrondi. Après la V1, utiliser les taux officiels fixes |
-| Codes non ISO | ADF, AFR, GBX, JEP, TVD… | Ignorés |
+### Devises retenues
 
-On travaille avec une **liste blanche** dans `src/data/currencies.ts` : un code inconnu dans le flux n'apparaît jamais sur le site.
+Environ 50 devises **en circulation**, choisies selon l'audience potentielle. Aucune devise historique.
+
+La sélection vit dans `src/data/currencies.ts`, sous forme de **liste blanche ordonnée** : l'ordre sert aussi à l'affichage dans les menus. Un code absent de la liste n'apparaît jamais sur le site, même si l'API le renvoie.
 
 ### Pipeline
 
-1. `scripts/fetch-rates.ts` télécharge le XML et le convertit en JSON.
-2. Il valide : date récente, toutes les devises de la liste blanche présentes, valeurs positives, écart maximal par rapport à la veille, cohérence de quelques parités fixes (AED et SAR face au dollar, XOF et DKK face à l'euro).
+1. `scripts/fetch-rates.ts` télécharge le JSON (ou lit la fixture en développement).
+2. Il valide : date récente pour chaque devise, toutes les devises de la liste blanche présentes, valeurs positives, écart maximal par rapport à la veille, cohérence de quelques parités fixes (AED et SAR face au dollar, XOF et DKK face à l'euro).
 3. Si la validation échoue, on garde le dernier fichier valide, celui en ligne, et le workflow passe en erreur pour qu'on soit prévenu. Le site n'affiche jamais un cours suspect.
 4. Les cours sont écrits dans le HTML et publiés dans `/data/rates.json`.
 5. La page relit ce JSON au chargement, au cas où le HTML vienne d'un cache plus ancien.
 
 Chaque page affiche la date du cours et précise qu'il est indicatif.
 
-Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub retarde les tâches lancées à l'heure pile). Si le repo est public, GitHub désactive les tâches planifiées après 60 jours sans activité : prévoir une surveillance de l'âge de `rates.json`.
+Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub retarde les tâches lancées à l'heure pile). Le repo étant public, GitHub désactive les tâches planifiées après 60 jours sans activité : prévoir une surveillance de l'âge de `rates.json`.
 
 ## 6. Conversions physiques
 
@@ -226,9 +221,9 @@ Limite à garder en tête : pour les langues peu dotées (gallois, maltais, irla
 
 Déploiement par GitHub Actions (`upload-pages-artifact` puis `deploy-pages`) : rien de généré n'est commité.
 
-Le repo est aujourd'hui privé sur un compte personnel. Pages y est réservé aux comptes payants : il faut **GitHub Pro, ou rendre le repo public**.
+Le repo sera **public**, ce qui rend Pages gratuit. Les identifiants de déploiement, comme le token Cloudflare, restent dans les secrets GitHub.
 
-À vérifier aussi : les conditions de GitHub Pages encadrent les usages commerciaux. Si le site doit vivre de la publicité, à relire avant. Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans toucher au code.
+Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans toucher au code.
 
 ### Cloudflare
 
@@ -246,6 +241,7 @@ Le repo est aujourd'hui privé sur un compte personnel. Pages y est réservé au
 Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suivante avant.
 
 ### Phase 0 : fondations
+- Passer le repo en public.
 - Initialiser Bun, Astro, TypeScript, Biome, avec des versions figées. Vérifier qu'`astro check` fonctionne avec la version de TypeScript retenue.
 - CI sur chaque PR : lint, types, tests, build.
 - Déployer une page vide sur GitHub Pages, sans toucher au domaine.
@@ -254,17 +250,17 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 
 ### Phase 1 : moteur de conversion et cours
 - Définir les unités avec leurs sources, écrire le moteur et ses tests.
-- Écrire `fetch-rates` et sa validation, avec un vrai extrait du flux comme jeu de test.
-- Vérifier les cours douteux et figer la liste blanche.
+- Créer la fixture, écrire `fetch-rates` et sa validation.
+- Figer la liste blanche des devises.
 
-**Terminé quand** : chaque unité a une valeur de référence testée, et un flux corrompu est refusé.
+**Terminé quand** : chaque unité a une valeur de référence testée, et une réponse corrompue est refusée.
 
 ### Phase 2 : le site en anglais et en français
 - Design (mobile d'abord, clair et sombre), convertisseur, toutes les pages.
 - Tests Playwright sur les parcours principaux.
 - Mesurer le poids réel des pages et recalculer la section 4.
 
-**Terminé quand** : les 310 pages par langue existent et les objectifs de qualité sont tenus.
+**Terminé quand** : les 213 pages par langue existent et les objectifs de qualité sont tenus.
 
 ### Phase 3 : chaîne de traduction
 - Créer les agents traducteur et relecteur, le glossaire, les guides de style.
@@ -276,7 +272,8 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 ### Phase 4 : mise en ligne
 - Brancher le domaine sur GitHub Pages et attendre le certificat avant de réactiver le proxy.
 - Poser les règles de cache et la purge.
-- Supprimer les anciens sous-domaines du DNS : ils ne servent plus et répondent aujourd'hui une erreur en HTTP 200. **À valider avant suppression.**
+- Remplacer la fixture par l'API JSON de mataf.io.
+- Supprimer du DNS les anciens sous-domaines (les 47 langues, `language` et `dev`), en gardant `www`. Ils répondent aujourd'hui une erreur en HTTP 200.
 - Déclarer le domaine et les sitemaps dans Search Console.
 - Surveiller la disponibilité et l'âge des cours.
 
@@ -289,7 +286,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 **Terminé quand** : les 48 langues sont publiées et validées.
 
 ### Phase 6 : la suite, selon les données
-Plus de paires, plus de langues, anciennes devises, énergie, données, consommation, fuseaux, tailles, historique des cours, mode hors ligne.
+Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tailles, historique des cours, mode hors ligne.
 
 ## 12. Risques
 
@@ -303,12 +300,15 @@ Plus de paires, plus de langues, anciennes devises, énergie, données, consomma
 | Certificat non renouvelé derrière Cloudflare | SSL en `Full`, surveillance |
 | GitHub Pages inadapté | `dist/` se déplace vers un autre hébergeur statique |
 
-## 13. À trancher
+## 13. Décisions du 24 décembre 2026
 
-1. **Repo public ou GitHub Pro ?** Bloque la phase 0. Recommandation : public, le code ne contient aucun secret et les minutes Actions sont gratuites.
-2. **Publicité ou non ?** Joue sur le design, le consentement aux cookies et le choix de l'hébergeur. Recommandation : lancer sans.
-3. **Anciens sous-domaines** : d'accord pour supprimer les enregistrements DNS à la mise en ligne ?
-4. **mataf.io** : peut-on y ajouter les 7 devises manquantes et corriger les cours douteux à la source ?
+| Sujet | Décision |
+|---|---|
+| Repo | Public. À passer en public avant la phase 0 |
+| Publicité | Aucune. Pas de cookie tiers, donc pas de bandeau de consentement |
+| Anciens sous-domaines | Supprimés du DNS à la mise en ligne |
+| Cours | Nouvelle API JSON sur mataf.io, fixture en développement |
+| Devises | Environ 50, actives uniquement, choisies par audience |
 
 ## Sources
 

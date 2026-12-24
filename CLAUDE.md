@@ -24,9 +24,9 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 - Gallon, tonne, once : toujours préciser la variante.
 
 ### Cours des devises
-- Source : `https://www.mataf.io/api/conv/app/v1/iphone` (XML ISO-8859-1, base EUR, sans CORS).
+- Source : une API JSON de mataf.io, à venir. Contrat dans `docs/rates-api.md`. En développement, on utilise une fixture au même format.
 - Récupérés au build, jamais appelés depuis le navigateur.
-- Seules les devises de la liste blanche sont publiées. Le flux contient des codes obsolètes et des cours douteux.
+- Environ 50 devises en circulation, choisies par audience : seule la liste blanche est publiée. Aucune devise historique.
 - Validation en échec : on garde le dernier cours valide et on fait échouer le workflow. On ne publie jamais un cours suspect.
 
 ### Traductions
@@ -45,9 +45,13 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 Le repo `kingconv-legacy` sert de référence fonctionnelle uniquement. Tout ce qui est utile est résumé dans `docs/legacy-audit.md`.
 Ne copie ni code, ni traduction, ni facteur de conversion.
 
+## Vie privée
+
+Pas de publicité, pas de cookie tiers, pas de script tiers sans accord.
+
 ## Git
 
 - Commits atomiques : un sujet par commit, et le projet reste fonctionnel à chaque commit.
 - Conventional Commits en anglais : `feat:`, `fix:`, `docs:`, `chore:`, `i18n(fr):`.
-- Jamais de secret ni de contenu de `dist/` dans le repo.
+- Le repo est public : jamais de secret, d'adresse de serveur ni de contenu de `dist/` dans le repo.
 - La documentation est en français, le code et ses commentaires en anglais.
