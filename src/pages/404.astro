@@ -14,6 +14,7 @@ const root = import.meta.env.BASE_URL.replace(/\/*$/, '/');
     <title>{texts['notFound.title']}</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href={`${root}favicon.svg`} />
+    <script is:inline src={`${root}theme.js`}></script>
   </head>
   <body>
     <header><a class="brand" href={root}>KingConv</a></header>

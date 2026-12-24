@@ -97,3 +97,37 @@ test('an unknown page answers 404 with a way out', async ({ page }) => {
   await page.getByRole('link', { name: 'Choose your language' }).click();
   await expect(page.locator('#languages')).toBeVisible();
 });
+
+test.describe('light and dark mode', () => {
+  test.use({ colorScheme: 'light' });
+  const background = 'getComputedStyle(document.documentElement).backgroundColor';
+
+  test('the choice is kept on the other pages, and in both directions', async ({ page }) => {
+    await page.goto('en/length/');
+    const light = await page.evaluate(background);
+    const button = page.getByRole('button', { name: 'Light / dark mode' });
+    await button.click();
+    const dark = await page.evaluate(background);
+    expect(dark).not.toBe(light);
+
+    await page.getByRole('link', { name: 'Privacy' }).click();
+    await expect(page).toHaveURL(/privacy/);
+    expect(await page.evaluate(background)).toBe(dark);
+    await button.click();
+    expect(await page.evaluate(background)).toBe(light);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/length/);
+    await expect.poll(() => page.evaluate(background)).toBe(light);
+  });
+
+  test('starts from the mode of the system', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('en/');
+    const dark = await page.evaluate(background);
+    await page.getByRole('button', { name: 'Light / dark mode' }).click();
+    expect(await page.evaluate(background)).not.toBe(dark);
+    await page.emulateMedia({ colorScheme: 'light' });
+    expect(await page.evaluate(background)).not.toBe(dark);
+  });
+});
