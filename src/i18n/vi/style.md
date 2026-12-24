@@ -31,8 +31,10 @@ Standard Vietnamese as used in Vietnam, understood in the North and the South.
 - teaspoon: thìa cà phê. tablespoon: thìa canh. CLDR says "muỗng", the southern word; both are understood everywhere.
 
 ## Beaufort scale
-A force is "cấp": gió cấp 8. The names below were NOT compared with an official list: none was found.
-They follow the storm classes of Decision 18/2021/QĐ-TTg, known from excerpts: "bão" from force 8, "bão mạnh" from 10.
+A force is "cấp": gió cấp 8. The names below were NOT compared with an official list: none was found. They follow the storm classes of Decision 18/2021/QĐ-TTg, known from excerpts: "bão" from force 8, "bão mạnh" from 10.
 Force 12 is "cực mạnh", not the class name "rất mạnh", so that it clearly ranks above force 11. From 0 to 12:
-lặng gió, gần như lặng gió, gió rất nhẹ, gió nhẹ, gió vừa, gió khá mạnh, gió mạnh, gió rất mạnh,
-gió bão, gió bão khá mạnh, gió bão mạnh, gió bão dữ dội, gió bão cực mạnh.
+lặng gió, gần như lặng gió, gió rất nhẹ, gió nhẹ, gió vừa, gió khá mạnh, gió mạnh, gió rất mạnh, gió bão, gió bão khá mạnh, gió bão mạnh, gió bão dữ dội, gió bão cực mạnh.
+
+## Mascot
+A lazy gorilla king: "tôi" for himself (not "trẫm" or "ta"), "bạn" for the reader, often no pronoun. Short, deadpan, spoken sentences.
+Everyday images (Tết, giang sơn, gang tay). Say "chuối", and "quả" only as the counter: "trái" is the southern word.
