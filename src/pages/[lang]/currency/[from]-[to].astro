@@ -29,7 +29,7 @@ const perEuro = crossRate(currentRates, 'EUR', from, buildTime)?.rate ?? 1;
 const unit = 10 ** Math.max(Math.floor(Math.log10(perEuro)), 0);
 const amounts = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].map((value) => value * unit);
 const whole = (value: number) => formatNumber(value, style, 0);
-const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} ${arrow} ${to}`;
+const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}`;
 ---
 
 <Base
@@ -37,9 +37,9 @@ const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} ${arrow} 
   title={t('fx.title', { a: from, b: to })}
   description={t('fx.description', { equation, a: from, b: to })}
   trail={[[t('cat.currency.name'), 'currency/'], [from, `currency/${from}/`]]}
-  name={`${from} ${arrow} ${to}`}
+  name={`${from} → ${to}`}
 >
-  <h1>{currency(from)} {arrow} {currency(to)} <small>{from} {arrow} {to}</small></h1>
+  <h1>{currency(from)} {arrow} {currency(to)} <small>{from} → {to}</small></h1>
   <Converter page={page} category="currency" from={from} to={to} value={unit} />
   <h2>{t('fx.rate')}</h2>
   <p class="formula">{whole(1)} {from} = <span data-fx={`${from} ${to}`}>{rate(cross)}</span> {to}</p>
@@ -68,7 +68,7 @@ const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} ${arrow} 
     title={t('pair.related')}
     links={[[to, from] as const, ...relatedCurrencyPairs(from, to)].map(([a, b]) => ({
       href: link(`currency/${a}-${b}/`),
-      text: `${a} ${arrow} ${b}`,
+      text: `${a} → ${b}`,
     }))}
   />
 </Base>

@@ -24,6 +24,7 @@ KingConv is a plain, precise tool. People arrive from a search engine, need one 
 - CLDR can be wrong, not only unnatural. It names another land measure for the acre in Croatian and in Vietnamese, US tons for the stone in Serbian, and West Africa for the Central African franc in Thai. Compare the acre, the stone, the tons, XOF and XAF with the English one by one.
 - A symbol that repeats the name gives “feet (feet)”. Prefer the Latin symbol then, for every unit of the language rather than for a few.
 - The kelvin is not a degree.
+- Right to left (Arabic, Persian): write every unit symbol in the script of the language, or “1 km = 0.62 mi” is drawn in the wrong order. `fx.description` starts with the invisible mark `\u200e` for the same reason: currency codes are always Latin.
 - In titles and pairs, a symbol that is a common word of the language (“in” means “to print” in Vietnamese) is worse than one that repeats the name: tables and lists do not show the name twice.
 - In the copyright text, “commercially” is about using the site only. Copying and modifying need permission in every case.
 - If you cannot reach the scale of the national weather service, say so in your report and in `style.md`. Do not write that the terms are official.

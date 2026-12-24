@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { locales } from '../src/data/locales';
+import { units } from '../src/data/units';
 import { readMessages, translator } from '../src/lib/i18n';
+import { unitSymbol } from '../src/lib/names';
 import {
   checkMessages,
   fingerprint,
@@ -77,4 +79,15 @@ describe('languages', () => {
     expect(() => translator('en')('nothing')).toThrow('missing text');
     expect(() => translator('en')('pair.title')).toThrow('needs');
   });
+});
+
+test('unit symbols follow the direction of the page, or equations are drawn in the wrong order', () => {
+  for (const locale of locales.filter(({ published, dir }) => published && dir === 'rtl')) {
+    for (const id of Object.values(units).flatMap(Object.keys)) {
+      const symbol = unitSymbol(locale, id);
+      expect(`${locale.code} ${id} ${/\p{Script=Arabic}/u.test(symbol)}`).toBe(
+        `${locale.code} ${id} true`,
+      );
+    }
+  }
 });
