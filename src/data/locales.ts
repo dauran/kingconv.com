@@ -33,7 +33,7 @@ export const locales: readonly Locale[] = [
     name: 'Bahasa Indonesia',
     cldr: 'id',
     currency: 'IDR',
-    published: false,
+    published: true,
   },
   // Wave 2.
   { code: 'th', tag: 'th', name: 'ไทย', cldr: 'th', currency: 'THB', published: false },
