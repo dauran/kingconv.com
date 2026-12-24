@@ -119,13 +119,27 @@ mataf.io, via une **nouvelle API JSON** à créer. Le format attendu est décrit
 
 En attendant, le développement utilise une fixture au même format. L'API n'est nécessaire qu'à la phase 4.
 
-Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan B. Vérifié le 24 décembre 2026, il mélange 210 codes dont beaucoup d'obsolètes, ne date pas les cours devise par devise, et n'a pas BYN, MRU, SLE, STN, VES, XCG ni ZWG. Le SSP y paraît faux (130 pour 1 USD).
+Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan B. Vérifié le 24 décembre 2026, il mélange 210 codes dont beaucoup d'obsolètes, donne la même date à toutes les devises, et n'a pas BYN, MRU, SLE, STN, VES, XCG ni ZWG. Le SSP y paraît faux (130 pour 1 USD).
 
 ### Devises retenues
 
 Environ 50 devises **en circulation**, choisies selon l'audience potentielle. Aucune devise historique.
 
 La sélection vit dans `src/data/currencies.ts`, sous forme de **liste blanche ordonnée** : l'ordre sert aussi à l'affichage dans les menus. Un code absent de la liste n'apparaît jamais sur le site, même si l'API le renvoie.
+
+**Sélection provisoire**, faite au jugé. Elle est à remplacer par le classement d'audience réel des listes de mataf.net ([en](https://www.mataf.net/en/currency/converter/list), [fr](https://www.mataf.net/fr/currency/converter/list), [id](https://www.mataf.net/id/currency/converter/list), [es](https://www.mataf.net/es/cambio/divisas/list)), qui n'ont pas pu être lues automatiquement.
+
+| Rang | Devises |
+|---|---|
+| 1 à 10 | USD, EUR, GBP, JPY, INR, CNY, CAD, AUD, CHF, BRL |
+| 11 à 20 | MXN, IDR, KRW, TRY, RUB, PHP, THB, VND, MYR, SGD |
+| 21 à 30 | HKD, TWD, AED, SAR, PKR, BDT, EGP, NGN, ZAR, MAD |
+| 31 à 40 | DZD, TND, XOF, XAF, KES, GHS, PLN, CZK, HUF, RON |
+| 41 à 50 | SEK, NOK, DKK, UAH, ILS, NZD, ARS, COP, CLP, PEN |
+
+L'audience varie selon la langue : l'ordre d'affichage pourra donc être propre à chaque langue, avec une seule sélection commune.
+
+Avec cette sélection, sept langues prévues n'ont pas leur devise locale : islandais (ISK), serbe (RSD), albanais (ALL), macédonien (MKD), biélorusse (BYN), swahili (TZS) et persan (IRR). À garder en tête au moment de figer la liste.
 
 ### Pipeline
 
@@ -251,7 +265,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 ### Phase 1 : moteur de conversion et cours
 - Définir les unités avec leurs sources, écrire le moteur et ses tests.
 - Créer la fixture, écrire `fetch-rates` et sa validation.
-- Figer la liste blanche des devises.
+- Figer la liste blanche des devises à partir du classement d'audience réel.
 
 **Terminé quand** : chaque unité a une valeur de référence testée, et une réponse corrompue est refusée.
 
