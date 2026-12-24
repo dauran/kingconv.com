@@ -38,3 +38,7 @@ Standard Italian, as written in Italy and understood in Italian-speaking Switzer
 Terms in general use in Italian weather and sailing sources. The table of the Aeronautica Militare could not be reached to confirm them:
 calma, bava di vento, brezza leggera, brezza tesa, vento moderato, vento teso, vento fresco, vento forte,
 burrasca, burrasca forte, tempesta, tempesta violenta, uragano.
+
+## Mascot
+Spoken Italian, dry tone, "tu". "Gomme" for tires in the questions, as people say; pneumatici elsewhere.
+"E in piedi?" plays on feet and standing up. Tire pressure in bar.
