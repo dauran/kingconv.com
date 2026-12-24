@@ -71,6 +71,7 @@ Pas de publicité, pas de cookie tiers, pas de script tiers sans accord.
 ## Git
 
 - Commits atomiques : un sujet par commit, et le projet reste fonctionnel à chaque commit.
+- Auteur unique : le propriétaire du projet. Jamais de co-auteur, ni de mention d'un assistant IA dans les commits et les PR.
 - Conventional Commits en anglais : `feat:`, `fix:`, `docs:`, `chore:`, `i18n(fr):`.
 - Jamais d'adresse de serveur ni de contenu de `dist/` dans le repo.
 - La documentation est en français, le code et ses commentaires en anglais.
