@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Private audience data
+search_console*.csv
+
+# Local
+.DS_Store
+.claude/settings.local.json
