@@ -91,7 +91,7 @@ export const locales: readonly Locale[] = [
   { code: 'ca', tag: 'ca', name: 'Català', cldr: 'ca', published: true },
   { code: 'cy', tag: 'cy', name: 'Cymraeg', cldr: 'cy', currency: 'GBP', published: true },
   { code: 'da', tag: 'da', name: 'Dansk', cldr: 'da', currency: 'DKK', published: true },
-  { code: 'et', tag: 'et', name: 'Eesti', cldr: 'et', published: false },
+  { code: 'et', tag: 'et', name: 'Eesti', cldr: 'et', published: true },
   {
     code: 'fa',
     tag: 'fa',
