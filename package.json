@@ -1,0 +1,24 @@
+{
+  "name": "kingconv.com",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bunx --bun astro dev",
+    "build": "bunx --bun astro build",
+    "preview": "bunx --bun astro preview",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "astro check --minimumSeverity hint",
+    "test": "bun test tests",
+    "check:budget": "bun scripts/check-budget.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.4.5",
+    "astro": "7.5.3",
+    "typescript": "6.0.3"
+  }
+}
