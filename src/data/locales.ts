@@ -45,7 +45,7 @@ export const locales: readonly Locale[] = [
     currency: 'RSD',
     published: true,
   },
-  { code: 'pt', tag: 'pt', name: 'Português', cldr: 'pt', currency: 'BRL', published: false },
+  { code: 'pt', tag: 'pt', name: 'Português', cldr: 'pt', currency: 'BRL', published: true },
   { code: 'hr', tag: 'hr', name: 'Hrvatski', cldr: 'hr', published: false },
   { code: 'vi', tag: 'vi', name: 'Tiếng Việt', cldr: 'vi', currency: 'VND', published: false },
   { code: 'uk', tag: 'uk', name: 'Українська', cldr: 'uk', currency: 'UAH', published: false },
