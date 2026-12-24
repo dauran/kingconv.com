@@ -26,7 +26,7 @@ export const locales: readonly Locale[] = [
   { code: 'fr', tag: 'fr', name: 'Français', cldr: 'fr', published: true },
   { code: 'es', tag: 'es', name: 'Español', cldr: 'es', published: true },
   { code: 'tr', tag: 'tr', name: 'Türkçe', cldr: 'tr', currency: 'TRY', published: true },
-  { code: 'ru', tag: 'ru', name: 'Русский', cldr: 'ru', currency: 'RUB', published: false },
+  { code: 'ru', tag: 'ru', name: 'Русский', cldr: 'ru', currency: 'RUB', published: true },
   {
     code: 'id',
     tag: 'id',
