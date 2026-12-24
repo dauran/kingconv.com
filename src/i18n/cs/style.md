@@ -19,8 +19,7 @@ Standard written Czech (spisovná čeština), plain and neutral.
 - land mile: pozemní míle. nautical mile: námořní míle. knot: uzel. acre: akr. stone: kámen (stone).
 - square and cubic units: adjective last, as in CLDR (metry čtvereční, metry krychlové).
 - standard atmosphere: fyzikální atmosféra, as opposed to "technická atmosféra".
-- publisher: provozovatel. website: web. cookies: cookies. issue (GitHub): problém.
-- BIPM: Mezinárodní úřad pro míry a váhy. NIST: Národní institut standardů a technologie.
+- publisher: provozovatel. website: web. cookies: cookies. issue (GitHub): problém. BIPM: Mezinárodní úřad pro míry a váhy. NIST: Národní institut standardů a technologie.
 
 ## Variants
 - US: americký, symbol "US" first. Imperial: britský, as in CLDR, symbol "UK" first. "Imperiální" only once, as an explanation.
@@ -36,3 +35,6 @@ Beaufortova stupnice, stupeň (0 to 12): bezvětří, vánek, slabý vítr, mír
 prudký vítr, bouřlivý vítr, vichřice, silná vichřice, mohutná vichřice, orkán.
 Usual Czech series. The reviewer found it in search summaries citing meteocentrum.cz, in-pocasi.cz and the dictionary of the
 Czech Meteorological Society (ČMeS); the pages were not opened. Not confirmed on the site of the weather service (ČHMÚ).
+
+## Mascot
+Dry spoken Czech, first person, short sentences, "vy" to the reader. Keep "fučí / je fuč" (wind) and "půl království" (fairy tales).
