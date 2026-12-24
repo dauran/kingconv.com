@@ -27,8 +27,8 @@ jobs:
     timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: 1
-      SITE_URL: https://dauran.github.io
-      BASE_PATH: /kingconv.com
+      SITE_URL: https://kingconv.com
+      BASE_PATH: /
     outputs:
       rates: ${{ steps.rates.outputs.status }}
     steps:
@@ -44,6 +44,8 @@ jobs:
         env:
           PRODUCTION: 1
           RATES_SOURCE: xml
+          # GitHub redirects this address to the domain, and it works even without a certificate.
+          RATES_PUBLISHED_URL: https://dauran.github.io/kingconv.com/data/rates.json
           RATES_ALLOW_CHANGE: ${{ inputs.allow_change }}
         # Exit code 2: something was refused, the last valid rates are used. Deploy, then fail.
         run: |
@@ -72,6 +74,30 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  purge:
+    name: Purge the Cloudflare cache
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Purge everything
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZONE: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ZONE" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ZONE_ID is missing."
+            exit 1
+          fi
+          curl -sS --retry 3 --max-time 30 -o response.json -X POST \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache"
+          if ! jq -e .success response.json > /dev/null; then
+            echo "::error::Cloudflare refused the purge: $(jq -c .errors response.json)"
+            exit 1
+          fi
 
   rates:
     name: Exchange rates accepted

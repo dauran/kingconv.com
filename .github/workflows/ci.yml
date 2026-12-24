@@ -35,8 +35,8 @@ jobs:
     timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: 1
-      SITE_URL: https://dauran.github.io
-      BASE_PATH: /kingconv.com
+      SITE_URL: https://kingconv.com
+      BASE_PATH: /
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
