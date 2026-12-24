@@ -2,6 +2,8 @@
 
 La langue source est l'anglais (`src/i18n/en/messages.json`). Chaque texte a une note de contexte et une longueur maximale dans `src/i18n/notes.json`.
 
+Un texte marqué `"optional": true` dans `notes.json` n'est pas obligatoire : une langue peut être publiée sans lui, et la page se passe de l'élément concerné. C'est le cas de la voix de la mascotte et des blocs ajoutés avec elle. Une fois traduit, il est relu comme les autres.
+
 ## Fichiers d'une langue
 
 | Fichier | Contenu |
