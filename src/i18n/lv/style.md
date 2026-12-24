@@ -38,3 +38,8 @@ Unit: balles pēc Boforta skalas; "balle" is also the word for a force. Names of
 page "Boforta skala"), read through search results because the site could not be opened: bezvējš, vēja vēsma, viegls vējš, lēns vējš,
 mērens vējš, mēreni stiprs vējš, stiprs vējš, ļoti stiprs vējš, vētrains vējš (the table says "vētrains"), vētra, stipra vētra,
 ļoti stipra vētra, orkāns.
+
+## Mascot
+Dry, spoken Latvian in short sentences, first person, straight face. The reader stays "jūs" in the plural ("Dodiet skaitli").
+Local ideas rather than English ones: "stūrītis zemes" (a proverbial plot of land) for area.
+Tire pressure in bar: "2,4 bāri". Wind as people say it: "6 ballu vējš".
