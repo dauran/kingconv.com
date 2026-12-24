@@ -55,6 +55,15 @@ export function findAssets(html: string): PageAssets {
   return assets;
 }
 
+/** Images the stylesheet refers to, as addresses usable from the page. */
+export function findCssAssets(css: string, href: string): string[] {
+  const folder = href.replace(/[^/]*$/, '');
+  return [...css.matchAll(/url\((["']?)([^"')]+)\1\)/g)]
+    .map(([, , url = '']) => url)
+    .filter((url) => !url.startsWith('data:'))
+    .map((url) => (/^(?:[a-z]+:)?\//i.test(url) ? url : folder + url));
+}
+
 /** Gives the content of a file of the site from the URL a page uses, or undefined if missing. */
 export type Resolve = (url: string) => Uint8Array | undefined;
 
@@ -86,7 +95,11 @@ export function checkPage(html: string, resolve: Resolve): string[] {
     .join('');
   const js = weigh(assets.js) + (inlineJs ? gzipSize(inlineJs) : 0);
   const css = weigh(assets.css);
-  const other = weigh(assets.other);
+  const images = assets.css.flatMap((href) => {
+    const content = resolve(href);
+    return content ? findCssAssets(new TextDecoder().decode(content), href) : [];
+  });
+  const other = weigh([...assets.other, ...images]);
   if (js > LIMITS.jsGzip) problems.push(`JavaScript is ${js} B gzip, maximum ${LIMITS.jsGzip} B`);
   if (css > LIMITS.cssGzip) problems.push(`CSS is ${css} B gzip, maximum ${LIMITS.cssGzip} B`);
   if (new Set(assets.css).size > 1) problems.push('more than one stylesheet');
