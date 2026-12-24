@@ -8,7 +8,10 @@ interface Props {
   date: string | undefined;
 }
 const { page, pair, date } = Astro.props;
+const label = page.t('fx.date');
+// The colon of Chinese and Japanese already holds its space.
+const space = label.endsWith('：') ? '' : ' ';
 ---
 
-{date && <p>{page.t('fx.date')} <time datetime={date} data-fx-date={pair}>{page.date(date)}</time></p>}
+{date && <p>{label}{space}<time datetime={date} data-fx-date={pair}>{page.date(date)}</time></p>}
 <p class="note">{page.t('fx.indicative')}</p>
