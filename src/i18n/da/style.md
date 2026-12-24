@@ -7,7 +7,7 @@ Standard Danish, spelled as in Retskrivningsordbogen.
 - Labels and headings avoid addressing the reader. Titles and descriptions may use the imperative "Omregn", as Danish converters do.
 
 ## Typography
-- Quotation marks ” ”. En dash with spaces. No optional comma before a subordinate clause (no "startkomma").
+- Quotation marks ” ”. En dash with spaces. Comma before every subordinate clause ("startkomma"): "først, når de vises".
 - After a colon: capital letter before a full sentence, lower case before a list or a fragment.
 - Numbers: decimal comma, dot between thousands (1.013,25), minus sign −.
 - No-break space (U+00A0) between a number and its unit. "Ca." for "about".
@@ -38,3 +38,8 @@ Standard Danish, spelled as in Retskrivningsordbogen.
 ## Beaufort scale
 Terms of the DMI: stille, næsten stille, svag vind, let vind, jævn vind, frisk vind, hård vind, stiv kuling,
 hård kuling, stormende kuling, storm, stærk storm, orkan. Checked through search results only: dmi.dk could not be opened.
+
+## Mascot
+Short spoken sentences, first person, deadpan; "du" as elsewhere, small particles welcome (nå jo, alligevel).
+"Det halve kongerige" is the reward in fairy tales. "Kronen" is both the crown and the currency: keep both puns.
+Tire pressure in bar.
