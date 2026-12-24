@@ -101,7 +101,7 @@ export const locales: readonly Locale[] = [
     currency: 'IRR',
     published: true,
   },
-  { code: 'fi', tag: 'fi', name: 'Suomi', cldr: 'fi', published: false },
+  { code: 'fi', tag: 'fi', name: 'Suomi', cldr: 'fi', published: true },
   { code: 'fil', tag: 'fil', name: 'Filipino', cldr: 'fil', currency: 'PHP', published: false },
   { code: 'ga', tag: 'ga', name: 'Gaeilge', cldr: 'ga', published: false },
   { code: 'hi', tag: 'hi', name: 'हिन्दी', cldr: 'hi', currency: 'INR', published: false },
