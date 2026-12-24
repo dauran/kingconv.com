@@ -131,3 +131,16 @@ test.describe('light and dark mode', () => {
     expect(await page.evaluate(background)).not.toBe(dark);
   });
 });
+
+test('the crown never flies away in Thai', async ({ page }) => {
+  const drawing = () =>
+    page.locator('.king').evaluate((king) => getComputedStyle(king).getPropertyValue('--k').trim());
+  await page.goto('en/wind-force/');
+  expect(await drawing()).toBe('9');
+  await page.goto('th/wind-force/');
+  expect(await drawing()).toBe('0');
+  await page.goto('th/');
+  await page.locator('[name="category"]').selectOption('wind-force');
+  await expect(page.locator('.king')).toHaveClass(/k-wind-force/);
+  expect(await drawing()).toBe('0');
+});

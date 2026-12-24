@@ -233,7 +233,8 @@ h1 small {
 .k-pressure {
   --k: 8;
 }
-.k-wind-force {
+/* Not in Thai: the crown flies away, and the monarchy is no joke there. */
+.k-wind-force:not(:lang(th)) {
   --k: 9;
 }
 
