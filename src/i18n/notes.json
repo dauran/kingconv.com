@@ -640,11 +640,15 @@
     "max": 200
   },
   "privacy.hosting": {
-    "note": "Paragraph.",
+    "note": "Paragraph. Cloudflare is a network placed between GitHub and the visitor. Both companies see and record IP addresses.",
     "max": 250
   },
   "privacy.hosting.link": {
     "note": "Link to the privacy policy of GitHub.",
+    "max": 60
+  },
+  "privacy.cdn.link": {
+    "note": "Link to the privacy policy of Cloudflare, right under the one of GitHub. Same wording as the GitHub link where it is natural.",
     "max": 60
   }
 }

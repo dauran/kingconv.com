@@ -38,4 +38,4 @@ KingConv is a plain, precise tool. People arrive from a search engine, need one 
 
 ## Not translated
 
-KingConv, mataf.io, GitHub, CLDR, Unicode, BIPM, NIST, currency codes, unit symbols that people use as they are. If your language has its own common name for an organization, use it.
+KingConv, mataf.io, GitHub, Cloudflare, CLDR, Unicode, BIPM, NIST, currency codes, unit symbols that people use as they are. If your language has its own common name for an organization, use it.
