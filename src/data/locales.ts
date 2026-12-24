@@ -116,7 +116,7 @@ export const locales: readonly Locale[] = [
   { code: 'sl', tag: 'sl', name: 'Slovenščina', cldr: 'sl', published: true },
   { code: 'sq', tag: 'sq', name: 'Shqip', cldr: 'sq', published: true },
   { code: 'sv', tag: 'sv', name: 'Svenska', cldr: 'sv', currency: 'SEK', published: true },
-  { code: 'sw', tag: 'sw', name: 'Kiswahili', cldr: 'sw', published: false },
+  { code: 'sw', tag: 'sw', name: 'Kiswahili', cldr: 'sw', published: true },
 ];
 
 export const publishedLocales: readonly Locale[] = locales.filter(({ published }) => published);
