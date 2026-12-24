@@ -159,8 +159,9 @@
   "privacy.description": "KingConv sets no cookies, does not track you and keeps no data about you.",
   "privacy.cookies": "This site sets no cookies, shows no ads and uses no analytics tools.",
   "privacy.input": "The values you type stay in your browser. They are never sent to us.",
-  "privacy.hosting": "The site is hosted by GitHub, which records the IP address of visitors for security reasons.",
+  "privacy.hosting": "The site is hosted by GitHub and delivered through Cloudflare. Both companies record the IP addresses of visitors for security reasons.",
   "privacy.hosting.link": "GitHub privacy statement",
+  "privacy.cdn.link": "Cloudflare privacy policy",
   "unit.st": "stone",
   "symbol.in2": "sq in",
   "symbol.yd2": "sq yd"

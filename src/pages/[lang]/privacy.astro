@@ -1,5 +1,5 @@
 ---
-import { HOST_PRIVACY_URL } from '../../data/site';
+import { CDN_PRIVACY_URL, HOST_PRIVACY_URL } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import { forEachLocale, pageContext } from '../../lib/page';
 
@@ -14,4 +14,5 @@ const { t } = page;
   <p>{t('privacy.input')}</p>
   <p>{t('privacy.hosting')}</p>
   <p><a href={HOST_PRIVACY_URL}>{t('privacy.hosting.link')}</a></p>
+  <p><a href={CDN_PRIVACY_URL}>{t('privacy.cdn.link')}</a></p>
 </Base>
