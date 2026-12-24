@@ -30,7 +30,10 @@ Détail dans la [section 14 du plan](PLAN.md#14-actions-réservées-au-propriét
 Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 
 - **Déploiement bloqué, action A8** : le flux XML s'ouvre normalement ailleurs, mais mataf.io répond 403 aux machines de GitHub Actions. C'est la page de vérification de Cloudflare (« Just a moment… »), qu'un script ne peut pas passer. Sans cours valide, rien n'est déployé : c'est le comportement voulu. Le site de test montre donc encore la page de la phase 0, et le critère de la phase 1 (cours réels publiés par la tâche planifiée) n'est pas vérifié. Les cases des phases 1 à 4 restent décochées tant que ce n'est pas réglé, même quand leur code est mergé.
-- Force du vent, dans toutes les langues : les tables officielles des services météo ne sont pas accessibles depuis l'environnement de développement. Les noms ont été relus, mais pas comparés à ces tables. Doutes connus : indonésien (force 6), turc (force 10).
+- Force du vent, dans toutes les langues : les tables officielles des services météo ne sont pas accessibles depuis l'environnement de développement. Les noms ont été relus, mais pas comparés à ces tables. Doutes connus : indonésien (6), turc (10), thaï, serbe (5 à 11), ukrainien (7, 8 et 11), roumain (3 à 6), bulgare (8 à 11), grec (11), italien (11), arabe (8 à 11).
+- Allemand : la page légale s'appelle « Rechtliche Hinweise » et non « Impressum », car elle ne donne pas d'adresse postale. Savoir si le droit allemand en exige une pour ce site est une question pour le propriétaire.
+- Ukrainien : « сол » ou « соль » pour le sol péruvien, « Ранкіна » ou « Ренкіна », à faire trancher par un natif si l'occasion se présente.
+- Bulgare : les terrains s'y mesurent souvent en décares (1 000 m²), une unité que le site n'a pas.
 - TypeScript est figé en 6.0.3 : `@astrojs/check` 0.9.12 n'accepte pas encore la version 7.
 - Beaufort : les sites de l'OMM et des services météo sont inaccessibles depuis l'environnement de développement. Les seuils en m/s et en nœuds viennent de la table 1100 de l'OMM, ceux en km/h et mph ont été recoupés entre eux et avec une librairie tierce. Une relecture face à la source officielle reste souhaitable.
 
@@ -45,3 +48,4 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | Phase 2 : convertisseur, 521 pages par langue, anglais et français relus, tests navigateur |
 | 2026-12-24 | Phase 3 : test du relecteur, sept erreurs volontaires détectées sur sept |
 | 2026-12-24 | Phase 3 : vague 1 traduite, relue et validée (en, fr, es, tr, ru, id) |
+| 2026-12-24 | Phase 4 : vague 2 traduite, relue et validée (th, sr, pt, hr, vi, uk, ro, bg, el, it, de, ar). Affichage de droite à gauche corrigé et testé. 18 langues, 9 380 pages, 45,5 Mo : environ 121 Mo attendus pour 48 langues |
