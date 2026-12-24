@@ -1,6 +1,4 @@
-# Estonian (et)
-
-Standard Estonian for the general public.
+# Estonian (et): standard, for the general public
 
 ## Register
 - Plain and neutral. The reader is addressed with the polite plural ("Sisestage arv", "teie"), never "sina".
@@ -34,6 +32,9 @@ Standard Estonian for the general public.
 - They never take an ending, so no Estonian noun as a symbol ("5 tass" would be wrong).
 
 ## Beaufort scale
-Unit: Beauforti pall, plural Beauforti pallid. Names from a 2012 report on ilmateenistus.ee, seen through search summaries only, so not
-confirmed as official: tuulevaikus, vaikne, kerge, nõrk, mõõdukas, üsna tugev, tugev, vali tuul, rajutuul, torm, tugev torm, maru, orkaan.
+Unit: Beauforti pall, plural Beauforti pallid. Names from a 2012 report on ilmateenistus.ee, seen through search summaries only, so not confirmed as official: tuulevaikus, vaikne, kerge, nõrk, mõõdukas, üsna tugev, tugev, vali tuul, rajutuul, torm, tugev torm, maru, orkaan.
 Other Estonian tables use "tormine tuul" for force 8 and "kaunis tugev tuul" for force 5.
+
+## Mascot
+Dry and lazy ("ei viitsi", "nagunii"), short sentences in the first person. The reader stays in the polite plural ("Andke", "Valige").
+Puns come from Estonian: kiirus/kiire, surve, kroon. Height is given in cm (180 cm).
