@@ -47,6 +47,7 @@ const footer = maybe('voice.footer');
     {!isIndexable && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={absoluteUrl(self)} />
     <link rel="icon" href={toRoot('favicon.svg')} />
+    <script is:inline src={toRoot('theme.js')}></script>
     {breadcrumb && <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} />}
   </head>
   <body>
@@ -81,6 +82,7 @@ const footer = maybe('voice.footer');
       {footer && <p>{footer}</p>}
       <p>
         {['about', 'legal', 'privacy'].map((id) => <a href={link(`${id}/`)}>{t(`${id}.name`)}</a>)}
+        <button type="button" name="theme">{t('nav.theme')}</button>
       </p>
     </footer>
   </body>

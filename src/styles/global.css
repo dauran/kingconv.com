@@ -776,6 +776,21 @@ footer a {
   color: #c6f07f;
 }
 
+[name="theme"] {
+  border-color: #8a7f76;
+  color: inherit;
+}
+
+[name="theme"]:hover {
+  border-color: currentcolor;
+}
+
+@media (scripting: none) {
+  [name="theme"] {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
   form {
     grid-template-columns: 1fr 3.75rem 1fr;
