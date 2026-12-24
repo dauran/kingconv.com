@@ -69,8 +69,14 @@ describe('number display', () => {
     expect(formatMoney(1068.69, 2, en)).toBe('1,068.69');
     expect(formatMoney(10, 2, en)).toBe('10.00');
     expect(formatMoney(0.0000589, 2, en)).toBe('0.0000589');
-    expect(formatMoney(28_512.4, 0, en)).toBe('28,512.4');
+    expect(formatMoney(467.8625, 2, en)).toBe('467.86');
+    expect(formatMoney(28_512.4, 0, en)).toBe('28,512');
     expect(formatMoney(2_851_240.4, 0, en)).toBe('2,851,240');
+    // One yen more or less would be a lot here.
+    expect(formatMoney(1.6421, 0, en)).toBe('1.64');
+    expect(formatMoney(0.578051, 2, en)).toBe('0.578051');
+    expect(formatMoney(-106.869, 2, en)).toBe('-106.87');
+    expect(formatMoney(161.8764, 0, en, true)).toBe('161.876');
     expect(formatRate(1.06869, en)).toBe('1.06869');
   });
 });

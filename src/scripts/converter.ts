@@ -1,7 +1,7 @@
 import { decimalsOf, isPace, resultText, sourceText } from '../lib/convert';
 import { bananaText } from '../lib/convert/bananas';
 import { isWindUnit, speedToForce } from '../lib/convert/beaufort';
-import { formatMoney, formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
+import { formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
 import { crossRate } from '../lib/rates/age';
 import type { Rates } from '../lib/rates/types';
 
@@ -243,15 +243,16 @@ class KingConv extends HTMLElement {
     const style = unpackStyle(this.dataset.n ?? '');
     const now = Date.now();
     for (const element of document.querySelectorAll<HTMLElement>('[data-fx]')) {
-      const [from = '', to = '', amount, decimals] = (element.dataset.fx ?? '').split(' ');
+      const [from = '', to = '', amount] = (element.dataset.fx ?? '').split(' ');
       const cross = this.#rates && crossRate(this.#rates, from, to, now);
-      element.textContent = !cross
-        ? (this.dataset.na ?? '')
-        : amount
-          ? decimals
-            ? formatNumber(Number(amount) * cross.rate, style, Number(decimals), Number(decimals))
-            : formatMoney(Number(amount) * cross.rate, decimalsOf(to), style)
-          : formatRate(cross.rate, style);
+      const value = Number(amount);
+      element.textContent =
+        (cross &&
+          (amount
+            ? resultText({ category: 'currency', value, from, to }, style, this.#rates, now)
+            : formatRate(cross.rate, style))) ??
+        this.dataset.na ??
+        '';
     }
     const time = document.querySelector<HTMLTimeElement>('[data-fx-date]');
     const [from = '', to = ''] = (time?.dataset.fxDate ?? '').split(' ');

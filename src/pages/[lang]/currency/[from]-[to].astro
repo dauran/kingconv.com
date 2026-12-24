@@ -5,8 +5,8 @@ import Links from '../../../components/Links.astro';
 import RateDate from '../../../components/RateDate.astro';
 import { directedCurrencyPairs, officialRateOnly } from '../../../data/currencies';
 import Base from '../../../layouts/Base.astro';
-import { decimalsOf } from '../../../lib/convert';
-import { formatMoney, formatNumber, formatRate } from '../../../lib/number';
+import { resultText } from '../../../lib/convert';
+import { formatNumber, formatRate } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { crossRate } from '../../../lib/rates/age';
 import { buildTime, currentRates, usualAmount } from '../../../lib/rates/current';
@@ -30,6 +30,8 @@ const values = amounts(from);
 const back = amounts(to);
 const unit = usualAmount(from);
 const whole = (value: number) => formatNumber(value, style, 0);
+const money = (value: number, from: string, to: string) =>
+  resultText({ category: 'currency', value, from, to }, style, currentRates, buildTime);
 const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}`;
 ---
 
@@ -58,9 +60,9 @@ const equation = cross ? `1 ${from} = ${rate(cross)} ${to}` : `${from} → ${to}
                 return (
                   <tr>
                     <td>{whole(amount)}</td>
-                    <td data-fx={`${from} ${to} ${amount}`}>{formatMoney(amount * cross.rate, decimalsOf(to), style)}</td>
+                    <td data-fx={`${from} ${to} ${amount}`}>{money(amount, from, to)}</td>
                     <td>{whole(other)}</td>
-                    <td data-fx={`${to} ${from} ${other}`}>{formatMoney(other * reverse.rate, decimalsOf(from), style)}</td>
+                    <td data-fx={`${to} ${from} ${other}`}>{money(other, to, from)}</td>
                   </tr>
                 );
               })}

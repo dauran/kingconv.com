@@ -30,7 +30,8 @@ export function resultText(
 ): string | undefined {
   if (category === 'currency') {
     const cross = rates && crossRate(rates, from, to, now);
-    return cross && formatMoney(value * cross.rate, decimalsOf(to), style);
+    // For one unit, the amount is the rate itself: it keeps its digits.
+    return cross && formatMoney(value * cross.rate, decimalsOf(to), style, value === 1);
   }
   if (category === 'wind-force' && from !== to) {
     if (to === 'bft' && isWindUnit(from)) return formatNumber(speedToForce(value, from), style, 0);
@@ -54,7 +55,7 @@ export function resultText(
 /** Text of the value to convert, as understood by the converter. */
 export const sourceText = ({ category, value, from }: Request, style: NumberStyle): string =>
   category === 'currency' && !Number.isInteger(value)
-    ? formatMoney(value, decimalsOf(from), style)
+    ? formatMoney(value, decimalsOf(from), style, true)
     : isPace(from)
       ? formatPace(value, style)
       : formatNumber(value, style, 12);

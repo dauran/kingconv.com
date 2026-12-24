@@ -41,7 +41,9 @@ describe('result of the converter', () => {
   });
 
   test('currencies', () => {
-    expect(result('currency', 100, 'EUR', 'USD')).toBe('106.869');
+    expect(result('currency', 100, 'EUR', 'USD')).toBe('106.87');
+    // One unit gives the rate, with all its digits.
+    expect(result('currency', 1, 'EUR', 'USD')).toBe('1.06869');
     expect(result('currency', 1000, 'EUR', 'USD')).toBe('1,068.69');
     expect(result('currency', 1, 'EUR', 'ZZZ')).toBeUndefined();
     const request: Request = { category: 'currency', value: 1, from: 'EUR', to: 'USD' };

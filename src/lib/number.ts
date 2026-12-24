@@ -107,9 +107,17 @@ export function formatPace(value: number, style: NumberStyle): string {
   return `${value < 0 ? style.minus : ''}${formatNumber(Math.floor(seconds / 60), style, 0)}:${rest}`;
 }
 
-/** `decimals`: minor unit of the currency. Small amounts get more digits, to stay useful. */
-export const formatMoney = (value: number, decimals: number, style: NumberStyle): string =>
-  formatSignificant(value, style, 6, decimals, true);
+/**
+ * `decimals`: minor unit of the currency. Small amounts get more digits, to stay useful: always
+ * three of them, and six below one unit or when `precise`.
+ */
+export const formatMoney = (
+  value: number,
+  decimals: number,
+  style: NumberStyle,
+  precise = false,
+): string =>
+  formatSignificant(value, style, precise || Math.abs(value) < 1 ? 6 : 3, decimals, true);
 
 /** Rate for one unit of currency. */
 export const formatRate = (value: number, style: NumberStyle): string =>

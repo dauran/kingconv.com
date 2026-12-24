@@ -23,7 +23,12 @@ const questions = [
         {
           id: 'usd',
           path: 'currency/USD-EUR/',
-          answer: formatNumber(100 * dollar.rate, style, 2, 2),
+          answer: resultText(
+            { category: 'currency', value: 100, from: 'USD', to: 'EUR' },
+            style,
+            currentRates,
+            buildTime,
+          ),
         },
       ]
     : []),
@@ -49,7 +54,7 @@ const questions = [
       <h2>{title}</h2>
       <ul class="ask">
         {questions.map(({ id, path, answer }) => (
-          <li><a href={link(path)}>{maybe(`ask.${id}`)}{id === 'usd' ? <b><span data-fx="USD EUR 100 2">{answer}</span> EUR</b> : <b>{answer}</b>}</a></li>
+          <li><a href={link(path)}>{maybe(`ask.${id}`)}{id === 'usd' ? <b><span data-fx="USD EUR 100">{answer}</span> EUR</b> : <b>{answer}</b>}</a></li>
         ))}
       </ul>
     </section>
