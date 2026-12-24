@@ -27,7 +27,7 @@ TypeScript reste en 6.x : `astro check` ne supporte pas encore la 7.
 | `bun run check:i18n [langue]` | Contrôle les textes et leur relecture |
 | `bun run check:budget` | Contrôle le poids de `dist/` |
 
-`SITE_URL` et `BASE_PATH` donnent l'adresse et le sous-dossier du site, au build comme pour `check:budget`.
+En production : `SITE_URL=https://kingconv.com` et `BASE_PATH=/`. `SITE_URL` et `BASE_PATH` donnent l'adresse et le sous-dossier du site, au build comme pour `check:budget`.
 
 Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de contrôle), `tests/` (unitaires), `e2e/` (navigateur), `docs/i18n/` (traduire une langue), `.claude/agents/` (traducteur et relecteur), `.github/workflows/` (`ci.yml` sur les PR, `deploy.yml` sur `main`).
 
@@ -50,10 +50,12 @@ Dossiers : `src/` (site et logique partagée), `scripts/` (outils de build et de
 - Segments **en anglais dans toutes les langues**, jamais traduits : `/fr/length/km-mi/`, `/fr/currency/EUR-USD/`.
 - Slash final, codes ISO des devises en majuscules, tout le reste en minuscules.
 - Une URL publiée ne change plus.
-- Aucune redirection ni correspondance avec l'ancien site.
+- Aucune redirection ni correspondance avec l'ancien site. Seule exception, temporaire : `language.kingconv.com`, voir `docs/PLAN.md`, section 10.
 
 ### Hébergement
-- Tant que la phase 5 n'est pas demandée, le site vit sur `https://dauran.github.io/kingconv.com/`, en `noindex`. Ne touche ni au DNS ni à Cloudflare.
+- GitHub Pages, derrière Cloudflare, sur `https://kingconv.com`. La bascule (phase 5) est en cours : l'état exact est dans `docs/STATUS.md`.
+- Ne modifie ni le DNS ni Cloudflare sans l'accord du propriétaire dans la session.
+- Chaque déploiement vide le cache Cloudflare. Aucune option Cloudflare qui ajoute un script ou un cookie aux pages (Web Analytics, Rocket Loader, Bot Fight Mode…).
 
 ### Conversions
 - Chaque facteur cite sa source (BIPM, NIST) et a un test avec une valeur de référence.

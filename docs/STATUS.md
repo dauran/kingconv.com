@@ -19,11 +19,28 @@ Détail dans la [section 14 du plan](PLAN.md#14-actions-réservées-au-propriét
 - [x] A1. Activer GitHub Pages, source « GitHub Actions » (phase 0)
 - [x] A2. Activer Secret scanning et Push protection (phase 0)
 - [x] A3. Mentions légales : Arnaud Jeulin, site personnel
-- [ ] A4. Créer le secret et la variable Cloudflare dans GitHub (phase 5)
+- [x] A4. Créer le secret et la variable Cloudflare dans GitHub (phase 5)
 - [ ] A5. Donner le feu vert à la bascule du domaine (phase 5)
 - [ ] A6. Déclarer le site dans Search Console (phase 5)
 - [ ] A7. Publier l'API JSON sur mataf.io (non bloquant)
 - [x] A8. Laisser GitHub Actions lire `https://www.mataf.io/api/conv/app/v1/iphone` (phase 1)
+
+## Phase 5, étape par étape
+
+Demandée par le propriétaire le 2026-12-24. Le DNS d'avant la bascule est sauvegardé hors du repo.
+
+- [x] Source des cours : le flux de production, pas la fixture
+- [x] Sauvegarde du DNS
+- [x] Construire le site pour `https://kingconv.com`, purger Cloudflare après chaque déploiement, citer Cloudflare dans les mentions légales et la page de confidentialité
+- [x] Domaine déclaré dans GitHub Pages
+- [ ] Feu vert (A5), puis DNS vers GitHub Pages sans proxy, et aussitôt après le premier déploiement en adresse de production
+- [ ] Certificat émis, HTTPS imposé
+- [ ] Cloudflare : SSL `Full`, options qui ajoutent un script coupées, proxy réactivé, `www` et `language` redirigés, règles de cache
+- [ ] Anciens sous-domaines supprimés, sauf `language`
+- [ ] Surveillance externe
+- [ ] `language` supprimé, 30 jours après la bascule
+
+Le domaine est déjà déclaré dans GitHub Pages : `https://dauran.github.io/kingconv.com/` redirige donc vers `kingconv.com`, qui mène encore à l'ancien site. D'ici au changement de DNS, aucun déploiement ne peut aboutir, faute de pouvoir relire les derniers cours publiés.
 
 ## Points ouverts
 
@@ -57,3 +74,4 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | Phase 4 : neuf langues de plus (da, cy, fa, et, fi, fil, hi, is, ga). 37 langues, 19 279 pages, 93,9 Mo |
 | 2026-12-24 | Phase 4 : onze dernières langues validées (lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw). Les 48 langues sont prêtes : 25 010 pages, 122,3 Mo. Leur publication sur le site de test attend l'action A8 |
 | 2026-12-24 | A8 réglée, premier déploiement complet : 48 langues, 25 010 pages et 66 cours réels sur `https://dauran.github.io/kingconv.com/`, identiques au flux de mataf.io. Phases 2, 3 et 4 vérifiées en ligne |
+| 2026-12-24 | Phase 5 préparée : adresse de production, purge du cache, textes sur Cloudflare relus dans les 48 langues |
