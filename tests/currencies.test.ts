@@ -6,8 +6,8 @@ import {
   directedCurrencyPairs,
   majorCurrencies,
   officialRateOnly,
-  zeroDecimals,
 } from '../src/data/currencies';
+import { zeroDecimals } from '../src/data/zero-decimals';
 
 type Tender = { _to?: string; _tender?: string };
 const { fractions, region } = currencyData.supplemental.currencyData as unknown as {
