@@ -26,7 +26,7 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 ### Cours des devises
 - Source : une API JSON de mataf.io, à venir. Contrat dans `docs/rates-api.md`. En développement, on utilise une fixture au même format.
 - Récupérés au build, jamais appelés depuis le navigateur.
-- Environ 50 devises en circulation, choisies par audience : seule la liste blanche est publiée. Aucune devise historique.
+- 60 devises en circulation, choisies par audience et importance du pays : seule la liste blanche est publiée. Aucune devise historique.
 - Validation en échec : on garde le dernier cours valide et on fait échouer le workflow. On ne publie jamais un cours suspect.
 
 ### Traductions
@@ -45,6 +45,13 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 Le repo `kingconv-legacy` sert de référence fonctionnelle uniquement. Tout ce qui est utile est résumé dans `docs/legacy-audit.md`.
 Ne copie ni code, ni traduction, ni facteur de conversion.
 
+## Repo public
+
+- Aucune clé, aucun token, aucun mot de passe, même en exemple. Les secrets vont dans GitHub Actions Secrets, jamais dans un fichier.
+- Relis `git diff --staged` avant chaque commit.
+- Pas de chiffres d'audience ni d'export Search Console.
+- Licence propriétaire (`LICENSE`). Ne copie pas de code tiers sans vérifier que sa licence le permet.
+
 ## Vie privée
 
 Pas de publicité, pas de cookie tiers, pas de script tiers sans accord.
@@ -53,5 +60,5 @@ Pas de publicité, pas de cookie tiers, pas de script tiers sans accord.
 
 - Commits atomiques : un sujet par commit, et le projet reste fonctionnel à chaque commit.
 - Conventional Commits en anglais : `feat:`, `fix:`, `docs:`, `chore:`, `i18n(fr):`.
-- Le repo est public : jamais de secret, d'adresse de serveur ni de contenu de `dist/` dans le repo.
+- Jamais d'adresse de serveur ni de contenu de `dist/` dans le repo.
 - La documentation est en français, le code et ses commentaires en anglais.

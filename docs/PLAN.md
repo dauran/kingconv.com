@@ -9,7 +9,7 @@ Un convertisseur d'unités et de devises, rapide, 100 % statique, dans un maximu
 
 **Dans la V1**
 - mesures : longueur, superficie, volume, masse, température, vitesse, pression, force du vent (Beaufort) ;
-- devises : environ 50 devises en circulation, avec un cours mis à jour chaque jour ;
+- devises : 60 devises en circulation, avec un cours mis à jour chaque jour ;
 - 48 langues au lancement complet, publiées par vagues.
 
 **Pas dans la V1** : fuseaux horaires, tailles de vêtements, historique des cours, énergie, données informatiques, consommation de carburant. L'architecture doit permettre de les ajouter sans rien casser.
@@ -39,7 +39,7 @@ visiteur ──> Cloudflare (cache) ──> GitHub Pages
 | Runtime, paquets, tests unitaires | Bun | Demandé, et rapide |
 | Générateur de site | Astro, sortie statique | Très documenté, bien connu des LLM, zéro JS par défaut |
 | Langage | TypeScript strict | Les erreurs de données se voient au build |
-| Style | CSS natif avec variables | Léger, pas de classes répétées sur 10 000 pages |
+| Style | CSS natif avec variables | Léger, pas de classes répétées sur 20 000 pages |
 | Interactivité | Un custom element en TypeScript | Un champ, deux listes, un résultat : pas besoin de framework |
 | Tests navigateur | Playwright | Standard |
 | Lint et format | Biome | Un seul outil, rapide |
@@ -102,14 +102,14 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 | Accueil | 1 |
 | Catégories (8 mesures + devises) | 9 |
 | Paires d'unités | 60 |
-| Pages par devise | 50 |
-| Paires de devises (10 principales entre elles) | 90 |
+| Pages par devise | 60 |
+| Paires de devises (138 paires, deux sens) | 276 |
 | À propos, mentions légales, confidentialité | 3 |
-| **Total** | **213** |
+| **Total** | **409** |
 
-Pour 48 langues : **10 224 pages**, soit environ 150 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
+Pour 48 langues : **19 632 pages**, soit environ 290 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
 
-La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (50 × 49 par langue) est exclu : près de 118 000 pages, soit environ 1,7 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
+La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (60 × 59 par langue) est exclu : près de 170 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
 ## 5. Devises
 
@@ -123,23 +123,28 @@ Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan
 
 ### Devises retenues
 
-Environ 50 devises **en circulation**, choisies selon l'audience potentielle. Aucune devise historique.
+60 devises **en circulation**. Aucune devise historique.
 
-La sélection vit dans `src/data/currencies.ts`, sous forme de **liste blanche ordonnée** : l'ordre sert aussi à l'affichage dans les menus. Un code absent de la liste n'apparaît jamais sur le site, même si l'API le renvoie.
-
-**Sélection provisoire**, faite au jugé. Elle est à remplacer par le classement d'audience réel des listes de mataf.net ([en](https://www.mataf.net/en/currency/converter/list), [fr](https://www.mataf.net/fr/currency/converter/list), [id](https://www.mataf.net/id/currency/converter/list), [es](https://www.mataf.net/es/cambio/divisas/list)), qui n'ont pas pu être lues automatiquement.
-
-| Rang | Devises |
+| Critère | Devises |
 |---|---|
-| 1 à 10 | USD, EUR, GBP, JPY, INR, CNY, CAD, AUD, CHF, BRL |
-| 11 à 20 | MXN, IDR, KRW, TRY, RUB, PHP, THB, VND, MYR, SGD |
-| 21 à 30 | HKD, TWD, AED, SAR, PKR, BDT, EGP, NGN, ZAR, MAD |
-| 31 à 40 | DZD, TND, XOF, XAF, KES, GHS, PLN, CZK, HUF, RON |
-| 41 à 50 | SEK, NOK, DKK, UAH, ILS, NZD, ARS, COP, CLP, PEN |
+| Audience constatée (40) | USD, EUR, IDR, TRY, THB, INR, XOF, RUB, CHF, BAM, IRR, SYP, UAH, MXN, CUP, RSD, VND, COP, SAR, MYR, PKR, NGN, GBP, CAD, CLP, ILS, MZN, HKD, AFN, RON, CNY, BRL, MMK, LAK, KRW, AED, BDT, TWD, MAD, KHR |
+| Pays importants, peu visibles dans l'audience (20) | JPY, AUD, PLN, ARS, SEK, SGD, NOK, PHP, DKK, ZAR, EGP, CZK, PEN, NZD, KZT, DZD, HUF, QAR, IQD, XAF |
 
-L'audience varie selon la langue : l'ordre d'affichage pourra donc être propre à chaque langue, avec une seule sélection commune.
+- La première ligne vient d'un export Search Console privé, limité à une seule journée. L'ordre du milieu de liste est donc fragile : à recalculer avec un export d'au moins trois mois.
+- La seconde rassemble les devises des grandes économies absentes de la première ligne, plus XAF pour l'Afrique centrale.
+- À ajouter en premier si on élargit : VES (dès que l'API la fournit), TND, KES, GHS, KWD.
+- Cinq langues prévues restent sans leur devise locale : islandais (ISK), albanais (ALL), macédonien (MKD), biélorusse (BYN) et swahili (TZS).
 
-Avec cette sélection, sept langues prévues n'ont pas leur devise locale : islandais (ISK), serbe (RSD), albanais (ALL), macédonien (MKD), biélorusse (BYN), swahili (TZS) et persan (IRR). À garder en tête au moment de figer la liste.
+La sélection vivra dans `src/data/currencies.ts`, sous forme de **liste blanche ordonnée**. Un code absent de la liste n'apparaît jamais sur le site, même si l'API le renvoie. L'ordre d'affichage pourra varier selon la langue.
+
+### Paires qui ont leur page
+
+- Toutes les devises face au dollar et à l'euro : 117 paires.
+- 21 paires régionales recherchées, sans dollar ni euro : AFN-TRY, BAM-CHF, BAM-RSD, BDT-INR, HKD-IDR, IDR-INR, IDR-KHR, IDR-MYR, IDR-RUB, IDR-SAR, IDR-TWD, INR-MYR, INR-SAR, IRR-TRY, IRR-UAH, KRW-THB, LAK-THB, MMK-THB, MYR-THB, SYP-TRY, SYP-XOF.
+
+Soit 138 paires, chacune dans les deux sens. L'audience montre que les paires régionales comptent autant que les grandes paires classiques.
+
+**Les chiffres d'audience ne vont jamais dans ce repo**, qui est public : seulement les choix qui en découlent.
 
 ### Pipeline
 
@@ -169,12 +174,12 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 
 | Vague | Langues |
 |---|---|
-| 1 | en, fr, es, de, it, pt |
-| 2 | nl, pl, cs, ru, uk, tr, ar, id, vi, ja, zh-hans, zh-hant |
-| 3 | af, be, bg, ca, cy, da, el, et, fa, fi, fil, ga, hi, hr, hu, is, lt, lv, mk, ms, mt, nb, ro, sk, sl, sq, sr, sv, sw, th |
+| 1 | en, fr, es, pt, id, tr |
+| 2 | th, ru, sr, hr, vi, uk, ro, bg, de, it, ja, ar |
+| 3 | nl, pl, cs, zh-hans, zh-hant, af, be, ca, cy, da, el, et, fa, fi, fil, ga, hi, hu, is, lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw |
 | Ensuite | ko, he, bn, ur, ta, te, ka, hy, az, eu, gl, kk, uz… |
 
-Les vagues 1 à 3 font 48 langues et couvrent toutes celles de l'ancien site. Le coréen n'y était pas ; vu son potentiel, il peut passer devant.
+L'ordre suit l'audience observée, complétée par quelques grandes langues. Les vagues 1 à 3 font 48 langues et couvrent toutes celles de l'ancien site. Le coréen n'y était pas ; vu son potentiel, il peut passer devant.
 
 ### Réduire ce qu'il y a à traduire
 
@@ -255,7 +260,7 @@ Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans
 Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suivante avant.
 
 ### Phase 0 : fondations
-- Passer le repo en public.
+- Activer la détection de secrets et la *push protection* de GitHub, ajouter un scan de secrets en CI.
 - Initialiser Bun, Astro, TypeScript, Biome, avec des versions figées. Vérifier qu'`astro check` fonctionne avec la version de TypeScript retenue.
 - CI sur chaque PR : lint, types, tests, build.
 - Déployer une page vide sur GitHub Pages, sans toucher au domaine.
@@ -265,7 +270,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 ### Phase 1 : moteur de conversion et cours
 - Définir les unités avec leurs sources, écrire le moteur et ses tests.
 - Créer la fixture, écrire `fetch-rates` et sa validation.
-- Figer la liste blanche des devises à partir du classement d'audience réel.
+- Créer la liste blanche des devises et la liste des paires.
 
 **Terminé quand** : chaque unité a une valeur de référence testée, et une réponse corrompue est refusée.
 
@@ -274,7 +279,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 - Tests Playwright sur les parcours principaux.
 - Mesurer le poids réel des pages et recalculer la section 4.
 
-**Terminé quand** : les 213 pages par langue existent et les objectifs de qualité sont tenus.
+**Terminé quand** : les 409 pages par langue existent et les objectifs de qualité sont tenus.
 
 ### Phase 3 : chaîne de traduction
 - Créer les agents traducteur et relecteur, le glossaire, les guides de style.
@@ -318,11 +323,11 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 
 | Sujet | Décision |
 |---|---|
-| Repo | Public. À passer en public avant la phase 0 |
+| Repo | Public, sous licence propriétaire : visible, mais ni copie ni usage commercial |
 | Publicité | Aucune. Pas de cookie tiers, donc pas de bandeau de consentement |
 | Anciens sous-domaines | Supprimés du DNS à la mise en ligne |
 | Cours | Nouvelle API JSON sur mataf.io, fixture en développement |
-| Devises | Environ 50, actives uniquement, choisies par audience |
+| Devises | 60, actives uniquement, choisies par audience, plus celles des pays importants |
 
 ## Sources
 
