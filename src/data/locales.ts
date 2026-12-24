@@ -24,7 +24,7 @@ export const locales: readonly Locale[] = [
   // Wave 1.
   { code: 'en', tag: 'en', name: 'English', cldr: 'en', published: true },
   { code: 'fr', tag: 'fr', name: 'Français', cldr: 'fr', published: true },
-  { code: 'es', tag: 'es', name: 'Español', cldr: 'es', published: false },
+  { code: 'es', tag: 'es', name: 'Español', cldr: 'es', published: true },
   { code: 'tr', tag: 'tr', name: 'Türkçe', cldr: 'tr', currency: 'TRY', published: false },
   { code: 'ru', tag: 'ru', name: 'Русский', cldr: 'ru', currency: 'RUB', published: false },
   {
