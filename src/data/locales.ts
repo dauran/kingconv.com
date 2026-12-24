@@ -65,7 +65,7 @@ export const locales: readonly Locale[] = [
     published: true,
   },
   // Wave 3.
-  { code: 'hu', tag: 'hu', name: 'Magyar', cldr: 'hu', currency: 'HUF', published: false },
+  { code: 'hu', tag: 'hu', name: 'Magyar', cldr: 'hu', currency: 'HUF', published: true },
   { code: 'pl', tag: 'pl', name: 'Polski', cldr: 'pl', currency: 'PLN', published: false },
   { code: 'ja', tag: 'ja', name: '日本語', cldr: 'ja', currency: 'JPY', published: false },
   {
