@@ -142,7 +142,7 @@ La sélection vivra dans `src/data/currencies.ts`, sous forme de **liste blanche
 - Toutes les devises face au dollar et à l'euro : 117 paires.
 - 21 paires régionales recherchées, sans dollar ni euro : AFN-TRY, BAM-CHF, BAM-RSD, BDT-INR, HKD-IDR, IDR-INR, IDR-KHR, IDR-MYR, IDR-RUB, IDR-SAR, IDR-TWD, INR-MYR, INR-SAR, IRR-TRY, IRR-UAH, KRW-THB, LAK-THB, MMK-THB, MYR-THB, SYP-TRY, SYP-XOF.
 
-Soit 138 paires, chacune dans les deux sens. L'audience montre que les paires régionales comptent autant que les grandes paires classiques.
+Soit 138 paires, chacune dans les deux sens. Plusieurs paires régionales reçoivent des visites, alors qu'une liste limitée aux grandes devises les aurait oubliées.
 
 **Les chiffres d'audience ne vont jamais dans ce repo**, qui est public : seulement les choix qui en découlent.
 
