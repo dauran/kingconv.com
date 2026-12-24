@@ -19,6 +19,8 @@ for (const { code, tag, dir } of locales.filter(({ published }) => published)) {
     for (const path of pages) {
       await page.goto(`${code}/${path}`);
       await expect(page.locator('html')).toHaveAttribute('lang', tag);
+      // As wide as system fonts get, and the same on every machine.
+      await page.addStyleTag({ content: ':root { font-family: Verdana, "DejaVu Sans" }' });
       const { direction, overflow, cut } = await page.evaluate(() => ({
         direction: getComputedStyle(document.body).direction,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
