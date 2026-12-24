@@ -9,6 +9,10 @@
         "@biomejs/biome": "2.6.12",
         "@types/bun": "1.4.5",
         "astro": "7.5.3",
+        "cldr-core": "49.1.0",
+        "cldr-localenames-full": "49.1.0",
+        "cldr-numbers-full": "49.1.0",
+        "cldr-units-full": "49.1.0",
         "typescript": "6.0.3",
       },
     },
@@ -319,6 +323,14 @@
     "chokidar": ["chokidar@5.0.0", "", { "dependencies": { "readdirp": "^5.0.0" } }, "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="],
 
     "ci-info": ["ci-info@4.5.0", "", {}, "sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw=="],
+
+    "cldr-core": ["cldr-core@49.1.0", "", {}, "sha512-PJ3npAl91v2ZMRGXC/Hk/8yS5RdvRVxMMe1LWWeWvaE0DEGT2or6ywa/jD85TJTEUtqxmQFUWWIgmMTv3fouvw=="],
+
+    "cldr-localenames-full": ["cldr-localenames-full@49.1.0", "", { "peerDependencies": { "cldr-core": "49.1.0" } }, "sha512-j5G/ryAIP61afGgDe51g75yJibjsX02VyjEJ5zTvt0QHk5nOI41QCBGMReL1O384wDTrXLJJwXcXXv9BTcbdug=="],
+
+    "cldr-numbers-full": ["cldr-numbers-full@49.1.0", "", { "peerDependencies": { "cldr-core": "49.1.0" } }, "sha512-LLqREplc2LOWqpT4LFKN3g+QiArgI0MOrscozID8WKKktUk/PSLbGiVl04/ddTRPQZKjyncG6ICy29hrw0hSrg=="],
+
+    "cldr-units-full": ["cldr-units-full@49.1.0", "", { "peerDependencies": { "cldr-core": "49.1.0" } }, "sha512-68YM9e0DtzIyV13rezJLKdXYD8Jqhghth/nJMb2GZ1rCjjuQbURDJPfKhEqKbaiD3jzVn5EophWiACHS0lch+A=="],
 
     "cliui": ["cliui@9.0.1", "", { "dependencies": { "string-width": "^7.2.0", "strip-ansi": "^7.1.0", "wrap-ansi": "^9.0.0" } }, "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w=="],
 
