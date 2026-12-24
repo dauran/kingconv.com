@@ -36,3 +36,7 @@ Standard Macedonian, Cyrillic, for the general public. Not Serbian (ђ, ћ, čvo
 ## Beaufort scale
 Бофорова скала, степен (0 to 12), unit бофори. Common Macedonian terms, not confirmed as official: the site of
 the national weather service (УХМР) could not be reached.
+
+## Mascot
+The gorilla king speaks in the first person, deadpan, in everyday spoken Macedonian; the reader stays "вие".
+Short sentences, common idioms ("за убави очи"). Wind in бофори, tires in бари.
