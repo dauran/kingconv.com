@@ -5,6 +5,7 @@ import { type DirectedPair, directedPairs } from '../../../data/units/pages';
 import Base from '../../../layouts/Base.astro';
 import { linearFormula, temperatureFormula } from '../../../lib/convert/formula';
 import { convertUnits } from '../../../lib/convert/units';
+import { unitLabel } from '../../../lib/labels';
 import { formatNumber, round } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { relatedPairs } from '../../../lib/related';
@@ -70,7 +71,7 @@ const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
   <p>{exactNumber(example)} {a} {arrow} {worked} {b}</p>
   <h2>{t('pair.table')}</h2>
   <table class="pair">
-    <thead><tr><th>{Unit(from)} ({a})</th><th>{Unit(to)} ({b})</th></tr></thead>
+    <thead><tr><th>{unitLabel(page, from)}</th><th>{unitLabel(page, to)}</th></tr></thead>
     <tbody>
       {values.map((value) => <tr><td>{exactNumber(value)}</td><td>{number(compute(value))}</td></tr>)}
     </tbody>
