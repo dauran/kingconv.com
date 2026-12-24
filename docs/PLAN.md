@@ -1,7 +1,19 @@
 # Plan : remettre kingconv.com en ligne
 
 Rédigé le 24 décembre 2026. Rien n'est encore développé.
-À lire aussi : [audit du legacy](legacy-audit.md).
+À lire aussi : [avancement](STATUS.md), [contrat de l'API des cours](rates-api.md), [audit du legacy](legacy-audit.md).
+
+## 0. Comment exécuter ce plan
+
+1. Lire `CLAUDE.md`, puis `docs/STATUS.md` : reprendre à la première phase non cochée.
+2. Avancer dans l'ordre des phases (section 11). L'objectif est atteint quand les **phases 0 à 5** sont terminées. La phase 6 n'en fait pas partie.
+3. Une PR par phase au minimum, plus si c'est plus lisible, avec des commits atomiques. Chaque PR met à jour `docs/STATUS.md`.
+4. Ne merger que si la CI est verte **et** si le propriétaire l'a autorisé dans la session. Sinon, laisser la PR ouverte et continuer la suite sur la même branche.
+5. Une phase est terminée quand son critère « Terminé quand » a été **vérifié**, pas supposé. Noter la preuve (commande, mesure) dans la PR.
+6. Si une action du propriétaire bloque (section 14), la signaler dans la réponse et dans `STATUS.md`, puis avancer sur tout ce qui n'en dépend pas. Ne pas contourner.
+7. Les choix de ce plan sont faits : ne pas les rouvrir. Si l'un se révèle impossible, prendre l'alternative la plus simple qui respecte `CLAUDE.md` et la noter dans « Points ouverts ».
+
+L'ordre de priorité en cas de conflit : exactitude des conversions et des cours, légèreté des pages, puis tout le reste.
 
 ## 1. Ce qu'on construit
 
@@ -88,7 +100,8 @@ Les segments ne sont jamais traduits. Les codes de devise restent en majuscules 
 | Pages légales et à propos | `/{lang}/{page}/` | `/fr/about/` |
 
 - Catégories : `length`, `area`, `volume`, `mass`, `temperature`, `speed`, `pressure`, `wind-force`, `currency`.
-- Codes de langue BCP 47 en minuscules : `fr`, `pt`, `zh-hans`, `zh-hant`.
+- Codes de langue BCP 47 en minuscules dans l'URL : `fr`, `pt`, `zh-hans`, `zh-hant`. Les attributs `lang` et `hreflang` gardent la casse standard (`zh-Hans`).
+- Identifiants d'unité : lettres et chiffres seulement, **jamais de tiret**, puisqu'il sépare les deux unités.
 - Toujours un slash final : GitHub Pages redirige sinon.
 - Une URL publiée ne change plus.
 - `/` propose la langue du navigateur, mais ne redirige jamais de force.
@@ -118,9 +131,9 @@ La CI alerte à 400 Mo et bloque à 600 Mo. Générer toutes les paires possible
 
 mataf.io, via une **nouvelle API JSON** à créer. Le format attendu est décrit dans [rates-api.md](rates-api.md).
 
-En attendant, le développement utilise une fixture au même format. L'API n'est nécessaire qu'à la phase 4.
+En attendant, le développement utilise une fixture au même format, et la production le flux XML actuel. L'API n'est donc bloquante à aucun moment.
 
-Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan B. Vérifié le 24 décembre 2026, il mélange 210 codes dont beaucoup d'obsolètes, donne la même date à toutes les devises, et n'a pas BYN, MRU, SLE, STN, VES, XCG ni ZWG. Le SSP y paraît faux (130 pour 1 USD).
+Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) a été vérifié le 24 décembre 2026. Il contient les 66 devises retenues, mais il mélange 210 codes dont beaucoup d'obsolètes, donne la même date à toutes les devises, et n'a pas BYN, MRU, SLE, STN, VES, XCG ni ZWG. Le SSP y paraît faux (130 pour 1 USD).
 
 ### Devises retenues
 
@@ -151,15 +164,36 @@ Soit 191 paires, chacune dans les deux sens. Les paires régionales pèsent lour
 
 ### Pipeline
 
-1. `scripts/fetch-rates.ts` télécharge le JSON (ou lit la fixture en développement).
-2. Il valide : date récente pour chaque devise, toutes les devises de la liste blanche présentes, valeurs positives, écart maximal par rapport à la veille, cohérence de quelques parités fixes (AED et SAR face au dollar, XOF et DKK face à l'euro).
-3. Si la validation échoue, on garde le dernier fichier valide, celui en ligne, et le workflow passe en erreur pour qu'on soit prévenu. Le site n'affiche jamais un cours suspect.
-4. Les cours sont écrits dans le HTML et publiés dans `/data/rates.json`.
-5. La page relit ce JSON au chargement, au cas où le HTML vienne d'un cache plus ancien.
+`scripts/fetch-rates.ts` choisit sa source avec la variable `RATES_SOURCE` :
 
-Chaque page affiche la date du cours et précise qu'il est indicatif.
+| Valeur | Usage |
+|---|---|
+| `fixture` | Développement et tests. Fichier au format du contrat, créé en phase 1 à partir d'un vrai relevé. **Interdite en production** |
+| `xml` | Flux actuel de mataf.io, converti vers le format du contrat. Utilisée en production tant que l'API JSON n'existe pas |
+| `json` | Nouvelle API, dès qu'elle est disponible. Rien d'autre ne change |
 
-Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub retarde les tâches lancées à l'heure pile). Le repo étant public, GitHub désactive les tâches planifiées après 60 jours sans activité : prévoir une surveillance de l'âge de `rates.json`.
+Règles de validation :
+
+| Contrôle | Seuil | Si ça échoue |
+|---|---|---|
+| Réponse lisible, base EUR, USD présent | | Réponse rejetée |
+| AED et SAR pour 1 USD | 3,6725 et 3,75, à 1 % près | Réponse rejetée |
+| XOF pour 1 EUR | 655,957 à 0,1 % près | Réponse rejetée |
+| DKK pour 1 EUR | 7,46 à 1 % près | Réponse rejetée |
+| Valeur strictement positive | | Devise en échec |
+| Âge du cours | 4 jours au plus | Devise en échec |
+| Écart avec le dernier cours publié | 20 % au plus | Devise en échec |
+| Nombre de devises en échec | 3 au plus | Réponse rejetée |
+
+- **Devise en échec** : on garde son dernier cours publié, avec sa vraie date. Au-delà de 14 jours, la page affiche « cours indisponible » au lieu d'un chiffre.
+- **Réponse rejetée** : on garde tous les derniers cours publiés.
+- Dans les deux cas le site est déployé, puis le workflow finit en erreur pour prévenir le propriétaire.
+- Le dernier cours publié se lit dans `/data/rates.json` du site en ligne. S'il n'existe pas encore, on saute le contrôle d'écart. Sans cours valide du tout, on ne déploie pas.
+- Une vraie dévaluation peut dépasser 20 % : le lancement manuel du workflow accepte une liste de codes à laisser passer.
+
+Les cours validés sont écrits dans le HTML et publiés dans `/data/rates.json`. La page relit ce fichier au chargement, au cas où le HTML vienne d'un cache plus ancien. Elle affiche la date du cours et précise qu'il est indicatif.
+
+Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub retarde les tâches lancées à l'heure pile). Le repo étant public, GitHub désactive les tâches planifiées après 60 jours sans activité : il faut une surveillance externe de l'âge de `rates.json`.
 
 ## 6. Conversions physiques
 
@@ -170,6 +204,37 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 - L'arrondi se fait à l'affichage uniquement, jamais dans le calcul.
 - La saisie accepte virgule et point, et les chiffres arabes, persans et devanagari.
 - Tests : valeurs de référence pour chaque unité, et aller-retour A → B → A.
+
+### Unités du convertisseur et paires qui ont leur page
+
+Chaque paire a une page dans les deux sens : 30 paires, donc 60 pages.
+
+| Catégorie | Identifiants d'unité | Paires avec page |
+|---|---|---|
+| `length` | `mm` `cm` `m` `km` `in` `ft` `yd` `mi` `nmi` | km-mi, m-ft, cm-in, m-yd, mm-in, km-nmi, cm-ft, ft-in |
+| `area` | `cm2` `m2` `ha` `km2` `in2` `ft2` `yd2` `ac` `mi2` | m2-ft2, ha-ac, km2-mi2, m2-ha |
+| `volume` | `ml` `cl` `l` `m3` `in3` `ft3` `ustsp` `ustbsp` `usfloz` `uscup` `uspt` `usqt` `usgal` `impfloz` `imppt` `impgal` | l-usgal, l-impgal, ml-usfloz, ml-uscup, m3-l |
+| `mass` | `mg` `g` `kg` `t` `oz` `lb` `st` `uston` `impton` | kg-lb, g-oz, kg-st, t-uston |
+| `temperature` | `c` `f` `k` `r` | c-f, c-k, f-k |
+| `speed` | `ms` `kmh` `mph` `kn` `fts` | kmh-mph, kmh-kn, ms-kmh |
+| `pressure` | `pa` `hpa` `kpa` `bar` `atm` `psi` `mmhg` `inhg` | bar-psi, hpa-mmhg, bar-atm |
+| `wind-force` | Beaufort 0 à 12 | Aucune : une seule page, avec la table des seuils en km/h, mph, nœuds et m/s |
+
+### Contenu des pages
+
+| Page | Contenu, dans l'ordre |
+|---|---|
+| Accueil d'une langue | Convertisseur, liens vers les 9 catégories, quelques conversions populaires |
+| Catégorie de mesures | Convertisseur, liens vers les paires, table des unités, courte explication |
+| Paire d'unités | Convertisseur prérempli, résultat pour 1, formule, table de 10 valeurs, exemple, lien vers le sens inverse et 4 conversions proches |
+| Devises | Convertisseur, date des cours, liens vers les 66 devises |
+| Une devise | Convertisseur, table face à 10 devises majeures, pays utilisateurs, liens vers ses paires |
+| Paire de devises | Convertisseur prérempli, cours et cours inverse, date, table de 10 montants, lien vers le sens inverse et 4 paires proches |
+| `about`, `legal`, `privacy` | Texte court |
+
+Le convertisseur calcule pendant la saisie, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
+
+Style : sobre, beaucoup d'espace, une couleur d'accent, clair et sombre selon le système. Pas de logo de l'ancien site.
 
 ## 7. Langues et traductions
 
@@ -183,6 +248,18 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 | Ensuite | ko, he, bn, ur, ta, te, ka, hy, az, eu, gl, kk, uz… |
 
 L'ordre suit l'audience observée sur mataf.net, complétée par quelques grandes langues que ce site ne propose pas forcément. Les vagues 1 à 3 font 48 langues et couvrent toutes celles de l'ancien site. Le coréen n'y était pas ; vu son potentiel, il peut passer devant.
+
+### Variantes choisies
+
+| Code | Variante |
+|---|---|
+| `en` | Anglais américain, avec les unités impériales nommées quand elles diffèrent |
+| `es` | Espagnol neutre, compréhensible en Espagne et en Amérique latine |
+| `pt` | Portugais du Brésil |
+| `sr` | Serbe en alphabet latin (`lang="sr-Latn"`) |
+| `zh-hans`, `zh-hant` | Chinois simplifié, chinois traditionnel de Taïwan |
+
+La langue source des textes est l'anglais. Le français est relu comme les autres langues.
 
 ### Réduire ce qu'il y a à traduire
 
@@ -211,6 +288,8 @@ Deux agents distincts, pour que le relecteur ne valide pas son propre travail.
 3. Il rend un verdict par texte : `approved` ou `changes_requested`, avec la raison et une proposition.
 4. Le traducteur corrige, et on recommence. Après trois allers-retours, le texte est signalé pour arbitrage humain.
 
+Mise en pratique : la session qui exécute le plan lance ces agents elle-même, cinq langues en parallèle au plus. La CI ne traduit rien, elle vérifie. Aucune clé d'API n'est donc nécessaire. L'anglais source passe aussi par un relecteur.
+
 Le verdict est stocké dans `src/i18n/{lang}/review.json`, avec l'empreinte du texte source **et** de la traduction. Si l'un des deux change, la validation tombe.
 
 **La règle qui compte : une langue dont un texte n'est pas validé n'est pas publiée.** `scripts/check-i18n.ts` le contrôle en CI, ainsi que les clés manquantes et les variables oubliées.
@@ -225,7 +304,8 @@ Limite à garder en tête : pour les langues peu dotées (gallois, maltais, irla
 - Un sitemap compressé par langue, réunis dans un index.
 - Du contenu utile sur chaque page : résultat, formule, tableau de valeurs courantes, exemple, liens vers les conversions proches. Sans ça, des milliers de pages quasi identiques risquent d'être ignorées ou pénalisées.
 - Données structurées : fil d'Ariane.
-- Lancement par vagues : on vérifie l'indexation d'une vague avant la suivante.
+- Lancement par vagues. On surveille l'indexation, mais on n'attend pas Search Console pour publier la vague suivante.
+- Tant que le site n'est pas sur `kingconv.com`, toutes les pages sont en `noindex`.
 
 ## 9. Légèreté et qualité
 
@@ -264,7 +344,9 @@ Comment on y arrive :
 
 Déploiement par GitHub Actions (`upload-pages-artifact` puis `deploy-pages`) : rien de généré n'est commité.
 
-Le repo sera **public**, ce qui rend Pages gratuit. Les identifiants de déploiement, comme le token Cloudflare, restent dans les secrets GitHub.
+Avant la bascule du domaine, le site de test est servi sous `https://dauran.github.io/kingconv.com/`, donc dans un sous-dossier. L'adresse et le chemin de base viennent de deux variables (`SITE_URL`, `BASE_PATH`) : aucun lien absolu en dur.
+
+Le repo est **public**, ce qui rend Pages gratuit. Les identifiants de déploiement, comme le token Cloudflare, restent dans les secrets GitHub.
 
 Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans toucher au code.
 
@@ -284,49 +366,56 @@ Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans
 Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suivante avant.
 
 ### Phase 0 : fondations
-- Activer la détection de secrets et la *push protection* de GitHub, ajouter un scan de secrets en CI.
-- Initialiser Bun, Astro, TypeScript, Biome, avec des versions figées. Vérifier qu'`astro check` fonctionne avec la version de TypeScript retenue.
-- CI sur chaque PR : lint, types, tests, build.
-- Déployer une page vide sur GitHub Pages, sans toucher au domaine.
+- Ajouter un scan de secrets en CI. Actions A1 et A2 du propriétaire.
+- Initialiser Bun, Astro, TypeScript, Biome, avec des versions figées. Si `astro check` ne supporte pas la dernière version de TypeScript, prendre la plus récente compatible.
+- CI sur chaque PR : lint, types, tests, build, contrôle du poids (`check-budget`).
+- Déployer une page de test sur GitHub Pages, sans toucher au domaine.
+- Mettre à jour `CLAUDE.md` avec les commandes réelles.
 
 **Terminé quand** : une PR passe la CI et `main` se déploie tout seul.
 
 ### Phase 1 : moteur de conversion et cours
 - Définir les unités avec leurs sources, écrire le moteur et ses tests.
-- Créer la fixture, écrire `fetch-rates` et sa validation.
-- Créer la liste blanche des devises et la liste des paires.
+- Créer la fixture, puis `fetch-rates` avec les sources `fixture`, `xml` et `json`, et sa validation.
+- Créer la liste blanche des devises et la liste des paires (section 5).
+- Ajouter la tâche quotidienne, avec la source `xml`.
 
-**Terminé quand** : chaque unité a une valeur de référence testée, et une réponse corrompue est refusée.
+**Terminé quand** : chaque unité a une valeur de référence testée, chaque règle de validation a un test qui la fait échouer, et la tâche planifiée publie de vrais cours sur le site de test.
 
 ### Phase 2 : le site en anglais et en français
 - Design (mobile d'abord, clair et sombre), convertisseur, toutes les pages.
 - Tests Playwright sur les parcours principaux.
-- Mettre en place le contrôle du poids en CI dès la première page, puis vérifier la section 4 avec les poids réels.
+- Comparer les poids réels à la section 4 et la corriger si besoin.
 
 **Terminé quand** : les 521 pages par langue existent et les objectifs de qualité sont tenus.
 
 ### Phase 3 : chaîne de traduction
 - Créer les agents traducteur et relecteur, le glossaire, les guides de style.
 - Écrire `check-i18n` et le blocage de publication.
-- Tester sur la vague 1, avec quelques erreurs glissées exprès pour vérifier que le relecteur les voit.
+- Tester le relecteur sur une copie jetable de textes, avec au moins cinq erreurs glissées exprès (contresens, registre, terme, typographie, calque de l'anglais).
+- Traduire et relire la vague 1.
 
-**Terminé quand** : la vague 1 est validée et les erreurs volontaires ont été détectées.
+**Terminé quand** : la vague 1 est validée et toutes les erreurs volontaires ont été détectées.
 
 ### Phase 4 : mise en ligne
-- Brancher le domaine sur GitHub Pages et attendre le certificat avant de réactiver le proxy.
-- Poser les règles de cache et la purge.
-- Remplacer la fixture par l'API JSON de mataf.io.
-- Supprimer du DNS les anciens sous-domaines (les 47 langues, `language` et `dev`), en gardant `www`. Ils répondent aujourd'hui une erreur en HTTP 200.
-- Déclarer le domaine et les sitemaps dans Search Console.
-- Surveiller la disponibilité et l'âge des cours.
 
-**Terminé quand** : la vague 1 est servie sur `kingconv.com` et une mise à jour quotidienne est passée sans intervention.
+Demande les actions A3 à A6 du propriétaire. À préparer entièrement avant de les demander.
+
+1. Vérifier que la source des cours n'est pas la fixture.
+2. Relever et sauvegarder hors du repo l'état DNS actuel, pour pouvoir revenir en arrière.
+3. **Après le feu vert du propriétaire (A5)** : déclarer `kingconv.com` dans GitHub Pages, remplacer l'enregistrement de la racine par ceux de GitHub Pages sans proxy, attendre le certificat, activer HTTPS, puis réactiver le proxy en SSL `Full`.
+4. Rediriger `www` vers la racine, passer `SITE_URL` et `BASE_PATH` en production, retirer le `noindex`.
+5. Poser les règles de cache et la purge après déploiement.
+6. Supprimer du DNS les anciens sous-domaines : les 47 langues, `language` et `dev`. Garder `www`, la racine et tout enregistrement qui n'est pas dans cette liste. Cette suppression est validée par le propriétaire.
+7. Mettre en place une surveillance externe de la disponibilité et de l'âge de `rates.json`.
+
+**Terminé quand** : la vague 1 est servie sur `kingconv.com` en HTTPS, les anciens sous-domaines ne répondent plus, et une mise à jour quotidienne est passée sans intervention.
 
 ### Phase 5 : les autres langues
-- Vague 2, puis vague 3, en contrôlant budget et indexation entre les deux.
+- Vague 2, puis vague 3, en contrôlant le poids total entre les deux. Ce travail peut avancer pendant qu'on attend le propriétaire sur la phase 4.
 - Contrôle visuel des langues de droite à gauche et des écritures non latines.
 
-**Terminé quand** : les 48 langues sont publiées et validées.
+**Terminé quand** : les 48 langues sont validées et publiées, hors langues bloquées par un arbitrage humain, listées dans `STATUS.md`.
 
 ### Phase 6 : la suite, selon les données
 Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tailles, historique des cours, mode hors ligne.
@@ -351,8 +440,21 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 | Repo | Public, sous licence propriétaire : visible, mais ni copie ni usage commercial |
 | Publicité | Aucune. Pas de cookie tiers, donc pas de bandeau de consentement |
 | Anciens sous-domaines | Supprimés du DNS à la mise en ligne |
-| Cours | Nouvelle API JSON sur mataf.io, fixture en développement |
+| Cours | Nouvelle API JSON sur mataf.io, flux XML en attendant, fixture en développement |
+| Légèreté | Critère critique, budgets bloquants en CI |
 | Devises | 66, actives uniquement, choisies par audience, plus celles des pays importants |
+
+## 14. Actions réservées au propriétaire
+
+| Action | Quand | Détail |
+|---|---|---|
+| A1 | Phase 0 | Settings → Pages → Source : « GitHub Actions » |
+| A2 | Phase 0 | Settings → Advanced Security : activer Secret scanning et Push protection |
+| A3 | Phase 4 | Nom de l'éditeur, contact et mentions obligatoires pour `/legal/` et `/privacy/`. Ne rien inventer |
+| A4 | Phase 4 | Secret `CLOUDFLARE_API_TOKEN` (droit « Cache Purge » sur la seule zone kingconv.com) et variable `CLOUDFLARE_ZONE_ID`, dans Settings → Secrets and variables → Actions. Jamais dans le chat ni dans un fichier |
+| A5 | Phase 4 | Feu vert explicite avant de modifier le DNS : le domaine est en production |
+| A6 | Phase 4 | Déclarer `kingconv.com` et l'index des sitemaps dans Search Console |
+| A7 | Quand possible | Publier l'API JSON ([contrat](rates-api.md)). Le flux XML suffit pour le lancement |
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Contrat de l'API des cours
 
-Ce que kingconv attend de mataf.io. L'API n'existe pas encore : en développement, on lit une fixture au même format.
+Ce que kingconv attend de mataf.io. L'API n'existe pas encore. En attendant, le flux XML actuel est converti vers ce format, et le développement lit une fixture.
 
 ## Requête
 

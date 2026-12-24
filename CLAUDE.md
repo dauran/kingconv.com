@@ -2,7 +2,7 @@
 
 kingconv.com : convertisseur d'unités et de devises, site statique multilingue, hébergé sur GitHub Pages derrière Cloudflare.
 
-**État : rien n'est encore développé.** Le plan détaillé est dans `docs/PLAN.md`. Lis la section utile avant de coder, et mets à jour ce fichier dès qu'une commande ou un dossier existe vraiment.
+**Commence par `docs/STATUS.md`** (où on en est), puis `docs/PLAN.md` (quoi faire, section 0 pour la méthode). Mets à jour `STATUS.md` dans chaque PR, et ce fichier dès qu'une commande ou un dossier existe vraiment.
 
 ## Stack
 
@@ -36,10 +36,10 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 - Gallon, tonne, once : toujours préciser la variante.
 
 ### Cours des devises
-- Source : une API JSON de mataf.io, à venir. Contrat dans `docs/rates-api.md`. En développement, on utilise une fixture au même format.
+- Source : une API JSON de mataf.io, à venir (contrat dans `docs/rates-api.md`). En attendant, le flux XML en production et une fixture en développement. Jamais de fixture en production.
 - Récupérés au build, jamais appelés depuis le navigateur.
 - 66 devises en circulation, choisies par audience et importance du pays : seule la liste blanche est publiée. Aucune devise historique.
-- Validation en échec : on garde le dernier cours valide et on fait échouer le workflow. On ne publie jamais un cours suspect.
+- Validation en échec : on garde le dernier cours valide avec sa vraie date, on déploie, puis le workflow finit en erreur. On ne publie jamais un cours suspect. Seuils dans `docs/PLAN.md`, section 5.
 
 ### Traductions
 - Aucun texte visible en dur dans un composant.
@@ -71,6 +71,7 @@ Pas de publicité, pas de cookie tiers, pas de script tiers sans accord.
 ## Git
 
 - Commits atomiques : un sujet par commit, et le projet reste fonctionnel à chaque commit.
+- Ne merge une PR que si la CI est verte et que le propriétaire l'a autorisé dans la session.
 - Auteur unique : le propriétaire du projet. Jamais de co-auteur, ni de mention d'un assistant IA dans les commits et les PR.
 - Conventional Commits en anglais : `feat:`, `fix:`, `docs:`, `chore:`, `i18n(fr):`.
 - Jamais d'adresse de serveur ni de contenu de `dist/` dans le repo.
