@@ -38,3 +38,7 @@ Standard Afrikaans as written in South Africa and Namibia.
 ## Beaufort scale
 "Windsterkte", not "windkrag" (wind power). The scale of the South African Weather Service could not be consulted:
 the terms are the usual Afrikaans ones, not confirmed as official. Forces 7 to 9 are matige stormwind, stormwind, sterk stormwind.
+
+## Mascot
+Short, dry, spoken Afrikaans ("Dis", "Nes", "Nou ja"), first person, straight face. "Jy" and "jou" for the reader.
+Puns on optel (lift, add) and koekies are welcome. Tire pressure in bar.
