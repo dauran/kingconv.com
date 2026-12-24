@@ -74,7 +74,7 @@ export const locales: readonly Locale[] = [
     name: '简体中文',
     cldr: 'zh-Hans',
     currency: 'CNY',
-    published: false,
+    published: true,
   },
   {
     code: 'zh-hant',
