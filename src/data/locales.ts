@@ -111,7 +111,7 @@ export const locales: readonly Locale[] = [
   { code: 'mk', tag: 'mk', name: 'Македонски', cldr: 'mk', published: true },
   { code: 'ms', tag: 'ms', name: 'Bahasa Melayu', cldr: 'ms', currency: 'MYR', published: true },
   { code: 'mt', tag: 'mt', name: 'Malti', cldr: 'mt', published: true },
-  { code: 'nb', tag: 'nb', name: 'Norsk bokmål', cldr: 'nb', currency: 'NOK', published: false },
+  { code: 'nb', tag: 'nb', name: 'Norsk bokmål', cldr: 'nb', currency: 'NOK', published: true },
   { code: 'sk', tag: 'sk', name: 'Slovenčina', cldr: 'sk', published: false },
   { code: 'sl', tag: 'sl', name: 'Slovenščina', cldr: 'sl', published: false },
   { code: 'sq', tag: 'sq', name: 'Shqip', cldr: 'sq', published: false },
