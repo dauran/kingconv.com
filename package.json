@@ -13,11 +13,16 @@
     "format": "biome check --write .",
     "typecheck": "astro check --minimumSeverity hint",
     "test": "bun test tests",
+    "serve": "bun scripts/serve.ts",
+    "test:e2e": "playwright test",
+    "check:i18n": "bun scripts/check-i18n.ts",
     "check:budget": "bun scripts/check-budget.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.63.0",
     "@types/bun": "1.4.5",
     "astro": "7.5.3",
     "cldr-core": "49.1.0",

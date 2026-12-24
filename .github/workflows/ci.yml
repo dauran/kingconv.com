@@ -48,6 +48,9 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run test
+      - run: bun run check:i18n
       - run: bun run rates
       - run: bun run build
       - run: bun run check:budget
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
