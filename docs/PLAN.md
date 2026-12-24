@@ -9,7 +9,7 @@ Un convertisseur d'unités et de devises, rapide, 100 % statique, dans un maximu
 
 **Dans la V1**
 - mesures : longueur, superficie, volume, masse, température, vitesse, pression, force du vent (Beaufort) ;
-- devises : 60 devises en circulation, avec un cours mis à jour chaque jour ;
+- devises : 66 devises en circulation, avec un cours mis à jour chaque jour ;
 - 48 langues au lancement complet, publiées par vagues.
 
 **Pas dans la V1** : fuseaux horaires, tailles de vêtements, historique des cours, énergie, données informatiques, consommation de carburant. L'architecture doit permettre de les ajouter sans rien casser.
@@ -102,14 +102,14 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 | Accueil | 1 |
 | Catégories (8 mesures + devises) | 9 |
 | Paires d'unités | 60 |
-| Pages par devise | 60 |
-| Paires de devises (138 paires, deux sens) | 276 |
+| Pages par devise | 66 |
+| Paires de devises (191 paires, deux sens) | 382 |
 | À propos, mentions légales, confidentialité | 3 |
-| **Total** | **409** |
+| **Total** | **521** |
 
-Pour 48 langues : **19 632 pages**, soit environ 290 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
+Pour 48 langues : **25 008 pages**, soit environ 380 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
 
-La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (60 × 59 par langue) est exclu : près de 170 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
+La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 3,1 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
 ## 5. Devises
 
@@ -123,26 +123,28 @@ Le flux XML actuel (`https://www.mataf.io/api/conv/app/v1/iphone`) reste un plan
 
 ### Devises retenues
 
-60 devises **en circulation**. Aucune devise historique.
+66 devises **en circulation**, classées par audience décroissante dans chaque groupe.
 
 | Critère | Devises |
 |---|---|
-| Audience constatée (40) | USD, EUR, IDR, TRY, THB, INR, XOF, RUB, CHF, BAM, IRR, SYP, UAH, MXN, CUP, RSD, VND, COP, SAR, MYR, PKR, NGN, GBP, CAD, CLP, ILS, MZN, HKD, AFN, RON, CNY, BRL, MMK, LAK, KRW, AED, BDT, TWD, MAD, KHR |
-| Pays importants, peu visibles dans l'audience (20) | JPY, AUD, PLN, ARS, SEK, SGD, NOK, PHP, DKK, ZAR, EGP, CZK, PEN, NZD, KZT, DZD, HUF, QAR, IQD, XAF |
+| Les 50 plus recherchées | EUR, USD, TRY, IDR, THB, RUB, IRR, XOF, INR, BAM, COP, CHF, VND, UAH, SAR, MYR, GBP, CLP, UZS, SYP, CNY, BDT, AFN, BRL, PKR, MXN, PEN, RSD, RON, LAK, CUP, AED, CAD, NGN, ILS, TJS, AZN, KZT, TWD, MAD, KGS, UGX, MMK, ARS, PLN, KPW, NOK, MZN, AMD, IQD |
+| Pays importants, hors des 50 premières (16) | AUD, JPY, HUF, KRW, XAF, EGP, SEK, ZAR, HKD, PHP, DZD, SGD, CZK, DKK, QAR, NZD |
 
-- La première ligne vient d'un export Search Console privé, limité à une seule journée. L'ordre du milieu de liste est donc fragile : à recalculer avec un export d'au moins trois mois.
-- La seconde rassemble les devises des grandes économies absentes de la première ligne, plus XAF pour l'Afrique centrale.
-- À ajouter en premier si on élargit : VES (dès que l'API la fournit), TND, KES, GHS, KWD.
+- Source : un export Search Console privé de mataf.net, du 22 octobre au 22 décembre 2026.
+- Le second groupe rassemble les devises des grandes économies, plus XAF pour l'Afrique centrale.
+- Exclus malgré une demande réelle : les devises qui n'ont plus cours (surtout le sucre équatorien, ECS), les métaux précieux et les cryptomonnaies.
+- À ajouter en premier si on élargit : DOP, GHS, BND, GEL, KWD, et VES dès que l'API le fournit.
 - Cinq langues prévues restent sans leur devise locale : islandais (ISK), albanais (ALL), macédonien (MKD), biélorusse (BYN) et swahili (TZS).
+- Pour IRR, SYP, CUP, KPW et MMK, le cours officiel peut être très éloigné du marché réel. La page devra le dire.
 
 La sélection vivra dans `src/data/currencies.ts`, sous forme de **liste blanche ordonnée**. Un code absent de la liste n'apparaît jamais sur le site, même si l'API le renvoie. L'ordre d'affichage pourra varier selon la langue.
 
 ### Paires qui ont leur page
 
-- Toutes les devises face au dollar et à l'euro : 117 paires.
-- 21 paires régionales recherchées, sans dollar ni euro : AFN-TRY, BAM-CHF, BAM-RSD, BDT-INR, HKD-IDR, IDR-INR, IDR-KHR, IDR-MYR, IDR-RUB, IDR-SAR, IDR-TWD, INR-MYR, INR-SAR, IRR-TRY, IRR-UAH, KRW-THB, LAK-THB, MMK-THB, MYR-THB, SYP-TRY, SYP-XOF.
+- Toutes les devises face au dollar et à l'euro : 129 paires.
+- 62 paires régionales recherchées, sans dollar ni euro : IDR-SAR, IRR-TRY, IDR-MYR, LAK-THB, BAM-CHF, SYP-TRY, MYR-THB, IDR-TWD, IRR-UAH, MMK-THB, AFN-TRY, RUB-UZS, CNY-THB, RUB-UAH, BAM-RSD, RUB-TJS, HKD-IDR, AMD-RUB, BDT-INR, THB-VND, IDR-IRR, RUB-XOF, AED-IDR, NOK-THB, KRW-THB, KGS-UZS, RUB-THB, IDR-IQD, TRY-UZS, AZN-RUB, KPW-TRY, IDR-TRY, MZN-ZAR, KZT-RUB, AED-RUB, JPY-THB, INR-SAR, RON-XOF, INR-MYR, IDR-SGD, RUB-TRY, BAM-CAD, CNY-IDR, IQD-TRY, TWD-VND, IDR-RUB, CNY-VND, AFN-IRR, NGN-XOF, HUF-UAH, IDR-SYP, BDT-IRR, HUF-XOF, BAM-NOK, KZT-UZS, RSD-RUB, IDR-KPW, EGP-IDR, THB-TRY, PLN-RUB, BAM-TRY, BRL-CHF.
 
-Soit 138 paires, chacune dans les deux sens. Plusieurs paires régionales reçoivent des visites, alors qu'une liste limitée aux grandes devises les aurait oubliées.
+Soit 191 paires, chacune dans les deux sens. Les paires régionales pèsent lourd : entre devises en circulation, la plus recherchée est IDR-SAR, devant EUR-USD.
 
 **Les chiffres d'audience ne vont jamais dans ce repo**, qui est public : seulement les choix qui en découlent.
 
@@ -174,12 +176,12 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 
 | Vague | Langues |
 |---|---|
-| 1 | en, fr, es, pt, id, tr |
-| 2 | th, ru, sr, hr, vi, uk, ro, bg, de, it, ja, ar |
-| 3 | nl, pl, cs, zh-hans, zh-hant, af, be, ca, cy, da, el, et, fa, fi, fil, ga, hi, hu, is, lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw |
+| 1 | en, fr, es, tr, ru, id |
+| 2 | th, sr, pt, hr, vi, uk, ro, bg, el, it, de, ar |
+| 3 | hu, pl, ja, zh-hans, zh-hant, nl, cs, af, be, ca, cy, da, et, fa, fi, fil, ga, hi, is, lt, lv, mk, ms, mt, nb, sk, sl, sq, sv, sw |
 | Ensuite | ko, he, bn, ur, ta, te, ka, hy, az, eu, gl, kk, uz… |
 
-L'ordre suit l'audience observée, complétée par quelques grandes langues. Les vagues 1 à 3 font 48 langues et couvrent toutes celles de l'ancien site. Le coréen n'y était pas ; vu son potentiel, il peut passer devant.
+L'ordre suit l'audience observée sur mataf.net, complétée par quelques grandes langues que ce site ne propose pas forcément. Les vagues 1 à 3 font 48 langues et couvrent toutes celles de l'ancien site. Le coréen n'y était pas ; vu son potentiel, il peut passer devant.
 
 ### Réduire ce qu'il y a à traduire
 
@@ -279,7 +281,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 - Tests Playwright sur les parcours principaux.
 - Mesurer le poids réel des pages et recalculer la section 4.
 
-**Terminé quand** : les 409 pages par langue existent et les objectifs de qualité sont tenus.
+**Terminé quand** : les 521 pages par langue existent et les objectifs de qualité sont tenus.
 
 ### Phase 3 : chaîne de traduction
 - Créer les agents traducteur et relecteur, le glossaire, les guides de style.
@@ -327,7 +329,7 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 | Publicité | Aucune. Pas de cookie tiers, donc pas de bandeau de consentement |
 | Anciens sous-domaines | Supprimés du DNS à la mise en ligne |
 | Cours | Nouvelle API JSON sur mataf.io, fixture en développement |
-| Devises | 60, actives uniquement, choisies par audience, plus celles des pays importants |
+| Devises | 66, actives uniquement, choisies par audience, plus celles des pays importants |
 
 ## Sources
 
