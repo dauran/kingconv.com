@@ -26,7 +26,7 @@ Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajo
 ### Cours des devises
 - Source : une API JSON de mataf.io, à venir. Contrat dans `docs/rates-api.md`. En développement, on utilise une fixture au même format.
 - Récupérés au build, jamais appelés depuis le navigateur.
-- 60 devises en circulation, choisies par audience et importance du pays : seule la liste blanche est publiée. Aucune devise historique.
+- 66 devises en circulation, choisies par audience et importance du pays : seule la liste blanche est publiée. Aucune devise historique.
 - Validation en échec : on garde le dernier cours valide et on fait échouer le workflow. On ne publie jamais un cours suspect.
 
 ### Traductions
