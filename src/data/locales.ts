@@ -52,7 +52,7 @@ export const locales: readonly Locale[] = [
   { code: 'ro', tag: 'ro', name: 'Română', cldr: 'ro', currency: 'RON', published: true },
   { code: 'bg', tag: 'bg', name: 'Български', cldr: 'bg', published: true },
   { code: 'el', tag: 'el', name: 'Ελληνικά', cldr: 'el', published: false },
-  { code: 'it', tag: 'it', name: 'Italiano', cldr: 'it', published: false },
+  { code: 'it', tag: 'it', name: 'Italiano', cldr: 'it', published: true },
   { code: 'de', tag: 'de', name: 'Deutsch', cldr: 'de', published: false },
   {
     code: 'ar',
