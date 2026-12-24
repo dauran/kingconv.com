@@ -362,6 +362,16 @@ Comme la sortie est un simple dossier `dist/`, on peut changer d'hébergeur sans
 | `/_astro/*` | 1 an, `immutable` : les noms contiennent une empreinte |
 | `/data/rates.json` | 15 minutes |
 | Après déploiement | Purge du cache par API, avec un token limité à cette zone et à cette action |
+| Browser Cache TTL | « Respect Existing Headers » : sinon Cloudflare impose 4 heures aux navigateurs, cours compris |
+| Always Use HTTPS | Activé |
+| Web Analytics (RUM), Rocket Loader, Email Obfuscation, Bot Fight Mode | Désactivés : ils ajoutent un script ou un cookie aux pages, ce que la page de confidentialité exclut |
+| `language` | Redirigé vers `https://kingconv.com/en/` pendant 30 jours après la bascule, puis supprimé |
+
+`language` est la seule redirection depuis l'ancien site. Celui-ci renvoyait la racine vers `www`, puis vers `language`, avec des redirections que les navigateurs gardent 30 jours. Sans cette exception, validée par le propriétaire, les visiteurs récents tomberaient sur une erreur.
+
+L'ordre compte à la bascule : le SSL passe de `Flexible` à `Full` **avant** de réactiver le proxy, et la redirection de `www` n'est créée qu'**après** le changement de DNS. Dans l'autre sens, le site tourne en boucle.
+
+La tâche de déploiement relit les derniers cours publiés sur `https://dauran.github.io/kingconv.com/data/rates.json`. GitHub redirige cette adresse vers le domaine dès qu'il est déclaré dans GitHub Pages, même sans certificat. Tant que le DNS pointe encore vers l'ancien site, la lecture échoue et rien n'est déployé : le DNS doit donc changer avant le premier déploiement en adresse de production.
 
 ## 11. Étapes
 
@@ -412,9 +422,9 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 1. Vérifier que la source des cours n'est pas la fixture.
 2. Relever et sauvegarder hors du repo l'état DNS actuel, pour pouvoir revenir en arrière.
 3. **Après le feu vert du propriétaire (A5)** : déclarer `kingconv.com` dans GitHub Pages, remplacer l'enregistrement de la racine par ceux de GitHub Pages sans proxy, attendre le certificat, activer HTTPS, puis réactiver le proxy en SSL `Full`.
-4. Rediriger `www` vers la racine, passer `SITE_URL` et `BASE_PATH` en production, retirer le `noindex`.
+4. Rediriger `www` vers la racine. `SITE_URL` et `BASE_PATH` passent en production juste avant la bascule, ce qui retire le `noindex`.
 5. Poser les règles de cache et la purge après déploiement.
-6. Supprimer du DNS les anciens sous-domaines : les 47 langues, `language` et `dev`. Garder `www`, la racine et tout enregistrement qui n'est pas dans cette liste. Cette suppression est validée par le propriétaire.
+6. Supprimer du DNS les anciens sous-domaines : les 47 langues et `dev`, puis `language` 30 jours après la bascule. Garder `www`, la racine et tout enregistrement qui n'est pas dans cette liste. Cette suppression est validée par le propriétaire.
 7. Mettre en place une surveillance externe de la disponibilité et de l'âge de `rates.json`.
 
 **Terminé quand** : tout le site est servi sur `kingconv.com` en HTTPS, les anciens sous-domaines ne répondent plus, et une mise à jour quotidienne est passée sans intervention.
