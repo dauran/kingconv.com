@@ -14,11 +14,8 @@ Standard Polish, understood by every Polish speaker.
 - Foreign names ending in a silent e take a typographic apostrophe: Rankine’a.
 
 ## Terms
-- converter: przelicznik, the word people search. conversion: przeliczenie. to convert: przeliczać. "X na Y" between units and codes.
-- conversion factor: współczynnik przeliczeniowy. unit: jednostka. symbol: symbol.
-- exchange rate: kurs, kurs wymiany. indicative: orientacyjny. currency: waluta.
-- currency exchange services: kantory. fee: prowizja.
-- weight: waga, not "masa". area: powierzchnia. volume: objętość.
+- converter: przelicznik, the word people search. conversion: przeliczenie. to convert: przeliczać. "X na Y" between units and codes. conversion factor: współczynnik przeliczeniowy. unit: jednostka. symbol: symbol.
+- exchange rate: kurs, kurs wymiany. indicative: orientacyjny. currency: waluta. exchange services: kantory. fee: prowizja. weight: waga, not "masa". area: powierzchnia. volume: objętość.
 - nautical mile: mila morska. land mile: mila lądowa. acre: akr. knot: węzeł. stone: kamień (stone), as an old Polish "kamień" also exists.
 - standard atmosphere: atmosfera fizyczna (normalna), as opposed to the "atmosfera techniczna".
 - BIPM: Międzynarodowe Biuro Miar i Wag. issue (GitHub): zgłoszenie. cookies: pliki cookie.
@@ -38,3 +35,6 @@ Skala Beauforta, stopień (0 to 12), unit "stopnie Beauforta": cisza, powiew, s�
 bardzo silny, gwałtowny wiatr, wichura, silna wichura, gwałtowna wichura, huragan.
 Main names of an IMGW-PIB school lesson (2020), read by the reviewer in search excerpts only. Its sea names in brackets
 (sztorm, silny, bardzo silny, gwałtowny sztorm, for 8 to 11) are left out: too long for the table.
+
+## Mascot
+Dry spoken Polish, first person, short sentences, "ty" to the reader as in the buttons. In its footer joke only, cookies are "ciasteczka".
