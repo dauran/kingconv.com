@@ -6,7 +6,7 @@ Rédigé le 24 décembre 2026. Rien n'est encore développé.
 ## 0. Comment exécuter ce plan
 
 1. Lire `CLAUDE.md`, puis `docs/STATUS.md` : reprendre à la première phase non cochée.
-2. Avancer dans l'ordre des phases (section 11). L'objectif est atteint quand les **phases 0 à 5** sont terminées. La phase 6 n'en fait pas partie.
+2. Avancer dans l'ordre des phases (section 11). L'objectif est atteint quand les **phases 0 à 4** sont terminées et que le site complet tourne sur `github.io`. La phase 5 (mise en ligne sur `kingconv.com`) attend une demande explicite du propriétaire, la phase 6 est hors objectif.
 3. Une PR par phase au minimum, plus si c'est plus lisible, avec des commits atomiques. Chaque PR met à jour `docs/STATUS.md`.
 4. Ne merger que si la CI est verte **et** si le propriétaire l'a autorisé dans la session. Sinon, laisser la PR ouverte et continuer la suite sur la même branche.
 5. Une phase est terminée quand son critère « Terminé quand » a été **vérifié**, pas supposé. Noter la preuve (commande, mesure) dans la PR.
@@ -230,7 +230,7 @@ Chaque paire a une page dans les deux sens : 30 paires, donc 60 pages.
 | Devises | Convertisseur, date des cours, liens vers les 66 devises |
 | Une devise | Convertisseur, table face à 10 devises majeures, pays utilisateurs, liens vers ses paires |
 | Paire de devises | Convertisseur prérempli, cours et cours inverse, date, table de 10 montants, lien vers le sens inverse et 4 paires proches |
-| `about`, `legal`, `privacy` | Texte court |
+| `about`, `legal`, `privacy` | Texte court. Éditeur : Arnaud Jeulin, site personnel. Hébergeur : GitHub, puis Cloudflare en intermédiaire après la mise en ligne. Contact : issues du repo GitHub, ne pas publier d'adresse mail |
 
 Le convertisseur calcule pendant la saisie, permet d'inverser les deux unités et annonce le résultat aux lecteurs d'écran. Les listes complètes se chargent au premier clic sur un sélecteur. Sans JavaScript, la page affiche le résultat et la table.
 
@@ -397,9 +397,15 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 
 **Terminé quand** : la vague 1 est validée et toutes les erreurs volontaires ont été détectées.
 
-### Phase 4 : mise en ligne
+### Phase 4 : les autres langues
+- Vague 2, puis vague 3, en contrôlant le poids total entre les deux.
+- Contrôle visuel des langues de droite à gauche et des écritures non latines.
 
-Demande les actions A3 à A6 du propriétaire. À préparer entièrement avant de les demander.
+**Terminé quand** : les 48 langues sont validées et publiées sur le site de test, hors langues bloquées par un arbitrage humain, listées dans `STATUS.md`.
+
+### Phase 5 : mise en ligne
+
+**À ne lancer que sur demande du propriétaire.** D'ici là, le site reste sur `https://dauran.github.io/kingconv.com/`, en `noindex`, et on ne touche ni au DNS ni à Cloudflare. Demande les actions A4 à A6.
 
 1. Vérifier que la source des cours n'est pas la fixture.
 2. Relever et sauvegarder hors du repo l'état DNS actuel, pour pouvoir revenir en arrière.
@@ -409,13 +415,7 @@ Demande les actions A3 à A6 du propriétaire. À préparer entièrement avant d
 6. Supprimer du DNS les anciens sous-domaines : les 47 langues, `language` et `dev`. Garder `www`, la racine et tout enregistrement qui n'est pas dans cette liste. Cette suppression est validée par le propriétaire.
 7. Mettre en place une surveillance externe de la disponibilité et de l'âge de `rates.json`.
 
-**Terminé quand** : la vague 1 est servie sur `kingconv.com` en HTTPS, les anciens sous-domaines ne répondent plus, et une mise à jour quotidienne est passée sans intervention.
-
-### Phase 5 : les autres langues
-- Vague 2, puis vague 3, en contrôlant le poids total entre les deux. Ce travail peut avancer pendant qu'on attend le propriétaire sur la phase 4.
-- Contrôle visuel des langues de droite à gauche et des écritures non latines.
-
-**Terminé quand** : les 48 langues sont validées et publiées, hors langues bloquées par un arbitrage humain, listées dans `STATUS.md`.
+**Terminé quand** : tout le site est servi sur `kingconv.com` en HTTPS, les anciens sous-domaines ne répondent plus, et une mise à jour quotidienne est passée sans intervention.
 
 ### Phase 6 : la suite, selon les données
 Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tailles, historique des cours, mode hors ligne.
@@ -439,6 +439,8 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 |---|---|
 | Repo | Public, sous licence propriétaire : visible, mais ni copie ni usage commercial |
 | Publicité | Aucune. Pas de cookie tiers, donc pas de bandeau de consentement |
+| Mise en ligne | Tout le développement reste sur `github.io`. `kingconv.com` vient en dernier, quand tout est terminé |
+| Éditeur | Arnaud Jeulin, site personnel |
 | Anciens sous-domaines | Supprimés du DNS à la mise en ligne |
 | Cours | Nouvelle API JSON sur mataf.io, flux XML en attendant, fixture en développement |
 | Légèreté | Critère critique, budgets bloquants en CI |
@@ -450,10 +452,10 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 |---|---|---|
 | A1 | Phase 0 | Settings → Pages → Source : « GitHub Actions » |
 | A2 | Phase 0 | Settings → Advanced Security : activer Secret scanning et Push protection |
-| A3 | Phase 4 | Nom de l'éditeur, contact et mentions obligatoires pour `/legal/` et `/privacy/`. Ne rien inventer |
-| A4 | Phase 4 | Secret `CLOUDFLARE_API_TOKEN` (droit « Cache Purge » sur la seule zone kingconv.com) et variable `CLOUDFLARE_ZONE_ID`, dans Settings → Secrets and variables → Actions. Jamais dans le chat ni dans un fichier |
-| A5 | Phase 4 | Feu vert explicite avant de modifier le DNS : le domaine est en production |
-| A6 | Phase 4 | Déclarer `kingconv.com` et l'index des sitemaps dans Search Console |
+| A3 | Fait | Éditeur : Arnaud Jeulin, site personnel. Ne rien inventer d'autre (adresse, téléphone, société) |
+| A4 | Phase 5 | Secret `CLOUDFLARE_API_TOKEN` (droit « Cache Purge » sur la seule zone kingconv.com) et variable `CLOUDFLARE_ZONE_ID`, dans Settings → Secrets and variables → Actions. Jamais dans le chat ni dans un fichier |
+| A5 | Phase 5 | Feu vert explicite avant de modifier le DNS : le domaine est en production |
+| A6 | Phase 5 | Déclarer `kingconv.com` et l'index des sitemaps dans Search Console |
 | A7 | Quand possible | Publier l'API JSON ([contrat](rates-api.md)). Le flux XML suffit pour le lancement |
 
 ## Sources
