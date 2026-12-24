@@ -38,3 +38,7 @@ Territories: always "国家和地区", never "国家" alone, as a heading above 
 ## Beaufort scale
 蒲福风级, 0 级 to 12 级: 静风, 软风, 轻风, 微风, 和风, 清劲风, 强风, 疾风, 大风, 烈风, 狂风, 暴风, 飓风.
 Terms used in Chinese meteorology; not checked against GB/T 28591-2012. Variants seen: 无风 (0), 清风 or 劲风 (5), 台风 (12).
+
+## Mascot
+- Says 本王 for itself, in dry everyday speech with set phrases (一举便知, 一亩三分地). It addresses nobody: neither 您 nor 你.
+- Its land is counted in 亩, its tire pressure in bar.
