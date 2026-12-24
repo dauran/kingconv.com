@@ -1,0 +1,650 @@
+{
+  "nav.skip": {
+    "note": "Hidden link shown on keyboard focus: jumps to the main content.",
+    "max": 40
+  },
+  "nav.breadcrumb": {
+    "note": "Read by screen readers only: name of the navigation path at the top of the page.",
+    "max": 40
+  },
+  "nav.home": {
+    "note": "First item of the navigation path.",
+    "max": 20
+  },
+  "nav.language": {
+    "note": "Read by screen readers only: label of the link to the list of languages.",
+    "max": 40
+  },
+  "nav.categories": {
+    "note": "Heading of the list of categories on the home page (length, area, currencies…). In the footer, read by screen readers only.",
+    "max": 40
+  },
+  "conv.label": {
+    "note": "Read by screen readers only: name of the converter form.",
+    "max": 30
+  },
+  "conv.category": {
+    "note": "Label of the drop-down list to choose length, area, currencies…",
+    "max": 30
+  },
+  "conv.value": {
+    "note": "Label of the number field when converting units.",
+    "max": 20
+  },
+  "conv.amount": {
+    "note": "Label of the number field when converting money.",
+    "max": 20
+  },
+  "conv.from": {
+    "note": "Label of the drop-down list of the source unit or currency (\"From: kilometers\").",
+    "max": 20
+  },
+  "conv.to": {
+    "note": "Label of the drop-down list of the target unit or currency (\"To: miles\").",
+    "max": 20
+  },
+  "conv.swap": {
+    "note": "Read by screen readers only: button that swaps the two units or currencies.",
+    "max": 30
+  },
+  "conv.invalid": {
+    "note": "Shown in place of the result when the field is empty or is not a number.",
+    "max": 40
+  },
+  "conv.error": {
+    "note": "Shown when the full list of units or currencies cannot be downloaded.",
+    "max": 110
+  },
+  "home.title": {
+    "note": "Page title in search results. KingConv is the name of the site, never translated.",
+    "max": 65
+  },
+  "home.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "home.h1": {
+    "note": "Main heading of the home page.",
+    "max": 50
+  },
+  "home.popular": {
+    "note": "Heading of a short list of links.",
+    "max": 40
+  },
+  "cat.length.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.length.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.length.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.length.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.length.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.area.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.area.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.area.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.area.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.area.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.volume.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.volume.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.volume.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.volume.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.volume.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.mass.name": {
+    "note": "Name of the category, alone in menus and lists. \"Weight\" in the everyday sense; the units are units of mass.",
+    "max": 30
+  },
+  "cat.mass.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.mass.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.mass.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.mass.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.temperature.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.temperature.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.temperature.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.temperature.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.temperature.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.speed.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.speed.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.speed.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.speed.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.speed.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.pressure.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.pressure.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.pressure.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.pressure.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.pressure.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.wind-force.name": {
+    "note": "Name of the category, alone in menus and lists. Also the heading above the Beaufort table.",
+    "max": 30
+  },
+  "cat.wind-force.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.wind-force.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.wind-force.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.wind-force.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "cat.currency.name": {
+    "note": "Name of the category, alone in menus and lists.",
+    "max": 30
+  },
+  "cat.currency.h1": {
+    "note": "Main heading of the category page, and text of the link to it on the home page.",
+    "max": 50
+  },
+  "cat.currency.title": {
+    "note": "Page title in search results. Keep the units or words people really type.",
+    "max": 65
+  },
+  "cat.currency.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "cat.currency.about": {
+    "note": "Short explanation at the bottom of the category page. Keep every figure, written the way the language writes numbers.",
+    "max": 420
+  },
+  "units.table": {
+    "note": "Heading of the table that lists the units of a category.",
+    "max": 40
+  },
+  "units.unit": {
+    "note": "Table column heading.",
+    "max": 20
+  },
+  "units.symbol": {
+    "note": "Table column heading: km, lb, °C…",
+    "max": 20
+  },
+  "units.pairs": {
+    "note": "Heading of the links to the most common pairs of units.",
+    "max": 40
+  },
+  "temp.freezing": {
+    "note": "Table column heading: temperature at which water freezes (0 °C), in each scale.",
+    "max": 40
+  },
+  "temp.boiling": {
+    "note": "Table column heading: temperature at which water boils (100 °C), in each scale.",
+    "max": 40
+  },
+  "about.heading": {
+    "note": "Heading of the short explanation on a category page.",
+    "max": 40
+  },
+  "pair.title": {
+    "note": "Page title in search results. {a} and {b} are symbols (km, mi). {from} and {to} are plural names in the nominative (kilometers, miles), which must stay separate from the sentence. {arrow} is an arrow.",
+    "max": 45
+  },
+  "pair.description": {
+    "note": "Description in search results. {equation} is \"1 km = 0.6213712 mi\", {a} and {b} are symbols (km, mi).",
+    "max": 130
+  },
+  "pair.formula": {
+    "note": "Section heading, above the conversion formula.",
+    "max": 30
+  },
+  "pair.table": {
+    "note": "Section heading, above a table of 10 common values.",
+    "max": 40
+  },
+  "pair.example": {
+    "note": "Section heading, above a worked calculation.",
+    "max": 30
+  },
+  "pair.related": {
+    "note": "Section heading, above links to the reverse conversion and to similar ones.",
+    "max": 40
+  },
+  "fx.title": {
+    "note": "Page title in search results. {a} and {b} are currency codes (EUR, USD).",
+    "max": 50
+  },
+  "fx.description": {
+    "note": "Description in search results. {equation} is \"1 EUR = 1.06869 USD\", {a} and {b} are currency codes.",
+    "max": 130
+  },
+  "fx.rate": {
+    "note": "Section heading, above \"1 EUR = 1.06869 USD\".",
+    "max": 30
+  },
+  "fx.date": {
+    "note": "Followed by the date of the exchange rate (not of the page), such as \"December 24, 2026\". Keep the punctuation your language uses before a value.",
+    "max": 40
+  },
+  "fx.indicative": {
+    "note": "Note below a rate.",
+    "max": 170
+  },
+  "fx.official": {
+    "note": "Warning on the pages of currencies such as the Iranian rial or the Cuban peso, and on pages that compare one of them with another currency.",
+    "max": 170
+  },
+  "fx.unavailable": {
+    "note": "Shown in place of a number when there is no recent and reliable rate.",
+    "max": 40
+  },
+  "fx.table": {
+    "note": "Section heading, above a table of 10 amounts.",
+    "max": 40
+  },
+  "fx.all": {
+    "note": "Section heading, above links to the 66 currencies.",
+    "max": 40
+  },
+  "fx.code.title": {
+    "note": "Page title in search results. {name} is the name of the currency in the nominative (\"US Dollar\"), {code} its code (USD).",
+    "max": 50
+  },
+  "fx.code.description": {
+    "note": "Description in search results. {code} is a currency code (USD).",
+    "max": 150
+  },
+  "fx.code.majors": {
+    "note": "Section heading, above a table of rates.",
+    "max": 50
+  },
+  "fx.code.countries": {
+    "note": "Section heading, above the list of countries and territories that use the currency.",
+    "max": 40
+  },
+  "fx.code.pairs": {
+    "note": "Section heading, above links to the pairs of this currency.",
+    "max": 50
+  },
+  "wind.force": {
+    "note": "Table column heading: number on the Beaufort scale, from 0 to 12.",
+    "max": 20
+  },
+  "wind.description": {
+    "note": "Table column heading: name of each wind force (calm, gale…).",
+    "max": 30
+  },
+  "wind.0": {
+    "note": "Name of Beaufort force 0. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.1": {
+    "note": "Name of Beaufort force 1. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.2": {
+    "note": "Name of Beaufort force 2. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.3": {
+    "note": "Name of Beaufort force 3. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.4": {
+    "note": "Name of Beaufort force 4. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.5": {
+    "note": "Name of Beaufort force 5. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.6": {
+    "note": "Name of Beaufort force 6. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.7": {
+    "note": "Name of Beaufort force 7. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.8": {
+    "note": "Name of Beaufort force 8. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.9": {
+    "note": "Name of Beaufort force 9. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.10": {
+    "note": "Name of Beaufort force 10. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.11": {
+    "note": "Name of Beaufort force 11. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "wind.12": {
+    "note": "Name of Beaufort force 12. Use the official term of the national weather service.",
+    "max": 40
+  },
+  "unit.ustsp": {
+    "note": "Unit name in a list: US customary teaspoon, 4.93 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.ustbsp": {
+    "note": "Unit name in a list: US customary tablespoon, 14.79 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.usfloz": {
+    "note": "Unit name in a list: US fluid ounce, 29.57 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.uscup": {
+    "note": "Unit name in a list: US customary cup, 236.6 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.uspt": {
+    "note": "Unit name in a list: US liquid pint, 473.2 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.usqt": {
+    "note": "Unit name in a list: US liquid quart, 946.4 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.usgal": {
+    "note": "Unit name in a list: US gallon, 3.785 L. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.impfloz": {
+    "note": "Unit name in a list: Imperial (UK) fluid ounce, 28.41 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.imppt": {
+    "note": "Unit name in a list: Imperial (UK) pint, 568.3 mL. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.impgal": {
+    "note": "Unit name in a list: Imperial (UK) gallon, 4.546 L. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.t": {
+    "note": "Unit name in a list: Metric ton, 1000 kg. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.uston": {
+    "note": "Unit name in a list: US short ton, 2000 lb. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.impton": {
+    "note": "Unit name in a list: UK long ton, 2240 lb. Same grammatical form and letter case as the other unit names of the language (run: bun scripts/review.ts names {lang}). The variant (US, imperial, metric) must be clear.",
+    "max": 45
+  },
+  "unit.r": {
+    "note": "Unit name in a list. Temperature scale that starts at absolute zero, with degrees the size of Fahrenheit degrees. Same grammatical form and letter case as the other unit names (run: bun scripts/review.ts names {lang}).",
+    "max": 45
+  },
+  "unit.fts": {
+    "note": "Unit name in a list: unit of speed, built like the names of m/s and km/h in your language. Same grammatical form and letter case as the other unit names (run: bun scripts/review.ts names {lang}).",
+    "max": 45
+  },
+  "symbol.ustsp": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.ustbsp": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.usfloz": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.uscup": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.uspt": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.usqt": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.usgal": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.impfloz": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.imppt": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.impgal": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.uston": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.impton": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "symbol.fts": {
+    "note": "Symbol of the unit of the same name, used in formulas and tables. Short. Keep the Latin symbol if that is what people use in this language.",
+    "max": 20
+  },
+  "about.name": {
+    "note": "Footer link and navigation path.",
+    "max": 30
+  },
+  "about.title": {
+    "note": "Page title and main heading.",
+    "max": 65
+  },
+  "about.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "about.intro": {
+    "note": "Paragraph.",
+    "max": 200
+  },
+  "about.sources": {
+    "note": "Section heading.",
+    "max": 50
+  },
+  "about.factors": {
+    "note": "Paragraph. BIPM and NIST are acronyms, use the name known in your language if there is one.",
+    "max": 400
+  },
+  "about.rates": {
+    "note": "Paragraph.",
+    "max": 300
+  },
+  "about.names": {
+    "note": "Paragraph.",
+    "max": 250
+  },
+  "about.report": {
+    "note": "Section heading.",
+    "max": 50
+  },
+  "about.report.text": {
+    "note": "Paragraph.",
+    "max": 250
+  },
+  "about.report.link": {
+    "note": "Link. An \"issue\" is a public message on GitHub: many languages keep the word or say \"report\". Also the contact link of the legal notice.",
+    "max": 60
+  },
+  "legal.name": {
+    "note": "Footer link and navigation path.",
+    "max": 30
+  },
+  "legal.title": {
+    "note": "Page title in search results.",
+    "max": 65
+  },
+  "legal.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "legal.publisher": {
+    "note": "Label, followed by the name of the person who publishes the site.",
+    "max": 40
+  },
+  "legal.personal": {
+    "note": "Shown after the name of the publisher: \"Arnaud Jeulin – personal website\".",
+    "max": 40
+  },
+  "legal.hosting": {
+    "note": "Label, followed by the name of the hosting company.",
+    "max": 40
+  },
+  "legal.contact": {
+    "note": "Label, followed by a link.",
+    "max": 40
+  },
+  "legal.accuracy": {
+    "note": "Section heading.",
+    "max": 50
+  },
+  "legal.accuracy.text": {
+    "note": "Paragraph.",
+    "max": 350
+  },
+  "legal.copyright": {
+    "note": "Section heading.",
+    "max": 50
+  },
+  "legal.copyright.text": {
+    "note": "Paragraph.",
+    "max": 300
+  },
+  "privacy.name": {
+    "note": "Footer link and navigation path.",
+    "max": 30
+  },
+  "privacy.title": {
+    "note": "Page title in search results.",
+    "max": 65
+  },
+  "privacy.description": {
+    "note": "Description in search results.",
+    "max": 160
+  },
+  "privacy.cookies": {
+    "note": "Paragraph.",
+    "max": 250
+  },
+  "privacy.input": {
+    "note": "Paragraph.",
+    "max": 200
+  },
+  "privacy.hosting": {
+    "note": "Paragraph.",
+    "max": 250
+  },
+  "privacy.hosting.link": {
+    "note": "Link to the privacy policy of GitHub.",
+    "max": 60
+  }
+}
