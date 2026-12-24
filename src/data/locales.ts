@@ -84,7 +84,7 @@ export const locales: readonly Locale[] = [
     currency: 'TWD',
     published: true,
   },
-  { code: 'nl', tag: 'nl', name: 'Nederlands', cldr: 'nl', published: false },
+  { code: 'nl', tag: 'nl', name: 'Nederlands', cldr: 'nl', published: true },
   { code: 'cs', tag: 'cs', name: 'Čeština', cldr: 'cs', currency: 'CZK', published: false },
   { code: 'af', tag: 'af', name: 'Afrikaans', cldr: 'af', currency: 'ZAR', published: false },
   { code: 'be', tag: 'be', name: 'Беларуская', cldr: 'be', published: false },
