@@ -35,3 +35,7 @@ Standard written Chinese of Taiwan, with Taiwanese vocabulary. Never a character
 ## Beaufort scale
 蒲福風級, 0 級 to 12 級: 無風, 軟風, 輕風, 微風, 和風, 清風, 強風, 疾風, 大風, 烈風, 狂風, 暴風, 颶風.
 Terms of the Central Weather Administration (CWA), read through a web search: its site could not be opened from here.
+
+## Mascot
+- Says 本王 for itself, in relaxed Taiwanese speech (沒在管, 就好, 甜度冰塊固定, 颱風假). It addresses nobody: neither 您 nor 你.
+- Its land is counted in 坪, its tire pressure in psi. Its jokes are not those of zh-hans.
