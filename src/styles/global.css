@@ -239,11 +239,18 @@ output b {
   border-radius: 0.5rem;
 }
 
+/* A shadow on the side where the table goes on. The page color hides it at the end. */
 .scroll {
   overflow-x: auto;
+  background:
+    linear-gradient(90deg, var(--paper) 1rem, #0000) local left / 2rem 100%,
+    linear-gradient(-90deg, var(--paper) 1rem, #0000) local right / 2rem 100%,
+    linear-gradient(90deg, var(--line), #0000) left / 1rem 100%,
+    linear-gradient(-90deg, var(--line), #0000) right / 1rem 100%;
+  background-repeat: no-repeat;
 }
 
-.scroll td {
+.scroll td:not(:nth-child(2)) {
   white-space: nowrap;
 }
 
