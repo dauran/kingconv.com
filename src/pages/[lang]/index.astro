@@ -44,7 +44,7 @@ const pairs = Object.fromEntries([
   <Links
     title={t('home.popular')}
     links={[
-      ...money.map(([from, to]) => ({ href: link(`currency/${from}-${to}/`), text: `${from} ${arrow} ${to}` })),
+      ...money.map(([from, to]) => ({ href: link(`currency/${from}-${to}/`), text: `${from} → ${to}` })),
       ...measures.map(([category, from, to]) => ({
         href: link(`${category}/${from}-${to}/`),
         text: `${Unit(from)} ${arrow} ${unit(to)}`,

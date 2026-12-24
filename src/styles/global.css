@@ -139,6 +139,12 @@ form::before {
   scale: -1 1;
 }
 
+/* "1 EUR = 1.07 USD" keeps its order in a page written from right to left. */
+[dir="rtl"] :is(.formula, .pair *, output, output *, input) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
 label {
   display: grid;
   gap: 0.25rem;

@@ -12,7 +12,7 @@ export interface PageContext {
   path: string;
   t: Translate;
   style: NumberStyle;
-  /** "→", or "←" when the language is written from right to left. */
+  /** Between two names: "→", or "←" from right to left. Currency codes always take "→". */
   arrow: string;
   /** Relative link to another page of the same language. */
   link: (path: string) => string;

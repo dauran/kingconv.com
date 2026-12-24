@@ -25,10 +25,9 @@ describe('number display', () => {
     for (const { tag, format = tag } of locales) {
       const intl = new Intl.NumberFormat(format, { maximumFractionDigits: 3 });
       const style = unpackStyle(packStyle(numberStyle(format)));
-      const plain = (text: string): string => text.replace(/[\u200e\u200f\u061c]/g, '');
       for (const value of values) {
-        expect(`${tag} ${formatNumber(value, style, 3)}`).toBe(
-          `${tag} ${plain(intl.format(value))}`,
+        expect(`${tag} ${formatNumber(value, style, 3).replace('\u200f', '')}`).toBe(
+          `${tag} ${intl.format(value)}`,
         );
       }
     }
