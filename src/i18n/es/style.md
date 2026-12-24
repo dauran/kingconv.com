@@ -37,3 +37,7 @@ Neutral Spanish, understood in Spain and in Latin America. Prefer the word that 
 ## Beaufort scale
 Sea terms of AEMET: calma, ventolina, flojito, flojo, bonancible, fresquito, fresco, frescachón,
 temporal, temporal fuerte, temporal duro, temporal muy duro, temporal huracanado.
+
+## Mascot
+Plain spoken Spanish, "tú", dry tone: "Total, tampoco tenía planes". Banana, not "plátano": understood everywhere.
+Tire pressure in psi, as at the pump in Latin America. "El cambio" plays on exchange and small change.
