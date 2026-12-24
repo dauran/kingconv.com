@@ -9,6 +9,18 @@ kingconv.com : convertisseur d'unités et de devises, site statique multilingue,
 Bun (runtime, paquets, tests), Astro en sortie statique, TypeScript strict, CSS natif, Biome, Playwright.
 Pas de framework JS côté client, pas de npm, yarn ou pnpm. Demande avant d'ajouter une dépendance de production.
 
+## Priorité : des pages légères
+
+**C'est un point critique du projet.** Avant d'ajouter quoi que ce soit à une page, demande-toi si l'utilisateur en a besoin, et mesure l'effet sur le poids.
+
+- HTML : 12 Ko maximum par page, non compressé.
+- Première visite, tout compris : 25 Ko compressés maximum.
+- JavaScript : 5 Ko compressés maximum. La page reste lisible sans lui.
+- CSS : 4 Ko compressés maximum, une seule feuille partagée.
+- Polices système uniquement. Pas d'image matricielle, pas de librairie d'icônes, pas de drapeaux.
+- Rien de répété sur chaque page si ça peut être partagé ou chargé à la demande.
+- La CI bloque tout dépassement. On allège la page, on ne relève pas le seuil sans accord.
+
 ## Règles
 
 ### URL

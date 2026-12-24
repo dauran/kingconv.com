@@ -15,6 +15,7 @@ Un convertisseur d'unités et de devises, rapide, 100 % statique, dans un maximu
 **Pas dans la V1** : fuseaux horaires, tailles de vêtements, historique des cours, énergie, données informatiques, consommation de carburant. L'architecture doit permettre de les ajouter sans rien casser.
 
 **Décisions prises**
+- des pages les plus légères possible : c'est un critère de choix, pas une finition ;
 - un seul domaine, sans sous-domaine : `https://kingconv.com/{lang}/…` ;
 - des URL en anglais dans toutes les langues ;
 - aucune correspondance avec les URL de l'ancien site.
@@ -107,9 +108,9 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 | À propos, mentions légales, confidentialité | 3 |
 | **Total** | **521** |
 
-Pour 48 langues : **25 008 pages**, soit environ 380 Mo à 15 Ko par page (hypothèse à mesurer en phase 2).
+Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
-La CI alerte à 500 Mo et bloque à 700 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 3,1 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
+La CI alerte à 400 Mo et bloque à 600 Mo. Générer toutes les paires possibles (66 × 65 par langue) est exclu : près de 206 000 pages, soit environ 2,5 Go, au-delà de la limite. Le convertisseur, lui, accepte n'importe quelle combinaison ; seules les pages dédiées sont limitées. On en ajoutera selon les données de Search Console.
 
 ## 5. Devises
 
@@ -219,18 +220,39 @@ Limite à garder en tête : pour les langues peu dotées (gallois, maltais, irla
 ## 8. SEO
 
 - Un titre, une description et un H1 propres à chaque page.
-- `canonical` vers soi-même, `hreflang` réciproques entre langues **publiées**, et `x-default` vers `/`.
-- Un sitemap par langue, réunis dans un index. Les `hreflang` restent dans le HTML, pas en double dans le sitemap.
+- `canonical` vers soi-même.
+- Les `hreflang` vont **dans les sitemaps, pas dans le HTML** : réciproques entre langues publiées, avec `x-default` vers `/`. Dans la page, 48 liens ajouteraient environ 4,5 Ko à chaque fois.
+- Un sitemap compressé par langue, réunis dans un index.
 - Du contenu utile sur chaque page : résultat, formule, tableau de valeurs courantes, exemple, liens vers les conversions proches. Sans ça, des milliers de pages quasi identiques risquent d'être ignorées ou pénalisées.
 - Données structurées : fil d'Ariane.
 - Lancement par vagues : on vérifie l'indexation d'une vague avant la suivante.
 
-## 9. Qualité
+## 9. Légèreté et qualité
+
+### Budget de poids
+
+Point critique du projet. La CI mesure chaque page générée et bloque tout dépassement.
+
+| Élément | Maximum |
+|---|---|
+| HTML d'une page, non compressé | 12 Ko |
+| Première visite, tout compris, compressé | 25 Ko |
+| JavaScript, compressé | 5 Ko |
+| CSS, compressé | 4 Ko |
+| Polices téléchargées, images matricielles, scripts tiers | 0 |
+
+Comment on y arrive :
+- polices système, icônes en SVG seulement si elles sont indispensables ;
+- une feuille CSS et un script partagés, mis en cache un an ;
+- les listes complètes (66 devises, 48 langues) ne sont pas écrites dans chaque page : elles sont chargées à la demande depuis un fichier partagé ;
+- `hreflang` dans les sitemaps ;
+- des tableaux courts, avec les valeurs utiles seulement.
+
+### Autres objectifs
 
 | Sujet | Objectif |
 |---|---|
-| JavaScript par page | moins de 15 Ko compressé |
-| LCP sur mobile | moins de 1,5 s |
+| LCP sur mobile | moins de 1 s |
 | Lighthouse | 95 ou plus partout |
 | Accessibilité | WCAG 2.2 AA, clavier et lecteur d'écran |
 | Sans JavaScript | tableaux et formules restent lisibles |
@@ -279,7 +301,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 ### Phase 2 : le site en anglais et en français
 - Design (mobile d'abord, clair et sombre), convertisseur, toutes les pages.
 - Tests Playwright sur les parcours principaux.
-- Mesurer le poids réel des pages et recalculer la section 4.
+- Mettre en place le contrôle du poids en CI dès la première page, puis vérifier la section 4 avec les poids réels.
 
 **Terminé quand** : les 521 pages par langue existent et les objectifs de qualité sont tenus.
 
@@ -313,6 +335,7 @@ Plus de paires, plus de langues, énergie, données, consommation, fuseaux, tail
 
 | Risque | Parade |
 |---|---|
+| Pages qui s'alourdissent avec le temps | Budget par page bloquant en CI |
 | Limite de 1 Go atteinte | Budget en CI, liste de paires choisie |
 | Pages jugées trop semblables par Google | Contenu utile par page, lancement par vagues |
 | API en panne ou données fausses | Validation, dernier cours valide conservé, alerte |
