@@ -13,7 +13,7 @@ Ce fichier existe pour qu'on n'ait plus besoin de rouvrir le legacy (1,3 Go, 14 
 | Formules | Seules les formules de température sont dans le code | Utiles comme jeu de comparaison, pas plus |
 | Traductions | 987 clés dans la plupart des langues, dont beaucoup sur le forex, hors sujet ici | **Ne pas réutiliser**, voir plus bas |
 | Textes devises | Une cinquantaine de fiches, presque toutes en français, datées (« billets », « pièces ») | Matière première possible, à vérifier et réécrire |
-| `ads.txt` | Un éditeur AdSense est déclaré | À reprendre seulement si on remet de la pub |
+| `ads.txt` | Un éditeur AdSense est déclaré | Rien à reprendre : pas de publicité sur le nouveau site |
 
 ## Pourquoi on jette les traductions
 
@@ -31,7 +31,7 @@ C'est de la traduction automatique mot à mot, jamais relue. Exemples relevés :
 | Devises : accueil, page par devise, page par paire | Oui, V1 |
 | Distance, superficie, volume, masse, température, vitesse, pression | Oui, V1 |
 | Force du vent (Beaufort) | Oui, V1 |
-| Anciennes devises (franc, mark…) | Après la V1, avec les taux de conversion officiels |
+| Anciennes devises (franc, mark…) | Non, devises en circulation uniquement |
 | Fuseaux horaires (monde, pays, ville) | Hors périmètre, à rediscuter |
 | Tailles de vêtements et chaussures | Hors périmètre, à rediscuter. `tailles chaussures.xlsx` contient une table exploitable |
 | Fiches pays, actualités, widgets, audio/vidéo, « Liliane », « Rinehart », « dodo » | Non |
