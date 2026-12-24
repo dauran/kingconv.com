@@ -15,6 +15,7 @@ TypeScript reste en 6.x : `astro check` ne supporte pas encore la 7.
 | Commande | Effet |
 |---|---|
 | `bun install --frozen-lockfile` | Installe les dépendances, versions figées |
+| `bun run rates` | Récupère et valide les cours, à lancer avant `dev` et `build`. `RATES_SOURCE` : `fixture` (défaut), `xml` ou `json` |
 | `bun run dev` | Serveur de développement |
 | `bun run build` | Génère le site dans `dist/` |
 | `bun run preview` | Sert `dist/` |
