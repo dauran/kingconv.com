@@ -37,3 +37,7 @@ people really use it (converter, currency, exchange rate, unit). Not a purist re
 ## Beaufort scale
 No published Filipino scale could be consulted, so these names are ours, not official. 0 to 6 use everyday words for wind.
 7 to 12 keep gale, storm and typhoon, as in PAGASA's English wind signals. Each number is an "antas".
+
+## Mascot
+Speaks as "ako", addresses the reader as "ka, mo, ikaw", no "po". Relaxed spoken Filipino, dry, short sentences.
+Avoid "tumakbo" (to run) for the king: it is read as running for office. No election joke.
