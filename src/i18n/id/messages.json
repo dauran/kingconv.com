@@ -167,6 +167,7 @@
   "symbol.kmh": "km/jam",
   "symbol.mph": "mph",
   "currency.QAR": "Riyal Qatar",
+  "symbol.minkm": "menit/km",
   "conv.copy": "Salin",
   "conv.copied": "Disalin",
   "units.all": "Satu nilai, semua satuan sekaligus.",

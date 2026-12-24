@@ -1,11 +1,18 @@
 import { zeroDecimals } from '../../data/zero-decimals';
-import { formatMeasure, formatMoney, formatNumber, type NumberStyle } from '../number';
+import { formatMeasure, formatMoney, formatNumber, formatPace, type NumberStyle } from '../number';
 import { crossRate } from '../rates/age';
 import type { Rates } from '../rates/types';
 import { forceToSpeed, isWindUnit, speedToForce } from './beaufort';
 import { convertUnits } from './units';
 
 export const decimalsOf = (currency: string): number => (zeroDecimals.has(currency) ? 0 : 2);
+
+/** A pace is written in minutes and seconds, and typed with a colon. */
+export const isPace = (unit: string): boolean => unit === 'minkm';
+
+/** Text of a measure, without its unit. */
+export const measureText = (value: number, unit: string, style: NumberStyle): string =>
+  (isPace(unit) ? formatPace : formatMeasure)(value, style);
 
 export interface Request {
   category: string;
@@ -41,11 +48,13 @@ export function resultText(
     from === to
       ? value
       : convertUnits(category === 'wind-force' ? 'speed' : category, value, from, to);
-  return result === undefined ? undefined : formatMeasure(result, style);
+  return result === undefined ? undefined : measureText(result, to, style);
 }
 
 /** Text of the value to convert, as understood by the converter. */
 export const sourceText = ({ category, value, from }: Request, style: NumberStyle): string =>
   category === 'currency' && !Number.isInteger(value)
     ? formatMoney(value, decimalsOf(from), style)
-    : formatNumber(value, style, 12);
+    : isPace(from)
+      ? formatPace(value, style)
+      : formatNumber(value, style, 12);

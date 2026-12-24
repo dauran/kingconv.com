@@ -97,8 +97,18 @@ function formatSignificant(
   return formatNumber(value, style, decimals, keepZeros ? least : 0);
 }
 
+/** Standing still is an infinite pace: the only way to get a result that is not finite. */
 export const formatMeasure = (value: number, style: NumberStyle): string =>
-  formatSignificant(value, style, 7, 2, false);
+  Math.abs(value) === Number.POSITIVE_INFINITY ? '∞' : formatSignificant(value, style, 7, 2, false);
+
+/** Minutes and seconds, as runners write a pace: 5.5 gives "5:30". */
+export function formatPace(value: number, style: NumberStyle): string {
+  const seconds = round(Math.abs(value) * 60, 0);
+  // Less than a second, or too long to mean anything.
+  if (!(seconds > 0 && seconds < 1e12)) return formatMeasure(value, style);
+  const rest = localDigits(String(seconds % 60).padStart(2, '0'), style.zero);
+  return `${value < 0 ? style.minus : ''}${formatNumber(Math.floor(seconds / 60), style, 0)}:${rest}`;
+}
 
 /** `decimals`: minor unit of the currency. Small amounts get more digits, to stay useful. */
 export const formatMoney = (value: number, decimals: number, style: NumberStyle): string =>
@@ -113,7 +123,8 @@ const ZEROS = [0x660, 0x6f0, 0x966, 0xe50];
 
 /**
  * Reads what people type: comma or point, with or without spaces or thousands separators, in
- * several sets of digits. Gives undefined if it is not a number.
+ * several sets of digits. "5:30" is 5.5, whatever the unit: the value stays when the units are
+ * swapped. Gives undefined if it is not a number.
  */
 export function parseNumber(text: string, style: NumberStyle): number | undefined {
   let clean = text
@@ -124,6 +135,12 @@ export function parseNumber(text: string, style: NumberStyle): number | undefine
     .replace(/[\s'’٬\u200e\u200f\u061c]/g, '')
     .replace(/٫/g, '.')
     .replace(/^[−‐–]/, '-');
+
+  const [, minutes, seconds] = /^(\d.*):([0-5]\d)$/.exec(clean) ?? [];
+  if (minutes) {
+    const whole = parseNumber(minutes, style) ?? Number.NaN;
+    return Number.isInteger(whole) ? whole + Number(seconds) / 60 : undefined;
+  }
 
   const separators = clean.replace(/[^.,]/g, '');
   const last = separators.at(-1);

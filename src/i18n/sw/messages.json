@@ -218,6 +218,8 @@
   "currency.NOK": "Krone ya Norway",
   "currency.CZK": "Koruna ya Chechia",
   "currency.DKK": "Krone ya Denmaki",
+  "unit.minkm": "dakika kwa kilomita",
+  "symbol.minkm": "min/km",
   "conv.copy": "Nakili",
   "conv.copied": "Imenakiliwa",
   "units.all": "Thamani moja, vipimo vyote kwa pamoja.",

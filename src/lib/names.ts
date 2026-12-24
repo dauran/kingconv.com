@@ -55,11 +55,17 @@ const CLDR_UNITS: Readonly<Record<string, string>> = {
   inhg: 'pressure-inch-ofhg',
 };
 
+/** Units CLDR does not have, but whose two halves it knows how to put together. */
+const CLDR_RATIOS: Readonly<Record<string, readonly [unit: string, per: string]>> = {
+  minkm: ['duration-minute', 'length-kilometer'],
+};
+
 /** Symbols that are the same in every language, whatever CLDR says. */
 const FIXED_SYMBOLS: Readonly<Record<string, string>> = { r: '°R', psi: 'psi', bft: 'Bft' };
 
 interface CldrUnit {
   displayName?: string;
+  perUnitPattern?: string;
   'unitPattern-count-other'?: string;
 }
 interface CldrUnits {
@@ -84,15 +90,29 @@ function readCldr<T>(path: string, ...branch: string[]): T {
 const cldrUnits = ({ cldr }: Locale): CldrUnits =>
   readCldr(`cldr-units-full/main/${cldr}/units.json`, 'main', cldr, 'units');
 
-/** Name of a unit according to CLDR, usually plural and in the nominative. */
-export const cldrUnitName = (locale: Locale, unit: string): string | undefined =>
-  cldrUnits(locale).long[CLDR_UNITS[unit] ?? '']?.displayName;
+const nameIn = (names: Record<string, CldrUnit>, id = ''): string | undefined =>
+  names[id]?.displayName;
 
-export const cldrUnitSymbol = (locale: Locale, unit: string): string | undefined =>
-  FIXED_SYMBOLS[unit] ??
-  cldrUnits(locale)
-    .short[CLDR_UNITS[unit] ?? '']?.['unitPattern-count-other']?.replace('{0}', '')
-    .trim();
+const symbolIn = (names: Record<string, CldrUnit>, id = ''): string | undefined =>
+  names[id]?.['unitPattern-count-other']?.replace('{0}', '').trim();
+
+/** Name of a unit according to CLDR, usually plural and in the nominative. */
+export function cldrUnitName(locale: Locale, unit: string): string | undefined {
+  const { long } = cldrUnits(locale);
+  const [id = CLDR_UNITS[unit], per = ''] = CLDR_RATIOS[unit] ?? [];
+  const name = nameIn(long, id);
+  return per ? name && long[per]?.perUnitPattern?.replace('{0}', name) : name;
+}
+
+export function cldrUnitSymbol(locale: Locale, unit: string): string | undefined {
+  const { short } = cldrUnits(locale);
+  const [id = CLDR_UNITS[unit], per = ''] = CLDR_RATIOS[unit] ?? [];
+  const symbol = FIXED_SYMBOLS[unit] ?? symbolIn(short, id);
+  // The point of an abbreviation goes before a slash: "min/km".
+  return per
+    ? symbol && short[per]?.perUnitPattern?.replace('{0}', symbol.replace(/\.$/, ''))
+    : symbol;
+}
 
 export const cldrCurrencyName = ({ cldr }: Locale, code: string): string | undefined =>
   readCldr<Record<string, { displayName?: string }>>(

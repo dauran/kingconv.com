@@ -21,6 +21,8 @@ export const DEFAULT_EXAMPLE = 25;
 const roadSpeeds = [10, 20, 30, 50, 70, 80, 100, 110, 130, 200];
 const milesPerHour = [10, 20, 25, 30, 40, 50, 60, 70, 80, 100];
 const knots = [5, 10, 15, 20, 25, 30, 35, 50, 64, 100];
+const runningSpeeds = [5, 6, 8, 9, 10, 11, 12, 14, 16, 20];
+const paces = [3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10];
 
 const celsius = [-40, -18, 0, 10, 20, 25, 30, 37, 40, 100];
 const fahrenheit = [-40, 0, 32, 50, 68, 77, 86, 98.6, 104, 212];
@@ -90,6 +92,7 @@ export const categoryPages: Readonly<Record<string, CategoryPages>> = {
       { from: 'kmh', to: 'mph', values: [roadSpeeds, milesPerHour], example: [90, 65] },
       { from: 'kmh', to: 'kn', values: [roadSpeeds, knots], example: [90, 12] },
       { from: 'ms', to: 'kmh', values: [DEFAULT_VALUES, roadSpeeds], example: [15, 90] },
+      { from: 'kmh', to: 'minkm', values: [runningSpeeds, paces], example: [8, 7.5] },
     ],
   },
   pressure: {
@@ -146,6 +149,12 @@ export const directedPairs: readonly DirectedPair[] = Object.entries(categoryPag
       },
     ]),
 );
+
+/** Values offered as buttons. Everyone walks at 5 km/h: speeds always start low enough. */
+export const quickValues = ({ category, values }: DirectedPair): readonly number[] => {
+  const first = values.slice(0, 7);
+  return category === 'speed' && !values.includes(5) ? [5, ...first] : first;
+};
 
 /** Every category page, in display order. */
 export const categories: readonly string[] = [

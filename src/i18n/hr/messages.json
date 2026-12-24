@@ -172,6 +172,7 @@
   "symbol.mmhg": "mmHg",
   "currency.PLN": "poljski zlot",
   "currency.QAR": "katarski rijal",
+  "unit.minkm": "minute po kilometru",
   "conv.copy": "Kopiraj",
   "conv.copied": "Kopirano",
   "units.all": "Jedna vrijednost, sve jedinice odjednom.",

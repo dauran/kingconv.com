@@ -2,11 +2,17 @@
 import Converter from '../../../components/Converter.astro';
 import Links from '../../../components/Links.astro';
 import Ruler from '../../../components/Ruler.astro';
-import { type DirectedPair, directedPairs } from '../../../data/units/pages';
+import { type DirectedPair, directedPairs, quickValues } from '../../../data/units/pages';
 import Base from '../../../layouts/Base.astro';
-import { linearFormula, mentalRule, temperatureFormula } from '../../../lib/convert/formula';
+import { isPace, measureText } from '../../../lib/convert';
+import {
+  inverseFormula,
+  linearFormula,
+  mentalRule,
+  temperatureFormula,
+} from '../../../lib/convert/formula';
 import { convertUnits } from '../../../lib/convert/units';
-import { formatNumber, round } from '../../../lib/number';
+import { formatNumber, formatPace, round } from '../../../lib/number';
 import { forEachLocale, pageContext } from '../../../lib/page';
 import { relatedPairs } from '../../../lib/related';
 
@@ -30,6 +36,10 @@ const back = directedPairs.find((other) => other.from === to && other.to === fro
 const a = symbol(from);
 const b = symbol(to);
 const exactNumber = (value: number): string => formatNumber(value, style, 15);
+const source = (value: number, id = from): string =>
+  isPace(id) ? formatPace(value, style) : exactNumber(value);
+const result = (value: number, a = from, b = to): string =>
+  measureText(compute(value, a, b), b, style);
 /** "=" when the number shown is the exact result, "≈" when it is rounded. */
 const equals = (value: number, factorIsExact = true): string => {
   const result = compute(value);
@@ -40,9 +50,15 @@ const equals = (value: number, factorIsExact = true): string => {
 
 const formulas: string[] = [];
 let worked: string;
+const inverse = inverseFormula(category, from, to);
 if (category === 'temperature') {
   formulas.push(`${b} = ${temperatureFormula(from, to, a, style)}`);
   worked = `${temperatureFormula(from, to, exactNumber(example), style)} ${equals(example)} ${number(compute(example))}`;
+} else if (inverse !== undefined) {
+  formulas.push(`${b} = ${exactNumber(inverse)} ÷ ${a}`);
+  // The division works on decimal minutes, the pace is then written in minutes and seconds.
+  const minutes = isPace(to) ? ` = ${result(example)}` : '';
+  worked = `${exactNumber(inverse)} ÷ ${exactNumber(example)} ${equals(example)} ${number(compute(example))}${minutes}`;
 } else {
   const { steps } = linearFormula(category, from, to);
   for (const { operator, factor, exact } of steps) {
@@ -52,7 +68,8 @@ if (category === 'temperature') {
   if (!step) throw new Error(`no formula from ${from} to ${to}`);
   worked = `${exactNumber(example)} ${step.operator} ${exactNumber(step.factor)} ${equals(example, step.exact)} ${number(compute(example))}`;
 }
-const mental = category === 'temperature' ? undefined : mentalRule(category, from, to);
+const isProportional = category !== 'temperature' && inverse === undefined;
+const mental = isProportional ? mentalRule(category, from, to) : undefined;
 const rule =
   mental &&
   a +
@@ -62,7 +79,9 @@ const pairLink = (target: { category: string; from: string; to: string }) => ({
   href: link(`${target.category}/${target.from}-${target.to}/`),
   text: `${Unit(target.from)} ${arrow} ${unit(target.to)}`,
 });
-const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
+// 1 km/h is no pace to run at: a common value says more when nothing is proportional.
+const start = inverse === undefined ? 1 : example;
+const equation = `${source(start)} ${a} = ${result(start)} ${b}`;
 ---
 
 <Base
@@ -75,7 +94,7 @@ const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
   trail={[[t(`cat.${category}.name`), `${category}/`]]}
   name={`${a} ${arrow} ${b}`}
 >
-  <Converter slot="hero" page={page} category={category} from={from} to={to} quick={values.slice(0, 7)} />
+  <Converter slot="hero" page={page} category={category} from={from} to={to} value={start} quick={quickValues(pair)} />
   <section class="tint cols">
     <div>
       <h2>{t('pair.table')}</h2>
@@ -84,7 +103,7 @@ const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
         <tbody>
           {values.map((value, row) => {
             const other = back[row] ?? value;
-            return <tr><td>{exactNumber(value)}</td><td>{number(compute(value))}</td><td>{exactNumber(other)}</td><td>{number(compute(other, to, from))}</td></tr>;
+            return <tr><td>{source(value)}</td><td>{result(value)}</td><td>{source(other, to)}</td><td>{result(other, to, from)}</td></tr>;
           })}
         </tbody>
       </table>
@@ -103,10 +122,10 @@ const equation = `${exactNumber(1)} ${a} = ${number(compute(1))} ${b}`;
       )}
       <div>
         <h2>{t('pair.example')}</h2>
-        <p>{exactNumber(example)} {a} {arrow} {worked} {b}</p>
+        <p>{source(example)} {a} {arrow} {worked} {b}</p>
       </div>
     </div>
-    {category !== 'temperature' && <Ruler page={page} category={category} from={from} to={to} />}
+    {isProportional && <Ruler page={page} category={category} from={from} to={to} />}
   </section>
   <Links title={t('pair.related')} links={[{ category, from: to, to: from }, ...relatedPairs(pair)].map(pairLink)} />
 </Base>

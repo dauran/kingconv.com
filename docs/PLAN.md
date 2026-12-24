@@ -116,13 +116,13 @@ C'est la contrainte qui dimensionne tout : chaque page ajoutée est multipliée 
 |---|---|
 | Accueil | 1 |
 | Catégories (8 mesures + devises) | 9 |
-| Paires d'unités | 60 |
+| Paires d'unités | 62 |
 | Pages par devise | 66 |
 | Paires de devises (191 paires, deux sens) | 382 |
 | À propos, mentions légales, confidentialité | 3 |
-| **Total** | **521** |
+| **Total** | **523** |
 
-Pour 48 langues : **25 008 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
+Pour 48 langues : **25 104 pages**, soit environ 300 Mo au maximum avec le budget de 12 Ko par page.
 
 Mesuré après la refonte du design, avec les textes de la mascotte dans les 48 langues : **170,5 Mo** en tout. Une page pèse 6,6 Ko en moyenne et 10,6 Ko au plus.
 
@@ -205,6 +205,7 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 - Chaque unité a un facteur vers l'unité SI, avec sa **source** (BIPM, NIST) en commentaire. On ne reprend aucun chiffre du legacy.
 - Les facteurs exacts le restent : 1 pouce = 0,0254 m, 1 livre = 0,45359237 kg.
 - La température utilise des fonctions affines, Beaufort une table de seuils : c'est une échelle, pas une unité.
+- L'allure (`minkm`) est l'inverse d'une vitesse : `min/km = 60 ÷ km/h`. Elle s'affiche en minutes et secondes (`5:30`) et se saisit ainsi ou en décimal (`5.5`). Ses pages n'ont ni règle graduée ni calcul mental, qui supposent une proportion.
 - Les unités ambiguës sont nommées sans raccourci : gallon américain ou impérial, tonne métrique ou *short ton*, once ou once liquide.
 - L'arrondi se fait à l'affichage uniquement, jamais dans le calcul.
 - La saisie accepte virgule et point, et les chiffres arabes, persans et devanagari.
@@ -212,7 +213,7 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 
 ### Unités du convertisseur et paires qui ont leur page
 
-Chaque paire a une page dans les deux sens : 30 paires, donc 60 pages.
+Chaque paire a une page dans les deux sens : 31 paires, donc 62 pages.
 
 | Catégorie | Identifiants d'unité | Paires avec page |
 |---|---|---|
@@ -221,7 +222,7 @@ Chaque paire a une page dans les deux sens : 30 paires, donc 60 pages.
 | `volume` | `ml` `cl` `l` `m3` `in3` `ft3` `ustsp` `ustbsp` `usfloz` `uscup` `uspt` `usqt` `usgal` `impfloz` `imppt` `impgal` | l-usgal, l-impgal, ml-usfloz, ml-uscup, m3-l |
 | `mass` | `mg` `g` `kg` `t` `oz` `lb` `st` `uston` `impton` | kg-lb, g-oz, kg-st, t-uston |
 | `temperature` | `c` `f` `k` `r` | c-f, c-k, f-k |
-| `speed` | `ms` `kmh` `mph` `kn` `fts` | kmh-mph, kmh-kn, ms-kmh |
+| `speed` | `ms` `kmh` `minkm` `mph` `kn` `fts` | kmh-mph, kmh-kn, ms-kmh, kmh-minkm |
 | `pressure` | `pa` `hpa` `kpa` `bar` `atm` `psi` `mmhg` `inhg` | bar-psi, hpa-mmhg, bar-atm |
 | `wind-force` | Beaufort 0 à 12 | Aucune : une seule page, avec la table des seuils en km/h, mph, nœuds et m/s |
 
@@ -407,7 +408,7 @@ Chaque phase se termine par un résultat vérifiable. On ne passe pas à la suiv
 - Tests Playwright sur les parcours principaux.
 - Comparer les poids réels à la section 4 et la corriger si besoin.
 
-**Terminé quand** : les 521 pages par langue existent et les objectifs de qualité sont tenus.
+**Terminé quand** : les 523 pages par langue existent et les objectifs de qualité sont tenus.
 
 ### Phase 3 : chaîne de traduction
 - Créer les agents traducteur et relecteur, le glossaire, les guides de style.

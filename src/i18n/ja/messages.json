@@ -221,6 +221,7 @@
   "currency.DKK": "デンマーククローネ",
   "currency.QAR": "カタールリヤル",
   "currency.NZD": "ニュージーランドドル",
+  "symbol.minkm": "min/km",
   "conv.copy": "コピー",
   "conv.copied": "コピーしました",
   "units.all": "1つの数値を、すべての単位で一度に表示。",
