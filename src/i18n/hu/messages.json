@@ -13,6 +13,7 @@
   "conv.to": "Mire",
   "conv.swap": "Csere",
   "conv.invalid": "Adjon meg egy számot",
+  "conv.cold": "Az abszolút nulla fok ({zero}) alatt van",
   "conv.error": "A listát nem sikerült betölteni. Ellenőrizze az internetkapcsolatot, és próbálja újra.",
   "home.title": "Mértékegység- és valutaátváltó – KingConv",
   "home.description": "Hosszúság, terület, térfogat, súly, hőmérséklet, sebesség, nyomás és 66 pénznem átváltása. Gyors, ingyenes, reklámmentes.",

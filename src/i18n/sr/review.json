@@ -13,6 +13,7 @@
 "conv.to": {"source":"f4b06ef6d3c8","target":"a25513c7e0f6","verdict":"approved","rounds":1},
 "conv.swap": {"source":"6ec282d40a8a","target":"a20399796f8b","verdict":"approved","rounds":1},
 "conv.invalid": {"source":"8bc1221bdfa4","target":"9b3c92ded736","verdict":"approved","rounds":1},
+"conv.cold": {"source":"c69d8c410ac5","target":"74bcb12a128e","verdict":"approved","rounds":1},
 "conv.error": {"source":"ac023c4b0578","target":"e562b500e18f","verdict":"approved","rounds":1},
 "home.title": {"source":"c330ece039f0","target":"68a818113121","verdict":"approved","rounds":1},
 "home.description": {"source":"ebaba662b298","target":"3f4ef3631c43","verdict":"approved","rounds":1},

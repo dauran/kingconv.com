@@ -13,6 +13,7 @@
   "conv.to": "A",
   "conv.swap": "Inverti",
   "conv.invalid": "Inserisci un numero",
+  "conv.cold": "Sotto lo zero assoluto ({zero})",
   "conv.error": "Impossibile caricare l’elenco. Controlla la connessione e riprova.",
   "home.title": "Convertitore di unità di misura e valute – KingConv",
   "home.description": "Converti lunghezze, superfici, volumi, pesi, temperature, velocità, pressioni e 66 valute. Veloce, gratis e senza pubblicità.",

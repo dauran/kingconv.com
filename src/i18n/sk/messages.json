@@ -13,6 +13,7 @@
   "conv.to": "Previesť na",
   "conv.swap": "Vymeniť",
   "conv.invalid": "Zadajte číslo",
+  "conv.cold": "Pod absolútnou nulou ({zero})",
   "conv.error": "Zoznam sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.",
   "home.title": "Prevodník jednotiek a mien – KingConv",
   "home.description": "Prevod dĺžky, plochy, objemu, hmotnosti, teploty, rýchlosti, tlaku a 66 mien. Rýchlo, zadarmo a bez reklám.",

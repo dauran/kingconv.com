@@ -13,6 +13,7 @@
   "conv.to": "În",
   "conv.swap": "Inversare",
   "conv.invalid": "Introduceți un număr",
+  "conv.cold": "Sub zero absolut ({zero})",
   "conv.error": "Lista nu a putut fi încărcată. Verificați conexiunea și încercați din nou.",
   "home.title": "Convertor de unități de măsură și valute – KingConv",
   "home.description": "Convertor gratuit, rapid și fără reclame pentru lungime, suprafață, volum, greutate, temperatură, viteză, presiune și 66 de valute.",

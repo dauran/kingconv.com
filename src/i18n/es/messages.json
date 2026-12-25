@@ -13,6 +13,7 @@
   "conv.to": "A",
   "conv.swap": "Intercambiar",
   "conv.invalid": "Escribe un número",
+  "conv.cold": "Por debajo del cero absoluto ({zero})",
   "conv.error": "No se pudo cargar la lista. Revisa tu conexión y vuelve a intentarlo.",
   "home.title": "Conversor de unidades y monedas – KingConv",
   "home.description": "Convierte longitud, área, volumen, peso, temperatura, velocidad, presión y 66 monedas. Rápido, gratis y sin publicidad.",

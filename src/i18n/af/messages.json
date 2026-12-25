@@ -13,6 +13,7 @@
   "conv.to": "Na",
   "conv.swap": "Ruil om",
   "conv.invalid": "Voer ’n getal in",
+  "conv.cold": "Onder die absolute nulpunt ({zero})",
   "conv.error": "Die lys kon nie gelaai word nie. Gaan jou verbinding na en probeer weer.",
   "home.title": "Omskakelaar vir eenhede en geldeenhede – KingConv",
   "home.description": "Skakel lengte, oppervlakte, volume, gewig, temperatuur, spoed, druk en 66 geldeenhede om. Vinnig, gratis en sonder advertensies.",

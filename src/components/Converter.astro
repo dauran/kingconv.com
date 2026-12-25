@@ -63,6 +63,7 @@ const copy = to && maybe('conv.copy');
   data-pairs={pairs && JSON.stringify(pairs)}
   data-na={t('fx.unavailable')}
   data-nan={t('conv.invalid')}
+  data-cold={(category === 'temperature' || choices) && t('conv.cold', { zero: '{zero}' })}
   data-err={t('conv.error')}
 >
   <form id="conv" class={to ? undefined : 'every'} aria-label={t('conv.label')}>

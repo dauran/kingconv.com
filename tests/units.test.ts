@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { units } from '../src/data/units';
-import { convertUnits } from '../src/lib/convert/units';
+import { convertUnits, isTooCold } from '../src/lib/convert/units';
 
 /**
  * Reference values: category, value, unit, expected value, unit, relative tolerance.
@@ -128,6 +128,17 @@ describe('unit conversions', () => {
     for (const list of Object.values(units)) {
       for (const unit of Object.keys(list)) expect(unit).toMatch(/^[a-z0-9]+$/);
     }
+  });
+
+  test('nothing is colder than absolute zero, which is a temperature itself', () => {
+    const zeros = { c: -273.15, f: -459.67, k: 0, r: 0 };
+    for (const [unit, zero] of Object.entries(zeros)) {
+      expect(isTooCold('temperature', zero, unit)).toBe(false);
+      expect(isTooCold('temperature', zero - 0.01, unit)).toBe(true);
+    }
+    expect(isTooCold('length', -300, 'm')).toBe(false);
+    expect(isTooCold('currency', -300, 'EUR')).toBe(false);
+    expect(isTooCold('temperature', Number.NaN, 'c')).toBe(false);
   });
 
   test('an unknown unit gives no result', () => {

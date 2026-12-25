@@ -13,6 +13,7 @@
   "conv.to": "Għal",
   "conv.swap": "Aqleb",
   "conv.invalid": "Daħħal numru",
+  "conv.cold": "Taħt iż-żero assolut ({zero})",
   "conv.error": "Il-lista ma setgħetx titgħabba. Iċċekkja l-konnessjoni tiegħek u erġa’ pprova.",
   "home.title": "Konvertitur tal-unitajiet u tal-muniti – KingConv",
   "home.description": "Ikkonverti t-tul, l-erja, il-volum, il-piż, it-temperatura, il-veloċità, il-pressjoni u 66 munita. Rapidu, b’xejn u mingħajr reklami.",

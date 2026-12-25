@@ -13,6 +13,7 @@
   "conv.to": "Uz",
   "conv.swap": "Samainīt vietām",
   "conv.invalid": "Ievadiet skaitli",
+  "conv.cold": "Zem absolūtās nulles ({zero})",
   "conv.error": "Sarakstu neizdevās ielādēt. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
   "home.title": "Mērvienību un valūtas kalkulators – KingConv",
   "home.description": "Garuma, laukuma, tilpuma, svara, temperatūras, ātruma, spiediena un 66 valūtu pārrēķins. Ātri, bez maksas un bez reklāmām.",

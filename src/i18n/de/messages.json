@@ -13,6 +13,7 @@
   "conv.to": "In",
   "conv.swap": "Tauschen",
   "conv.invalid": "Bitte eine Zahl eingeben",
+  "conv.cold": "Unter dem absoluten Nullpunkt ({zero})",
   "conv.error": "Die Liste konnte nicht geladen werden. Bitte Internetverbindung prüfen und erneut versuchen.",
   "home.title": "Einheiten- und Währungsrechner – KingConv",
   "home.description": "Länge, Fläche, Volumen, Gewicht, Temperatur, Geschwindigkeit, Druck und 66 Währungen umrechnen. Schnell, kostenlos und ohne Werbung.",

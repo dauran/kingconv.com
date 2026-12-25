@@ -13,6 +13,7 @@
   "conv.to": "Go dtí",
   "conv.swap": "Babhtáil",
   "conv.invalid": "Cuir uimhir isteach",
+  "conv.cold": "Faoi bhun an dearbhnialais ({zero})",
   "conv.error": "Níorbh fhéidir an liosta a lódáil. Seiceáil do nasc idirlín agus bain triail eile as.",
   "home.title": "Tiontaire aonad agus airgeadraí – KingConv",
   "home.description": "Tiontaigh fad, achar, toirt, meáchan, teocht, luas, brú agus 66 airgeadra. Tapa, saor in aisce, gan fógraí.",

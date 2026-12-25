@@ -13,6 +13,7 @@
   "conv.to": "Į",
   "conv.swap": "Sukeisti vietomis",
   "conv.invalid": "Įveskite skaičių",
+  "conv.cold": "Žemiau absoliučiojo nulio ({zero})",
   "conv.error": "Nepavyko įkelti sąrašo. Patikrinkite interneto ryšį ir bandykite dar kartą.",
   "home.title": "Matavimo vienetų ir valiutų konverteris – KingConv",
   "home.description": "Ilgio, ploto, tūrio, svorio, temperatūros, greičio, slėgio vienetų ir 66 valiutų konverteris. Greitas, nemokamas, be reklamų.",

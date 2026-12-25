@@ -13,6 +13,7 @@
   "conv.to": "To",
   "conv.swap": "Swap",
   "conv.invalid": "Enter a number",
+  "conv.cold": "Below absolute zero ({zero})",
   "conv.error": "The list could not be loaded. Check your connection and try again.",
   "home.title": "Unit and currency converter – KingConv",
   "home.description": "Convert length, area, volume, weight, temperature, speed, pressure and 66 currencies. Fast, free, no ads.",

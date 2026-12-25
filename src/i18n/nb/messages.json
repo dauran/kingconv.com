@@ -13,6 +13,7 @@
   "conv.to": "Til",
   "conv.swap": "Bytt om",
   "conv.invalid": "Skriv inn et tall",
+  "conv.cold": "Under det absolutte nullpunkt ({zero})",
   "conv.error": "Listen kunne ikke lastes inn. Kontroller nettforbindelsen og prøv igjen.",
   "home.title": "Enhetsomregner og valutakalkulator – KingConv",
   "home.description": "Regn om lengde, areal, volum, vekt, temperatur, hastighet, trykk og 66 valutaer. Raskt, gratis og uten reklame.",
