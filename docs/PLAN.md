@@ -204,7 +204,7 @@ Le workflow planifié tourne une fois par jour, à une minute décalée (GitHub 
 
 - Chaque unité a un facteur vers l'unité SI, avec sa **source** (BIPM, NIST) en commentaire. On ne reprend aucun chiffre du legacy.
 - Les facteurs exacts le restent : 1 pouce = 0,0254 m, 1 livre = 0,45359237 kg.
-- La température utilise des fonctions affines, Beaufort une table de seuils : c'est une échelle, pas une unité.
+- La température utilise des fonctions affines, Beaufort une table de seuils : c'est une échelle, pas une unité. Sous le zéro absolu, le convertisseur affiche un message avec la limite dans l'unité saisie, au lieu d'un résultat.
 - L'allure (`minkm`) est l'inverse d'une vitesse : `min/km = 60 ÷ km/h`. Elle s'affiche en minutes et secondes (`5:30`) et se saisit ainsi ou en décimal (`5.5`). À la fin de la saisie, ou quand l'unité change, la valeur est réécrite au format de son unité : `7:30` min/km devient `7.5` km/h. Ses pages n'ont ni règle graduée ni calcul mental, qui supposent une proportion.
 - Les unités ambiguës sont nommées sans raccourci : gallon américain ou impérial, tonne métrique ou *short ton*, once ou once liquide.
 - L'arrondi se fait à l'affichage uniquement, jamais dans le calcul.

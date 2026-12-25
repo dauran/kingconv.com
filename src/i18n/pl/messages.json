@@ -13,6 +13,7 @@
   "conv.to": "Na",
   "conv.swap": "Zamień miejscami",
   "conv.invalid": "Wpisz liczbę",
+  "conv.cold": "Poniżej zera bezwzględnego ({zero})",
   "conv.error": "Nie udało się wczytać listy. Sprawdź połączenie z internetem i spróbuj ponownie.",
   "home.title": "Przelicznik jednostek i walut – KingConv",
   "home.description": "Szybki i bezpłatny przelicznik bez reklam: długość, powierzchnia, objętość, waga, temperatura, prędkość, ciśnienie i 66 walut.",

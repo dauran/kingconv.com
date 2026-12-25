@@ -13,6 +13,7 @@
   "conv.to": "Sang",
   "conv.swap": "Hoán đổi",
   "conv.invalid": "Hãy nhập một số",
+  "conv.cold": "Thấp hơn độ không tuyệt đối ({zero})",
   "conv.error": "Không tải được danh sách. Hãy kiểm tra kết nối mạng rồi thử lại.",
   "home.title": "Đổi đơn vị và quy đổi tiền tệ – KingConv",
   "home.description": "Đổi đơn vị độ dài, diện tích, thể tích, khối lượng, nhiệt độ, tốc độ, áp suất và 66 loại tiền tệ. Nhanh, miễn phí, không quảng cáo.",

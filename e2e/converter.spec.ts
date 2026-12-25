@@ -189,6 +189,32 @@ test('temperature accepts negative values', async ({ page }) => {
   await expect(value(page)).toHaveValue('0');
 });
 
+test('refuses a temperature below absolute zero', async ({ page }) => {
+  const output = page.locator('output');
+  await page.goto('en/temperature/c-f/');
+  await value(page).fill('-300');
+  await expect(output).toHaveText('Below absolute zero (-273.15 °C)');
+  await expect(other(page)).toHaveValue('');
+  await value(page).fill('-273.15');
+  await expect(result(page)).toHaveText('-459.67 °F');
+  // The limit is given in the unit of the field typed.
+  await other(page).fill('-500');
+  await expect(output).toHaveText('Below absolute zero (-459.67 °F)');
+  await expect(value(page)).toHaveValue('');
+
+  await page.goto('en/temperature/');
+  await value(page).fill('-300');
+  await expect(output).toHaveText('Below absolute zero (-273.15 °C)');
+  await expect(page.locator('[data-u="k"]')).toHaveText('–');
+
+  await page.goto('en/');
+  await page.getByRole('combobox', { name: 'Category' }).selectOption('temperature');
+  await value(page).fill('-300');
+  await expect(output).toHaveText('Below absolute zero (-273.15 °C)');
+  await page.getByRole('combobox', { name: 'Category' }).selectOption('length');
+  await expect(result(page)).toHaveText(/^-186\.\d+ mi$/);
+});
+
 test('wind converts to the Beaufort scale and back', async ({ page }) => {
   await page.goto('en/wind-force/');
   await expect(result(page)).toHaveText('5 Bft');

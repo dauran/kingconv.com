@@ -13,6 +13,7 @@
   "conv.to": "Para",
   "conv.swap": "Inverter",
   "conv.invalid": "Digite um número",
+  "conv.cold": "Abaixo do zero absoluto ({zero})",
   "conv.error": "Não foi possível carregar a lista. Verifique sua conexão e tente novamente.",
   "home.title": "Conversor de unidades e moedas – KingConv",
   "home.description": "Conversor de comprimento, área, volume, peso, temperatura, velocidade, pressão e 66 moedas. Rápido, gratuito e sem anúncios.",

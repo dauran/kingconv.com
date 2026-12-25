@@ -13,6 +13,7 @@
   "conv.to": "Kepada",
   "conv.swap": "Tukar kedudukan",
   "conv.invalid": "Masukkan nombor",
+  "conv.cold": "Di bawah sifar mutlak ({zero})",
   "conv.error": "Senarai tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.",
   "home.title": "Penukar unit dan mata wang – KingConv",
   "home.description": "Tukar unit panjang, luas, isi padu, berat, suhu, kelajuan dan tekanan serta 66 mata wang. Pantas, percuma, tanpa iklan.",

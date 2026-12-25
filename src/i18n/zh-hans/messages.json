@@ -13,6 +13,7 @@
   "conv.to": "到",
   "conv.swap": "互换",
   "conv.invalid": "请输入数字",
+  "conv.cold": "低于绝对零度（{zero}）",
   "conv.error": "列表加载失败。请检查网络连接，然后重试。",
   "home.title": "在线单位换算与汇率换算 – KingConv",
   "home.description": "在线换算长度、面积、体积、重量、温度、速度、压力和 66 种货币。快速、免费、无广告。",

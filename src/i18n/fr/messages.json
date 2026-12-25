@@ -13,6 +13,7 @@
   "conv.to": "Vers",
   "conv.swap": "Inverser",
   "conv.invalid": "Saisissez un nombre",
+  "conv.cold": "Sous le zéro absolu ({zero})",
   "conv.error": "Impossible de charger la liste. Vérifiez votre connexion et réessayez.",
   "home.title": "Convertisseur d’unités et de devises – KingConv",
   "home.description": "Convertisseur gratuit, rapide et sans publicité : longueur, surface, volume, poids, température, vitesse, pression et 66 devises.",

@@ -23,6 +23,10 @@ export function convert(value: number, from: Scale, to: Scale): number {
   return Math.abs(result) < offset * 1e-14 ? 0 : result;
 }
 
+/** Below absolute zero: only a temperature can be written in kelvins. */
+export const isTooCold = (category: string, value: number, unit: string): boolean =>
+  (convertUnits(category, value, unit, 'k') ?? 0) < 0;
+
 /** Converts between two units of a category, or gives undefined if one does not exist. */
 export function convertUnits(
   category: string,

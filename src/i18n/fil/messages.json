@@ -13,6 +13,7 @@
   "conv.to": "Papunta sa",
   "conv.swap": "Pagpalitin",
   "conv.invalid": "Maglagay ng numero",
+  "conv.cold": "Mas mababa sa absolute zero ({zero})",
   "conv.error": "Hindi ma-load ang listahan. Tingnan ang koneksyon mo at subukan ulit.",
   "home.title": "Unit at currency converter – KingConv",
   "home.description": "I-convert ang haba, area, volume, timbang, temperatura, bilis, presyon at 66 na currency. Mabilis, libre at walang ads.",

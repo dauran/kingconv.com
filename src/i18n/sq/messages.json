@@ -13,6 +13,7 @@
   "conv.to": "Në",
   "conv.swap": "Ndryshimi i drejtimit",
   "conv.invalid": "Shkruani një numër",
+  "conv.cold": "Nën zeron absolute ({zero})",
   "conv.error": "Lista nuk u ngarkua. Kontrolloni lidhjen me internetin dhe provoni përsëri.",
   "home.title": "Konvertues njësish dhe monedhash – KingConv",
   "home.description": "Konvertues për gjatësinë, sipërfaqen, vëllimin, peshën, temperaturën, shpejtësinë, presionin dhe 66 monedha. I shpejtë, falas dhe pa reklama.",

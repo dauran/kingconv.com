@@ -13,6 +13,7 @@
   "conv.to": "A",
   "conv.swap": "Intercanvia",
   "conv.invalid": "Introduïu un número",
+  "conv.cold": "Per sota del zero absolut ({zero})",
   "conv.error": "No s’ha pogut carregar la llista. Comproveu la connexió i torneu-ho a provar.",
   "home.title": "Convertidor d’unitats i monedes – KingConv",
   "home.description": "Convertiu longituds, superfícies, volums, pesos, temperatures, velocitats, pressions i 66 monedes. Ràpid, gratuït i sense publicitat.",

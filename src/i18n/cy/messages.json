@@ -13,6 +13,7 @@
   "conv.to": "Trosi i",
   "conv.swap": "Gwrthdroi’r trosiad",
   "conv.invalid": "Rhowch rif",
+  "conv.cold": "Islaw sero absoliwt ({zero})",
   "conv.error": "Nid oedd modd llwytho’r rhestr. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "home.title": "Trosi unedau ac arian cyfred – KingConv",
   "home.description": "Trosi hyd, arwynebedd, cyfaint, pwysau, tymheredd, cyflymder, gwasgedd a 66 math o arian cyfred. Cyflym, am ddim, heb hysbysebion.",

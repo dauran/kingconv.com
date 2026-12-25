@@ -13,6 +13,7 @@
   "conv.to": "換算成",
   "conv.swap": "互換",
   "conv.invalid": "請輸入數字",
+  "conv.cold": "低於絕對零度（{zero}）",
   "conv.error": "無法載入清單。請檢查網路連線，然後再試一次。",
   "home.title": "單位換算與匯率換算｜KingConv",
   "home.description": "長度、面積、體積、重量、溫度、速度、壓力單位換算，以及 66 種貨幣的匯率換算。快速、免費、無廣告。",

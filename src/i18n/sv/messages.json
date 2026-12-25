@@ -13,6 +13,7 @@
   "conv.to": "Till",
   "conv.swap": "Byt plats",
   "conv.invalid": "Ange ett tal",
+  "conv.cold": "Under absoluta nollpunkten ({zero})",
   "conv.error": "Det gick inte att läsa in listan. Kontrollera internetanslutningen och försök igen.",
   "home.title": "Enhetsomvandlare och valutaomvandlare – KingConv",
   "home.description": "Omvandla längd, area, volym, vikt, temperatur, hastighet, tryck och 66 valutor. Snabbt, gratis och utan reklam.",

@@ -55,6 +55,10 @@
     "note": "Shown in place of the result when the field is empty or is not a number.",
     "max": 40
   },
+  "conv.cold": {
+    "note": "Shown in place of the result when the temperature typed cannot exist. {zero} is absolute zero in the unit of the field, with its symbol: \"-273.15 °C\", \"-459.67 °F\" or \"0 K\". Use the term of physics for absolute zero. An error message: plain, no joke.",
+    "max": 45
+  },
   "conv.error": {
     "note": "Shown when the full list of units or currencies cannot be downloaded.",
     "max": 110

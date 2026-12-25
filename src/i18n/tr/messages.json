@@ -13,6 +13,7 @@
   "conv.to": "Hedef",
   "conv.swap": "Yerlerini değiştir",
   "conv.invalid": "Bir sayı girin",
+  "conv.cold": "Mutlak sıfırın altında ({zero})",
   "conv.error": "Liste yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "home.title": "Birim çevirici ve döviz çevirici – KingConv",
   "home.description": "Uzunluk, alan, hacim, ağırlık, sıcaklık, hız ve basınç birimlerini ve 66 para birimini çevirin. Hızlı, ücretsiz ve reklamsız.",

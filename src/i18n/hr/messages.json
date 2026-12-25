@@ -13,6 +13,7 @@
   "conv.to": "U",
   "conv.swap": "Zamijeni",
   "conv.invalid": "Unesite broj",
+  "conv.cold": "Ispod apsolutne nule ({zero})",
   "conv.error": "Popis se nije učitao. Provjerite internetsku vezu i pokušajte ponovno.",
   "home.title": "Pretvarač mjernih jedinica i valuta – KingConv",
   "home.description": "Pretvaranje duljine, površine, volumena, težine, temperature, brzine, tlaka i 66 valuta. Brzo, besplatno i bez oglasa.",

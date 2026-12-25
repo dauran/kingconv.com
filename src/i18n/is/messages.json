@@ -13,6 +13,7 @@
   "conv.to": "Í",
   "conv.swap": "Víxla",
   "conv.invalid": "Sláðu inn tölu",
+  "conv.cold": "Undir alkuli ({zero})",
   "conv.error": "Ekki tókst að sækja listann. Athugaðu nettenginguna og reyndu aftur.",
   "home.title": "Einingabreytir og myntbreyta – KingConv",
   "home.description": "Umreiknaðu lengd, flatarmál, rúmmál, þyngd, hitastig, hraða, þrýsting og 66 gjaldmiðla. Fljótlegt, ókeypis og án auglýsinga.",

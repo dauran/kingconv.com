@@ -13,6 +13,7 @@
   "conv.to": "Mihin",
   "conv.swap": "Vaihda suunta",
   "conv.invalid": "Syötä luku",
+  "conv.cold": "Alle absoluuttisen nollapisteen ({zero})",
   "conv.error": "Luettelon lataaminen ei onnistunut. Tarkista verkkoyhteys ja yritä uudelleen.",
   "home.title": "Yksikkömuunnin ja valuuttamuunnin – KingConv",
   "home.description": "Muunna pituus, pinta-ala, tilavuus, paino, lämpötila, nopeus, paine ja 66 valuuttaa. Nopea, maksuton ja mainokseton.",

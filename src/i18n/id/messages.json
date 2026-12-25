@@ -13,6 +13,7 @@
   "conv.to": "Ke",
   "conv.swap": "Tukar posisi",
   "conv.invalid": "Masukkan angka",
+  "conv.cold": "Di bawah nol mutlak ({zero})",
   "conv.error": "Daftar tidak dapat dimuat. Periksa koneksi internet, lalu coba lagi.",
   "home.title": "Konversi satuan dan mata uang – KingConv",
   "home.description": "Konversi panjang, luas, volume, berat, suhu, kecepatan, tekanan, dan 66 mata uang. Cepat, gratis, tanpa iklan.",

@@ -13,6 +13,7 @@
   "conv.to": "V",
   "conv.swap": "Zamenjaj",
   "conv.invalid": "Vnesite število",
+  "conv.cold": "Pod absolutno ničlo ({zero})",
   "conv.error": "Seznama ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.",
   "home.title": "Pretvornik enot in valut – KingConv",
   "home.description": "Pretvorba dolžine, površine, prostornine, teže, temperature, hitrosti, tlaka in 66 valut. Hitro, brezplačno in brez oglasov.",

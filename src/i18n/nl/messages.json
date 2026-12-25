@@ -13,6 +13,7 @@
   "conv.to": "Naar",
   "conv.swap": "Richting omdraaien",
   "conv.invalid": "Voer een getal in",
+  "conv.cold": "Onder het absolute nulpunt ({zero})",
   "conv.error": "De lijst kan niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
   "home.title": "Eenheden en valuta’s omrekenen – KingConv",
   "home.description": "Lengte, oppervlakte, volume, gewicht, temperatuur, snelheid, druk en 66 valuta’s omrekenen. Snel, gratis en zonder advertenties.",

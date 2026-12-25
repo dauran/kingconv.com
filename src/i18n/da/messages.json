@@ -13,6 +13,7 @@
   "conv.to": "Til",
   "conv.swap": "Byt om",
   "conv.invalid": "Indtast et tal",
+  "conv.cold": "Under det absolutte nulpunkt ({zero})",
   "conv.error": "Listen kunne ikke hentes. Tjek din forbindelse, og prøv igen.",
   "home.title": "Omregner til enheder og valuta – KingConv",
   "home.description": "Omregn længde, areal, rumfang, vægt, temperatur, hastighed, tryk og 66 valutaer. Hurtigt, gratis og uden reklamer.",

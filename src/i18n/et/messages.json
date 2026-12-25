@@ -13,6 +13,7 @@
   "conv.to": "Milleks",
   "conv.swap": "Vaheta kohad",
   "conv.invalid": "Sisestage arv",
+  "conv.cold": "Alla absoluutse nullpunkti ({zero})",
   "conv.error": "Loendit ei õnnestunud laadida. Kontrollige internetiühendust ja proovige uuesti.",
   "home.title": "Ühikute teisendaja ja valuutakalkulaator – KingConv",
   "home.description": "Pikkuse, pindala, mahu, kaalu, temperatuuri, kiiruse ja rõhu ühikute ning 66 valuuta teisendamine. Kiire, tasuta ja reklaamivaba.",

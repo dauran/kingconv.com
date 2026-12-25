@@ -1,6 +1,7 @@
 import { decimalsOf, isPace, resultText, sourceText } from '../lib/convert';
 import { bananaText } from '../lib/convert/bananas';
 import { forceOf } from '../lib/convert/beaufort';
+import { isTooCold } from '../lib/convert/units';
 import { formatNumber, formatRate, parseNumber, unpackStyle } from '../lib/number';
 import { crossRate } from '../lib/rates/age';
 import type { Rates } from '../lib/rates/types';
@@ -214,7 +215,8 @@ class KingConv extends HTMLElement {
     // The numeric keyboard of phones has no colon.
     value.inputMode = isPace(from.value) ? 'text' : 'decimal';
     if (to) other.inputMode = isPace(to.value) ? 'text' : 'decimal';
-    const valid = !Number.isNaN(amount);
+    const cold = isTooCold(category, amount, a.value);
+    const valid = !cold && !Number.isNaN(amount);
     const now = Date.now();
     const request = { category, value: amount, from: a.value };
     const convert = (target = ''): string | undefined =>
@@ -264,11 +266,16 @@ class KingConv extends HTMLElement {
       });
     }
 
+    const sign = (select: HTMLSelectElement): string => select.selectedOptions[0]?.dataset.s ?? '';
     if (!b || !result) {
-      output.textContent = (valid ? b && dataset.na : dataset.nan) || '';
+      let message = valid ? b && dataset.na : dataset.nan;
+      if (cold) {
+        const zero = resultText({ category, value: 0, from: 'k', to: a.value }, style, rates, now);
+        message = dataset.cold?.replace('{zero}', `${zero}\u00a0${sign(a)}`);
+      }
+      output.textContent = message || '';
       return;
     }
-    const sign = (select: HTMLSelectElement): string => select.selectedOptions[0]?.dataset.s ?? '';
     const source = document.createElement('span');
     const target = document.createElement('b');
     source.textContent = `${sourceText(request, style)} ${sign(a)} = `;
