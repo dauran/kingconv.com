@@ -6,7 +6,7 @@ Mis à jour dans chaque PR. Une nouvelle session commence par ce fichier : elle 
 
 - [x] Préparation : licence, règles, audit, plan
 - [x] Phase 0 : fondations
-- [ ] Phase 1 : moteur de conversion et cours
+- [x] Phase 1 : moteur de conversion et cours
 - [x] Phase 2 : le site en anglais et en français
 - [x] Phase 3 : chaîne de traduction et vague 1
 - [x] Phase 4 : vagues 2 et 3
@@ -38,14 +38,13 @@ Demandée par le propriétaire le 2026-12-24. Le DNS d'avant la bascule est sauv
 - [x] Cloudflare : SSL `Full`, options qui ajoutent un script coupées, proxy réactivé, `www` et `language` redirigés, règles de cache
 - [x] Anciens sous-domaines supprimés, sauf `language`
 - [ ] Surveillance externe de la disponibilité et de l'âge de `rates.json`
-- [ ] Une mise à jour quotidienne passée sans intervention
+- [x] Une mise à jour quotidienne passée sans intervention
 - [ ] `language` supprimé le 2027-01-23 : l'enregistrement DNS et la règle de redirection
 
 ## Points ouverts
 
 Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 
-- Phase 1, dernière vérification : le workflow Deploy publie de vrais cours quand il est lancé à la main, mais son déclenchement quotidien (5 h 23 UTC) n'a pas encore eu lieu depuis le déblocage de la source. Cocher la phase 1 après le premier passage réussi.
 - Si le 403 de mataf.io revient (« Just a moment… » dans le log), c'est la protection anti-robots de son Cloudflare. Le site est alors déployé avec les derniers cours valides et leur vraie date, puis le workflow finit en erreur.
 - Force du vent, dans toutes les langues : les tables officielles des services météo ne sont pas accessibles depuis l'environnement de développement. Les noms ont été relus, mais pas comparés à ces tables. Doutes connus : indonésien (6), turc (10), thaï, serbe (5 à 11), ukrainien (7, 8 et 11), roumain (3 à 6), bulgare (8 à 11), grec (11), italien (11), arabe (8 à 11), japonais, biélorusse (7, 8 et 11), afrikaans (0, 1 et 11), gallois (8), irlandais (2, 4, 5 et 6), persan (1, 7 et 12), hindi (2 à 4), filipino, lituanien (3, 7, 8 et 11), macédonien, malais, slovaque (2, 3 et 6), slovène (1), albanais, swahili (5 à 9) et maltais. Pour le swahili, l'albanais et le maltais, aucune échelle publiée n'a été trouvée : les noms ont été composés par le traducteur. Le suédois reprend l'ancienne échelle de SMHI, qui emploie aujourd'hui des termes plus larges.
 - Allemand : la page légale s'appelle « Rechtliche Hinweise » et non « Impressum », car elle ne donne pas d'adresse postale. Savoir si le droit allemand en exige une pour ce site est une question pour le propriétaire.
@@ -87,3 +86,4 @@ Noter ici ce qui bloque, les textes à arbitrer et les écarts avec le plan.
 | 2026-12-24 | Pages thaïes : le gorille normal remplace celui dont la couronne s'envole |
 | 2026-12-24 | Allure des coureurs (min/km) dans le convertisseur de vitesse, avec ses pages km/h ↔ min/km, affichée et saisie en minutes et secondes. Bouton 5 sur toutes les vitesses. 523 pages par langue, 25 106 en tout, 172,9 Mo. Noms relus dans les 48 langues |
 | 2026-12-24 | Revue de tous les convertisseurs. La valeur saisie et les boutons suivent le format de leur unité (allure, Beaufort, kelvins, mmHg…), les montants ont les décimales de leur devise (`106,87 USD`, le cours complet restant affiché pour 1), 32 °F donne 0 °C et non `5,68 × 10⁻¹⁴`. 177 Mo, 6,8 Ko par page en moyenne |
+| 2026-12-25 | Phase 1 terminée : premier passage réussi de la tâche quotidienne, sans intervention, à 5 h 28 UTC. Les 66 cours en ligne portent la date du jour et sont identiques au flux de mataf.io |
